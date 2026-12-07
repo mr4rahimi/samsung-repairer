@@ -1,0 +1,1550 @@
+[
+ {
+  "path": "/",
+  "slug": "index",
+  "kind": "special",
+  "title": "نمایندگی سامسونگ | تعمیر موبایل، لوازم خانگی samsung"
+ },
+ {
+  "path": "/blog/",
+  "slug": "blog",
+  "kind": "special",
+  "title": "مقالات آموزشی تعمیرات سامسونگ | رفع مشکلات گلکسی"
+ },
+ {
+  "path": "/contact-us/",
+  "slug": "contact-us",
+  "kind": "special",
+  "title": "نمایندگی تعمیرات سامسونگ در تهران | تلفن و آدرس"
+ },
+ {
+  "path": "/samsung-repair-prices/",
+  "slug": "samsung-repair-prices",
+  "kind": "special",
+  "title": "لیست قیمت تعمیرات سامسونگ | هزینه تعویض ال سی دی و باتری"
+ },
+ {
+  "path": "/samsung-repair-portfolio/",
+  "slug": "samsung-repair-portfolio",
+  "kind": "special",
+  "title": "نمونه کارهای تعمیرات سامسونگ | عکس واقعی از کارگاه"
+ },
+ {
+  "path": "/site-map/",
+  "slug": "site-map",
+  "kind": "special",
+  "title": "نقشه سایت | دسترسی سریع به همه صفحات"
+ },
+ {
+  "path": "/team/",
+  "slug": "team",
+  "kind": "special",
+  "title": "تیم تعمیرکاران سامسونگ برتر سرویس | چه کسی دستگاه شما را تعمیر می کند"
+ },
+ {
+  "path": "/authors/",
+  "slug": "authors",
+  "kind": "special",
+  "title": "نویسندگان سامسونگ برتر سرویس | تیم محتوا و روال بازبینی فنی"
+ },
+ {
+  "path": "/team/hamidreza-atashinpay/",
+  "slug": "team__hamidreza-atashinpay",
+  "kind": "profile",
+  "title": "حمیدرضا آتشین پای، مدیر مجموعه برتر سرویس | برتر سرویس"
+ },
+ {
+  "path": "/team/amirhossein-atashinpay/",
+  "slug": "team__amirhossein-atashinpay",
+  "kind": "profile",
+  "title": "امیرحسین آتشین پای، تعمیرکار ارشد لپ تاپ و مسئول شعبه سعادت آباد"
+ },
+ {
+  "path": "/team/alireza-ghahremani/",
+  "slug": "team__alireza-ghahremani",
+  "kind": "profile",
+  "title": "علیرضا قهرمانی، تعمیرکار ارشد موبایل و برد | برتر سرویس"
+ },
+ {
+  "path": "/team/erfan-sadeghi/",
+  "slug": "team__erfan-sadeghi",
+  "kind": "profile",
+  "title": "عرفان صادقی، متخصص تعویض قطعات موبایل | برتر سرویس"
+ },
+ {
+  "path": "/team/amirali-zakipour/",
+  "slug": "team__amirali-zakipour",
+  "kind": "profile",
+  "title": "امیرعلی زکی پور، تعمیرکار مانیتور و نمایشگر | برتر سرویس"
+ },
+ {
+  "path": "/team/mohammadreza-akbarpour/",
+  "slug": "team__mohammadreza-akbarpour",
+  "kind": "profile",
+  "title": "محمدرضا اکبرپور، تکنسین نرم افزار و مسئول تهیه قطعات | برتر سرویس"
+ },
+ {
+  "path": "/team/ilia-farzaneh/",
+  "slug": "team__ilia-farzaneh",
+  "kind": "profile",
+  "title": "ایلیا فرزانه، تعمیرکار تخصصی موبایل گلکسی | برتر سرویس"
+ },
+ {
+  "path": "/team/ahmadreza-mohammadi/",
+  "slug": "team__ahmadreza-mohammadi",
+  "kind": "profile",
+  "title": "احمدرضا محمدی، تعمیرکار نرم افزار و سخت افزار موبایل | برتر سرویس"
+ },
+ {
+  "path": "/team/mohammad-saadi/",
+  "slug": "team__mohammad-saadi",
+  "kind": "profile",
+  "title": "محمد سعدی، تعمیرکار ساعت و گجت های گلکسی | برتر سرویس"
+ },
+ {
+  "path": "/authors/mahdi-rahimi/",
+  "slug": "authors__mahdi-rahimi",
+  "kind": "profile",
+  "title": "مهدی رحیمی، سئو کار ارشد و مدیر بخش سئو | برتر سرویس"
+ },
+ {
+  "path": "/authors/ali-kargar/",
+  "slug": "authors__ali-kargar",
+  "kind": "profile",
+  "title": "علی کارگر، کارشناس سئو داخلی و خارجی | برتر سرویس"
+ },
+ {
+  "path": "/authors/nima-madadi-nemati/",
+  "slug": "authors__nima-madadi-nemati",
+  "kind": "profile",
+  "title": "نیما مددی نعمتی، کارشناس سئو داخلی و تولید محتوا | برتر سرویس"
+ },
+ {
+  "path": "/authors/maziar-korozhdeh/",
+  "slug": "authors__maziar-korozhdeh",
+  "kind": "profile",
+  "title": "مازیار کروژده، نویسنده و تولید کننده محتوا | برتر سرویس"
+ },
+ {
+  "path": "/authors/anita-sardari/",
+  "slug": "authors__anita-sardari",
+  "kind": "profile",
+  "title": "آنیتا سرداری، تولید کننده محتوا و کارشناس سئو | برتر سرویس"
+ },
+ {
+  "path": "/samsung-tv-backlight-replacement-cost/",
+  "slug": "samsung-tv-backlight-replacement-cost",
+  "kind": "page",
+  "title": "هزینه تعویض بک لایت تلویزیون سامسونگ ۱۴۰۵ | قیمت هر اینچ"
+ },
+ {
+  "path": "/samsung-tv-panel-replacement-cost/",
+  "slug": "samsung-tv-panel-replacement-cost",
+  "kind": "page",
+  "title": "قیمت تعویض پنل تلویزیون سامسونگ ۱۴۰۵ | تعمیر یا خرید نو"
+ },
+ {
+  "path": "/samsung-tv-board-repair-cost/",
+  "slug": "samsung-tv-board-repair-cost",
+  "kind": "page",
+  "title": "هزینه تعمیر برد تلویزیون سامسونگ | مین برد، پاور و تی کان"
+ },
+ {
+  "path": "/samsung-washing-machine-board-repair-cost/",
+  "slug": "samsung-washing-machine-board-repair-cost",
+  "kind": "page",
+  "title": "هزینه تعمیر برد لباسشویی سامسونگ | تعمیر یا تعویض برد"
+ },
+ {
+  "path": "/samsung-refrigerator-compressor-replacement-cost/",
+  "slug": "samsung-refrigerator-compressor-replacement-cost",
+  "kind": "page",
+  "title": "هزینه تعویض کمپرسور یخچال سامسونگ | معمولی و اینورتر"
+ },
+ {
+  "path": "/samsung-refrigerator-repair/",
+  "slug": "samsung-refrigerator-repair",
+  "kind": "page",
+  "title": "تعمیر یخچال سامسونگ در محل | ساید بای ساید و فریزر"
+ },
+ {
+  "path": "/samsung-repair-tehran/",
+  "slug": "samsung-repair-tehran",
+  "kind": "page",
+  "title": "اعزام تکنسین سامسونگ در مناطق تهران | پیک رایگان"
+ },
+ {
+  "path": "/samsung-repair-in-east/",
+  "slug": "samsung-repair-in-east",
+  "kind": "page",
+  "title": "تعمیر سامسونگ در شرق تهران | تهرانپارس، نارمک و پیروزی"
+ },
+ {
+  "path": "/samsung-repair-in-west-of-tehran/",
+  "slug": "samsung-repair-in-west-of-tehran",
+  "kind": "page",
+  "title": "نمایندگی تعمیرات گوشی سامسونگ در غرب تهران | سعادت آباد"
+ },
+ {
+  "path": "/samsung-repair-in-south/",
+  "slug": "samsung-repair-in-south",
+  "kind": "page",
+  "title": "تعمیرکار سامسونگ در جنوب تهران | پیک رایگان و تعمیر در محل"
+ },
+ {
+  "path": "/samsung-repair-agency-in-tabriz/",
+  "slug": "samsung-repair-agency-in-tabriz",
+  "kind": "page",
+  "title": "تعمیرات موبایل سامسونگ تبریز | ارسال بیمه شده و ضمانت"
+ },
+ {
+  "path": "/repair-samsung-phone-board/",
+  "slug": "repair-samsung-phone-board",
+  "kind": "page",
+  "title": "تعمیر برد گوشی سامسونگ | تعمیر در سطح قطعه زیر میکروسکوپ"
+ },
+ {
+  "path": "/samsung-phone-back-cover-replacement/",
+  "slug": "samsung-phone-back-cover-replacement",
+  "kind": "page",
+  "title": "تعویض درب پشت گوشی سامسونگ | قیمت روز و علت باز شدن"
+ },
+ {
+  "path": "/samsung-tablet-repairs/",
+  "slug": "samsung-tablet-repairs",
+  "kind": "page",
+  "title": "تعمیرات تبلت سامسونگ | تعویض صفحه، باتری و سوکت گلکسی تب"
+ },
+ {
+  "path": "/samsung-laptop-repairs/",
+  "slug": "samsung-laptop-repairs",
+  "kind": "page",
+  "title": "تعمیر لپ تاپ سامسونگ | Galaxy Book و سری NP"
+ },
+ {
+  "path": "/samsung-monitor-repairs/",
+  "slug": "samsung-monitor-repairs",
+  "kind": "page",
+  "title": "تعمیر مانیتور سامسونگ | تعویض پایه، بک لایت و برد"
+ },
+ {
+  "path": "/samsung-repair-motahari/",
+  "slug": "samsung-repair-motahari",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ مطهری | دفتر مرکزی و کارگاه برد"
+ },
+ {
+  "path": "/samsung-mobile-repairs/",
+  "slug": "samsung-mobile-repairs",
+  "kind": "page",
+  "title": "تعمیر گوشی سامسونگ | تعمیرات تخصصی موبایل گلکسی"
+ },
+ {
+  "path": "/samsung-phone-battery-replacement/",
+  "slug": "samsung-phone-battery-replacement",
+  "kind": "page",
+  "title": "تعویض باتری گوشی سامسونگ | باتری اورجینال و قیمت روز"
+ },
+ {
+  "path": "/samsung-lcd-replacement/",
+  "slug": "samsung-lcd-replacement",
+  "kind": "page",
+  "title": "تعویض ال سی دی سامسونگ | اورجینال سرویس پک، ۲ تا ۶ ساعت"
+ },
+ {
+  "path": "/samsung-home-appliance-repairs/",
+  "slug": "samsung-home-appliance-repairs",
+  "kind": "page",
+  "title": "نمایندگی تعمیرات لوازم خانگی سامسونگ | تعمیر در محل"
+ },
+ {
+  "path": "/samsung-dishwasher-repair/",
+  "slug": "samsung-dishwasher-repair",
+  "kind": "page",
+  "title": "تعمیر ماشین ظرفشویی سامسونگ | تعمیر در محل"
+ },
+ {
+  "path": "/samsung-washing-machine-repair/",
+  "slug": "samsung-washing-machine-repair",
+  "kind": "page",
+  "title": "تعمیر ماشین لباسشویی سامسونگ | تعمیر در محل"
+ },
+ {
+  "path": "/samsung-air-conditioner-repair/",
+  "slug": "samsung-air-conditioner-repair",
+  "kind": "page",
+  "title": "تعمیر کولر گازی سامسونگ در تهران | اسپلیت و داکت"
+ },
+ {
+  "path": "/samsung-vacuum-cleaner-repair/",
+  "slug": "samsung-vacuum-cleaner-repair",
+  "kind": "page",
+  "title": "تعمیر جاروبرقی سامسونگ | رفع افت مکش و موتور"
+ },
+ {
+  "path": "/samsung-gas-stove-repair/",
+  "slug": "samsung-gas-stove-repair",
+  "kind": "page",
+  "title": "تعمیر اجاق گاز و فر سامسونگ | تعمیر در محل"
+ },
+ {
+  "path": "/samsung-microwave-repairs/",
+  "slug": "samsung-microwave-repairs",
+  "kind": "page",
+  "title": "تعمیر ماکروفر سامسونگ | مگنترون، جرقه و برد"
+ },
+ {
+  "path": "/samsung-watch-repairs/",
+  "slug": "samsung-watch-repairs",
+  "kind": "page",
+  "title": "تعمیر ساعت سامسونگ | تعمیر گلکسی واچ"
+ },
+ {
+  "path": "/samsung-tv-repairs/",
+  "slug": "samsung-tv-repairs",
+  "kind": "page",
+  "title": "تعمیر تلویزیون سامسونگ در تهران | تعمیر در محل"
+ },
+ {
+  "path": "/samsung-repair-aladdin/",
+  "slug": "samsung-repair-aladdin",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ علاالدین | تعمیر موبایل گلکسی"
+ },
+ {
+  "path": "/samsung-charso-dealership/",
+  "slug": "samsung-charso-dealership",
+  "kind": "page",
+  "title": "نمایندگی سامسونگ چارسو | پیک رایگان تعمیر گوشی"
+ },
+ {
+  "path": "/samsung-repair-saadat-abad/",
+  "slug": "samsung-repair-saadat-abad",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ سعادت آباد | شعبه میدان کاج"
+ },
+ {
+  "path": "/samsung-repair-mashhad/",
+  "slug": "samsung-repair-mashhad",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در مشهد | تعمیر با ضمانت"
+ },
+ {
+  "path": "/samsung-repair-isfahan/",
+  "slug": "samsung-repair-isfahan",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در اصفهان | تعمیر تخصصی"
+ },
+ {
+  "path": "/samsung-repair-shiraz/",
+  "slug": "samsung-repair-shiraz",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در شیراز | تعمیر با ضمانت"
+ },
+ {
+  "path": "/samsung-repair-rasht/",
+  "slug": "samsung-repair-rasht",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در رشت | تعمیر تخصصی گیلان"
+ },
+ {
+  "path": "/samsung-repair-qom/",
+  "slug": "samsung-repair-qom",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در قم | تحویل یک روزه"
+ },
+ {
+  "path": "/about-us/",
+  "slug": "about-us",
+  "kind": "page",
+  "title": "درباره ما | مرکز تعمیرات سامسونگ با ۱۵ سال سابقه"
+ },
+ {
+  "path": "/samsung-warranty/",
+  "slug": "samsung-warranty",
+  "kind": "page",
+  "title": "گارانتی سامسونگ | چه چیزی گارانتی را باطل می کند؟"
+ },
+ {
+  "path": "/samsung-phone-repair-agency-in-jomhuri/",
+  "slug": "samsung-phone-repair-agency-in-jomhuri",
+  "kind": "page",
+  "title": "تعمیرات گوشی سامسونگ در خیابان جمهوری"
+ },
+ {
+  "path": "/samsung-repair-north-tehran/",
+  "slug": "samsung-repair-north-tehran",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در شمال تهران | تعمیر در محل"
+ },
+ {
+  "path": "/samsung-repair-agency-in-karaj/",
+  "slug": "samsung-repair-agency-in-karaj",
+  "kind": "page",
+  "title": "تعمیرات سامسونگ در کرج | عیب یابی رایگان"
+ },
+ {
+  "path": "/office-machine-repairs/",
+  "slug": "office-machine-repairs",
+  "kind": "page",
+  "title": "تعمیرات ماشین های اداری سامسونگ | پرینتر"
+ },
+ {
+  "path": "/m13-repair/",
+  "slug": "m13-repair",
+  "kind": "page",
+  "title": "تعمیر گوشی سامسونگ M13 | هزینه تعویض قطعات و زمان تحویل"
+ },
+ {
+  "path": "/repair-z-fold-samsung/",
+  "slug": "repair-z-fold-samsung",
+  "kind": "page",
+  "title": "تعمیر گوشی تاشو سامسونگ Z Fold | تعویض نمایشگر"
+ },
+ {
+  "path": "/repair-a25-samsung/",
+  "slug": "repair-a25-samsung",
+  "kind": "page",
+  "title": "تعمیر گوشی سامسونگ A25 | تعویض ال سی دی، باتری و برد"
+ },
+ {
+  "path": "/samsung-m31repair/",
+  "slug": "samsung-m31repair",
+  "kind": "page",
+  "title": "تعمیر گوشی سامسونگ M31 | قیمت تعویض ال سی دی و باتری"
+ },
+ {
+  "path": "/samsung-s23-phone-repair/",
+  "slug": "samsung-s23-phone-repair",
+  "kind": "page",
+  "title": "تعمیر گوشی سامسونگ S23 | تعویض گلس و باتری"
+ },
+ {
+  "path": "/samsung-tablet-lcd-replacement-cost/",
+  "slug": "samsung-tablet-lcd-replacement-cost",
+  "kind": "article",
+  "title": "هزینه تعویض ال سی دی تبلت سامسونگ ۱۴۰۵ | Tab A و Tab S"
+ },
+ {
+  "path": "/samsung-refrigerator-frost/",
+  "slug": "samsung-refrigerator-frost",
+  "kind": "article",
+  "title": "علت برفک زدن یخچال سامسونگ نوفراست و راه حل آن"
+ },
+ {
+  "path": "/samsung-microwave-error-codes/",
+  "slug": "samsung-microwave-error-codes",
+  "kind": "article",
+  "title": "کد خطای ماکروفر سامسونگ | معنی SE، C-d0، C-20 و E-24"
+ },
+ {
+  "path": "/samsung-phone-country-code/",
+  "slug": "samsung-phone-country-code",
+  "kind": "article",
+  "title": "کد کشور گوشی سامسونگ؛ گوشی من ساخت کجاست و اصل است یا نه؟"
+ },
+ {
+  "path": "/samsung-washing-machine-not-draining/",
+  "slug": "samsung-washing-machine-not-draining",
+  "kind": "article",
+  "title": "تخلیه نکردن آب لباسشویی سامسونگ | تمیز کردن فیلتر"
+ },
+ {
+  "path": "/samsung-phone-registry-imei-check/",
+  "slug": "samsung-phone-registry-imei-check",
+  "kind": "article",
+  "title": "رجیستری گوشی سامسونگ و استعلام IMEI | راهنمای همتا"
+ },
+ {
+  "path": "/samsung-washing-machine-error-codes/",
+  "slug": "samsung-washing-machine-error-codes",
+  "kind": "article",
+  "title": "کد خطای لباسشویی سامسونگ | معنی 4E، 5E، UE و LE"
+ },
+ {
+  "path": "/samsung-dishwasher-error-codes/",
+  "slug": "samsung-dishwasher-error-codes",
+  "kind": "article",
+  "title": "ارور ظرفشویی سامسونگ | معنی 4C و LC و رفع مشکلات رایج"
+ },
+ {
+  "path": "/samsung-smart-switch/",
+  "slug": "samsung-smart-switch",
+  "kind": "article",
+  "title": "اسمارت سوییچ سامسونگ | آموزش انتقال اطلاعات با Smart Switch"
+ },
+ {
+  "path": "/samsung-washing-machine-descaler/",
+  "slug": "samsung-washing-machine-descaler",
+  "kind": "article",
+  "title": "پودر جرم گیر لباسشویی سامسونگ | روش استفاده و مقدار درست"
+ },
+ {
+  "path": "/samsung-vacuum-cleaner-error-codes/",
+  "slug": "samsung-vacuum-cleaner-error-codes",
+  "kind": "article",
+  "title": "کد خطای جاروبرقی سامسونگ | معنی چراغ چشمک زن و راه حل"
+ },
+ {
+  "path": "/samsung-tv-sound-but-no-picture/",
+  "slug": "samsung-tv-sound-but-no-picture",
+  "kind": "article",
+  "title": "تلویزیون سامسونگ صدا دارد تصویر ندارد | ۶ علت و راه حل"
+ },
+ {
+  "path": "/samsung-air-conditioner-error-codes/",
+  "slug": "samsung-air-conditioner-error-codes",
+  "kind": "article",
+  "title": "کد خطای کولر گازی سامسونگ | جدول کامل ارورها و راه حل"
+ },
+ {
+  "path": "/samsung-swollen-battery/",
+  "slug": "samsung-swollen-battery",
+  "kind": "article",
+  "title": "باد کردن باتری گوشی سامسونگ | خطرها و اقدام فوری"
+ },
+ {
+  "path": "/samsung-monitor-no-picture/",
+  "slug": "samsung-monitor-no-picture",
+  "kind": "article",
+  "title": "مانیتور سامسونگ روشن می شود ولی تصویر ندارد؛ علت ها و راه حل"
+ },
+ {
+  "path": "/samsung-green-line-on-screen/",
+  "slug": "samsung-green-line-on-screen",
+  "kind": "article",
+  "title": "خط سبز روی صفحه گوشی سامسونگ | نرم افزاری یا تعویض ال سی دی؟"
+ },
+ {
+  "path": "/samsung-battery-health-check/",
+  "slug": "samsung-battery-health-check",
+  "kind": "article",
+  "title": "سلامت باتری سامسونگ | ۶ روش چک کردن با کد و تنظیمات"
+ },
+ {
+  "path": "/samsung-watch-not-connecting-to-phone/",
+  "slug": "samsung-watch-not-connecting-to-phone",
+  "kind": "article",
+  "title": "وصل نشدن ساعت سامسونگ به گوشی | راه حل قدم به قدم"
+ },
+ {
+  "path": "/difference-between-glass-and-lcd-replacement/",
+  "slug": "difference-between-glass-and-lcd-replacement",
+  "kind": "article",
+  "title": "تفاوت تعویض گلس و ال سی دی گوشی | تشخیص و هزینه"
+ },
+ {
+  "path": "/samsung-hard-reset/",
+  "slug": "samsung-hard-reset",
+  "kind": "article",
+  "title": "هارد ریست سامسونگ با دکمه | ورود به Recovery همه مدل ها"
+ },
+ {
+  "path": "/remove-google-account-samsung/",
+  "slug": "remove-google-account-samsung",
+  "kind": "article",
+  "title": "حذف اکانت گوگل سامسونگ و قفل FRP | روش امن و قانونی"
+ },
+ {
+  "path": "/samsung-tv-not-turning-on/",
+  "slug": "samsung-tv-not-turning-on",
+  "kind": "article",
+  "title": "علت روشن نشدن تلویزیون سامسونگ | ۷ راه حل"
+ },
+ {
+  "path": "/samsung-battery-drain-after-update/",
+  "slug": "samsung-battery-drain-after-update",
+  "kind": "article",
+  "title": "افت شارژ گوشی سامسونگ بعد از آپدیت | علت و راه حل"
+ },
+ {
+  "path": "/samsung-z-fold-8-flip-8-repair-guide/",
+  "slug": "samsung-z-fold-8-flip-8-repair-guide",
+  "kind": "article",
+  "title": "تعمیر Galaxy Z Fold 8 و Z Flip 8 | هزینه نمایشگر و لولا"
+ },
+ {
+  "path": "/samsung-self-repair-and-genuine-parts/",
+  "slug": "samsung-self-repair-and-genuine-parts",
+  "kind": "article",
+  "title": "خودتعمیری سامسونگ و قطعه اصل | راهنمای کامل"
+ },
+ {
+  "path": "/samsung-one-ui-update-problems/",
+  "slug": "samsung-one-ui-update-problems",
+  "kind": "article",
+  "title": "مشکلات آپدیت One UI سامسونگ | راهنمای رفع ایراد"
+ },
+ {
+  "path": "/samsung-refrigerator-error-codes/",
+  "slug": "samsung-refrigerator-error-codes",
+  "kind": "article",
+  "title": "کدهای خطای یخچال سامسونگ | معنی ارورها و راه حل"
+ },
+ {
+  "path": "/samsung-phone-overheating-causes/",
+  "slug": "samsung-phone-overheating-causes",
+  "kind": "article",
+  "title": "علت داغ شدن گوشی سامسونگ | تشخیص و راه حل"
+ },
+ {
+  "path": "/samsung-original-lcd-detection/",
+  "slug": "samsung-original-lcd-detection",
+  "kind": "article",
+  "title": "تشخیص ال سی دی اصل سامسونگ | هفت تست عملی"
+ },
+ {
+  "path": "/samsung-water-damage-ip68-guide/",
+  "slug": "samsung-water-damage-ip68-guide",
+  "kind": "article",
+  "title": "آبدیدگی گوشی سامسونگ و استاندارد IP68 | راهنمای کامل"
+ },
+ {
+  "path": "/samsung-tv-common-problems/",
+  "slug": "samsung-tv-common-problems",
+  "kind": "article",
+  "title": "مشکلات رایج تلویزیون سامسونگ | تشخیص و تعمیر"
+ },
+ {
+  "path": "/samsung-charging-port-repair-guide/",
+  "slug": "samsung-charging-port-repair-guide",
+  "kind": "article",
+  "title": "شارژ نشدن گوشی سامسونگ | علت ها و تعمیر سوکت"
+ },
+ {
+  "path": "/cost-of-replacing-a-samsung-phone-lcd-in-1405/",
+  "slug": "cost-of-replacing-a-samsung-phone-lcd-in-1405",
+  "kind": "article",
+  "title": "هزینه تعویض LCD سامسونگ ۱۴۰۵ | قیمت روز هر مدل"
+ },
+ {
+  "path": "/what-is-samsung-boot-loop-and-how-to-fix-it/",
+  "slug": "what-is-samsung-boot-loop-and-how-to-fix-it",
+  "kind": "article",
+  "title": "بوت لوپ سامسونگ چیست و چگونه آن را برطرف کنیم؟"
+ },
+ {
+  "path": "/what-is-samsung-frp-lock-and-how-to-remove-it/",
+  "slug": "what-is-samsung-frp-lock-and-how-to-remove-it",
+  "kind": "article",
+  "title": "قفل FRP سامسونگ چیست و چگونه آن را حذف کنیم؟"
+ },
+ {
+  "path": "/kernel-panic-upload-mode-solution-for-samsung-problem/",
+  "slug": "kernel-panic-upload-mode-solution-for-samsung-problem",
+  "kind": "article",
+  "title": "kernel panic upload mode حل مشکل سامسونگ"
+ },
+ {
+  "path": "/how-to-read-blocked-messages-on-samsung-phone/",
+  "slug": "how-to-read-blocked-messages-on-samsung-phone",
+  "kind": "article",
+  "title": "خواندن پیام های مسدود شده در گوشی سامسونگ و چرا نمی آید"
+ },
+ {
+  "path": "/are-samsung-foldable-phones-worth-buying/",
+  "slug": "are-samsung-foldable-phones-worth-buying",
+  "kind": "article",
+  "title": "آیا گوشی های تاشو سامسونگ ارزش خرید دارد؟"
+ },
+ {
+  "path": "/all-about-samsung-z-flip-7-specifications/",
+  "slug": "all-about-samsung-z-flip-7-specifications",
+  "kind": "article",
+  "title": "همه چیز در مورد مشخصات سامسونگ z flip 7"
+ },
+ {
+  "path": "/comparing-samsungs-one-ui-with-raw-android-which-one-gives-a-better-experience/",
+  "slug": "comparing-samsungs-one-ui-with-raw-android-which-one-gives-a-better-experience",
+  "kind": "article",
+  "title": "مقایسه One UI سامسونگ با اندروید خام"
+ },
+ {
+  "path": "/انواع-سری-های-گوشی-سامسونگ/",
+  "slug": "انواع-سری-های-گوشی-سامسونگ",
+  "kind": "article",
+  "title": "انواع سری های گوشی سامسونگ | راهنمای کامل خانواده گلکسی"
+ },
+ {
+  "path": "/حل-مشکل-کارنکردن-سنسور-اثرانگشت-گوشی-س/",
+  "slug": "حل-مشکل-کارنکردن-سنسور-اثرانگشت-گوشی-س",
+  "kind": "article",
+  "title": "حل مشکل کارنکردن سنسور اثرانگشت گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-camera-repair/",
+  "slug": "samsung-phone-camera-repair",
+  "kind": "article",
+  "title": "تعمیر دوربین گوشی سامسونگ | رفع تاری و کار نکردن دوربین"
+ },
+ {
+  "path": "/mobile-software-repairs/",
+  "slug": "mobile-software-repairs",
+  "kind": "article",
+  "title": "تعمیرات نرم افزاری موبایل در مرکز خدمات سامسونگ"
+ },
+ {
+  "path": "/اینترنت-گوشی-سامسونگ-وصل-است-ولی-کار-نم/",
+  "slug": "اینترنت-گوشی-سامسونگ-وصل-است-ولی-کار-نم",
+  "kind": "article",
+  "title": "اینترنت گوشی سامسونگ وصل است ولی کار نمی کند"
+ },
+ {
+  "path": "/samsung-persian-keyboard/",
+  "slug": "samsung-persian-keyboard",
+  "kind": "article",
+  "title": "حل مشکل کیبورد فارسی در گوشی سامسونگ"
+ },
+ {
+  "path": "/volte-on-samsung/",
+  "slug": "volte-on-samsung",
+  "kind": "article",
+  "title": "آموزش فعال کردن volte در گوشی سامسونگ"
+ },
+ {
+  "path": "/back-up-line-on-a-samsung-phone/",
+  "slug": "back-up-line-on-a-samsung-phone",
+  "kind": "article",
+  "title": "چگونه پشت خطی گوشی سامسونگ را فعال کنیم؟"
+ },
+ {
+  "path": "/همه-چیز-در-مورد-پرچمدار-جدید-سامسونگ-s26-ultra/",
+  "slug": "همه-چیز-در-مورد-پرچمدار-جدید-سامسونگ-s26-ultra",
+  "kind": "article",
+  "title": "همه چیز در مورد پرچمدار جدید سامسونگ s26 ultra"
+ },
+ {
+  "path": "/samsung-internet-cut-tips/",
+  "slug": "samsung-internet-cut-tips",
+  "kind": "article",
+  "title": "5 نکته مهم که قبل از قطع اینترنت بین المللی در گوشی سامسونگ"
+ },
+ {
+  "path": "/recovery-samsung-sms/",
+  "slug": "recovery-samsung-sms",
+  "kind": "article",
+  "title": "بازیابی اس ام اس های پاک شده از گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-5g-problem-in-iran/",
+  "slug": "samsung-5g-problem-in-iran",
+  "kind": "article",
+  "title": "چرا گوشی سامسونگ به 5G وصل نمی شود؟"
+ },
+ {
+  "path": "/samsung-secret-codes/",
+  "slug": "samsung-secret-codes",
+  "kind": "article",
+  "title": "کدهای مخفی سامسونگ | تست ال سی دی"
+ },
+ {
+  "path": "/links-not-opening-in-sms-on-samsung-phone/",
+  "slug": "links-not-opening-in-sms-on-samsung-phone",
+  "kind": "article",
+  "title": "رفع مشکل باز نشدن لینک ها در پیامک گوشی سامسونگ"
+ },
+ {
+  "path": "/problem-receiving-digital-networks-on-samsung-tv/",
+  "slug": "problem-receiving-digital-networks-on-samsung-tv",
+  "kind": "article",
+  "title": "رفع مشکل در دریافت شبکه های دیجیتال در تلویزیون سامسونگ"
+ },
+ {
+  "path": "/samsung-anti-hacking/",
+  "slug": "samsung-anti-hacking",
+  "kind": "article",
+  "title": "چگونه گوشی سامسونگ را ضد هک کنیم؟"
+ },
+ {
+  "path": "/why-are-samsung-phones-popular-in-iran/",
+  "slug": "why-are-samsung-phones-popular-in-iran",
+  "kind": "article",
+  "title": "چرا گوشی های سامسونگ در ایران محبوب هستند؟"
+ },
+ {
+  "path": "/reasons-why-a-samsung-phone-suddenly-turns-off-and-wont-turn-on/",
+  "slug": "reasons-why-a-samsung-phone-suddenly-turns-off-and-wont-turn-on",
+  "kind": "article",
+  "title": "علت خاموش شدن ناگهانی گوشی سامسونگ و روشن نشدن آن"
+ },
+ {
+  "path": "/de-error-on-samsung-washing-machine/",
+  "slug": "de-error-on-samsung-washing-machine",
+  "kind": "article",
+  "title": "خطای DE ماشین لباسشویی سامسونگ | علت و رفع در محل"
+ },
+ {
+  "path": "/fix-error-df-dferh-01-on-google-play/",
+  "slug": "fix-error-df-dferh-01-on-google-play",
+  "kind": "article",
+  "title": "رفع خطای DF-DFERH-01 در گوگل پلی | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/picture-in-picture-feature-on-samsung/",
+  "slug": "picture-in-picture-feature-on-samsung",
+  "kind": "article",
+  "title": "فعال سازی و استفاده از قابلیت تصویر در تصویر گوشی سامسونگ"
+ },
+ {
+  "path": "/transferring-ownership-of-a-samsung-phone/",
+  "slug": "transferring-ownership-of-a-samsung-phone",
+  "kind": "article",
+  "title": "روش های مختلف انتقال مالکیت گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-data-recovery/",
+  "slug": "samsung-phone-data-recovery",
+  "kind": "article",
+  "title": "بازیابی اطلاعات گوشی سامسونگ؛ از سامسونگ کلود تا گوشی خراب"
+ },
+ {
+  "path": "/how-to-use-multi-window-on-samsung/",
+  "slug": "how-to-use-multi-window-on-samsung",
+  "kind": "article",
+  "title": "چگونه از قابلیت چند پنجره ای (Multi"
+ },
+ {
+  "path": "/samsung-tv-error-codes/",
+  "slug": "samsung-tv-error-codes",
+  "kind": "article",
+  "title": "رفع کدهای خطای تلویزیون سامسونگ: راهنمای جامع و کامل"
+ },
+ {
+  "path": "/samsung-bixby-assistant/",
+  "slug": "samsung-bixby-assistant",
+  "kind": "article",
+  "title": "راهنمای کامل استفاده از bixby در گوشی سامسونگ"
+ },
+ {
+  "path": "/old-samsung-mobile-phone-repairs/",
+  "slug": "old-samsung-mobile-phone-repairs",
+  "kind": "article",
+  "title": "تعمیر موبایل قدیمی سامسونگ | تامین قطعه مدل های قدیمی"
+ },
+ {
+  "path": "/what-is-the-best-samsung-gaming-phone/",
+  "slug": "what-is-the-best-samsung-gaming-phone",
+  "kind": "article",
+  "title": "بهترین گوشی گیمینگ سامسونگ کدام است؟"
+ },
+ {
+  "path": "/moisture-error-on-samsung-phone/",
+  "slug": "moisture-error-on-samsung-phone",
+  "kind": "article",
+  "title": "رفع ارور رطوبت گوشی سامسونگ A55، A54 و A52"
+ },
+ {
+  "path": "/samsung-camera-not-focusing/",
+  "slug": "samsung-camera-not-focusing",
+  "kind": "article",
+  "title": "رفع مشکل عدم فوکوس دوربین سامسونگ"
+ },
+ {
+  "path": "/samsung-s25/",
+  "slug": "samsung-s25",
+  "kind": "article",
+  "title": "از شایعه تا واقعیت! همه چیز در مورد گوشی جدید s25 سامسونگ"
+ },
+ {
+  "path": "/installing-filmo-on-samsung-tv/",
+  "slug": "installing-filmo-on-samsung-tv",
+  "kind": "article",
+  "title": "نحوه نصب فیلیمو روی تلویزیون سامسونگ"
+ },
+ {
+  "path": "/contact-is-not-available/",
+  "slug": "contact-is-not-available",
+  "kind": "article",
+  "title": "مخاطب در دسترس نمی باشد یعنی چه؟ علت و رفع پیغام"
+ },
+ {
+  "path": "/not-connecting-samsung-tv-to-wi-fi/",
+  "slug": "not-connecting-samsung-tv-to-wi-fi",
+  "kind": "article",
+  "title": "آموزش کامل رفع مشکل عدم اتصال تلویزیون سامسونگ به وای فای"
+ },
+ {
+  "path": "/solution-unfortunately-the-program-has-been-discontinued-in-samsung/",
+  "slug": "solution-unfortunately-the-program-has-been-discontinued-in-samsung",
+  "kind": "article",
+  "title": "رفع مشکل متاسفانه برنامه متوقف شده است در سامسونگ"
+ },
+ {
+  "path": "/exit-samsung-downloading-mode/",
+  "slug": "exit-samsung-downloading-mode",
+  "kind": "article",
+  "title": "حل مشکل دانلودینگ گوشی سامسونگ + نحوه خروج از این حالت"
+ },
+ {
+  "path": "/why-does-my-samsung-tablet-not-turn-on/",
+  "slug": "why-does-my-samsung-tablet-not-turn-on",
+  "kind": "article",
+  "title": "چرا تبلت سامسونگ من روشن نمی شود؟ راهنمای رفع مشکل"
+ },
+ {
+  "path": "/shadow-falling-on-samsung-phone-screen/",
+  "slug": "shadow-falling-on-samsung-phone-screen",
+  "kind": "article",
+  "title": "دلیل سایه افتادن صفحه گوشی سامسونگ چیست؟ + روش های حل مشکل"
+ },
+ {
+  "path": "/samsung-vacuum-cleaner-not-turning-on/",
+  "slug": "samsung-vacuum-cleaner-not-turning-on",
+  "kind": "article",
+  "title": "چرا جاروبرقی سامسونگ روشن نمی شود؟"
+ },
+ {
+  "path": "/samsung-refrigerator-not-making-ice/",
+  "slug": "samsung-refrigerator-not-making-ice",
+  "kind": "article",
+  "title": "علت یخ نساختن یخچال ساید سامسونگ و راه حل قدم به قدم"
+ },
+ {
+  "path": "/common-android-14-problems-on-samsung/",
+  "slug": "common-android-14-problems-on-samsung",
+  "kind": "article",
+  "title": "مشکل اندروید 14 برای سامسونگ بعد از آپدیت چیست؟"
+ },
+ {
+  "path": "/fixing-the-problem-of-samsung-phone-clock-going-forward/",
+  "slug": "fixing-the-problem-of-samsung-phone-clock-going-forward",
+  "kind": "article",
+  "title": "راهنمای جامع رفع مشکل جلو رفتن ساعت گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-screen-freezes/",
+  "slug": "samsung-phone-screen-freezes",
+  "kind": "article",
+  "title": "راه حل های فوری رفع مشکل فریز شدن صفحه گوشی سامسونگ!"
+ },
+ {
+  "path": "/android-15/",
+  "slug": "android-15",
+  "kind": "article",
+  "title": "آیا اندروید 15 برای گوشی سامسونگ من عرضه میشه؟"
+ },
+ {
+  "path": "/not-registered-on-the-network/",
+  "slug": "not-registered-on-the-network",
+  "kind": "article",
+  "title": "10 روش حل مشکل روی شبکه ثبت نشده است در گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-one-ui-user-interface/",
+  "slug": "samsung-one-ui-user-interface",
+  "kind": "article",
+  "title": "6 مشکل رایج رابط کاربری One UI سامسونگ + نحوه رفع مشکلات"
+ },
+ {
+  "path": "/samsung-phone-gallery/",
+  "slug": "samsung-phone-gallery",
+  "kind": "article",
+  "title": "رفع مشکل گالری گوشی سامسونگ | حل مشکل عدم نمایش ویدیو در"
+ },
+ {
+  "path": "/samsung-package-not-turning-on/",
+  "slug": "samsung-package-not-turning-on",
+  "kind": "article",
+  "title": "چرا پکیج سامسونگ روشن نمی شود؟ راهنمای گام به گام عیب یابی"
+ },
+ {
+  "path": "/samsung-phone-not-ringing/",
+  "slug": "samsung-phone-not-ringing",
+  "kind": "article",
+  "title": "چگونه مشکل زنگ نخوردن گوشی سامسونگ را رفع کنیم؟"
+ },
+ {
+  "path": "/samsung-reverse-charging/",
+  "slug": "samsung-reverse-charging",
+  "kind": "article",
+  "title": "آموزش فعال سازی شارژ معکوس سامسونگ"
+ },
+ {
+  "path": "/increase-the-speed-of-the-samsung-phone/",
+  "slug": "increase-the-speed-of-the-samsung-phone",
+  "kind": "article",
+  "title": "افزایش سرعت گوشی سامسونگ با چند ترفند ساده و سریع"
+ },
+ {
+  "path": "/recording-call-on-samsung-phone/",
+  "slug": "recording-call-on-samsung-phone",
+  "kind": "article",
+  "title": "ضبط مکالمه دو طرفه گوشی سامسونگ؛ کدام گوشی ها دارند؟"
+ },
+ {
+  "path": "/sim-card-not-recognized-in-samsung-phone/",
+  "slug": "sim-card-not-recognized-in-samsung-phone",
+  "kind": "article",
+  "title": "رفع مشکل عدم شناسایی سیم کارت در گوشی سامسونگ"
+ },
+ {
+  "path": "/unlock-samsung-phone-without-losing-data/",
+  "slug": "unlock-samsung-phone-without-losing-data",
+  "kind": "article",
+  "title": "باز کردن قفل گوشی سامسونگ بدون از دست رفتن اطلاعات!"
+ },
+ {
+  "path": "/find-my-mobile-in-samsung-phone/",
+  "slug": "find-my-mobile-in-samsung-phone",
+  "kind": "article",
+  "title": "نحوه فعال سازی Find My Mobile + نحوه کار با آن"
+ },
+ {
+  "path": "/google-voice-typing-on-samsung/",
+  "slug": "google-voice-typing-on-samsung",
+  "kind": "article",
+  "title": "چگونه تایپ صوتی گوشی سامسونگ را فعال و فارسی کنیم؟"
+ },
+ {
+  "path": "/samsung-s24fe/",
+  "slug": "samsung-s24fe",
+  "kind": "article",
+  "title": "گوشی سامسونگ S24 FE میانرده یا پرچمدار؟"
+ },
+ {
+  "path": "/lock-apps-on-samsung/",
+  "slug": "lock-apps-on-samsung",
+  "kind": "article",
+  "title": "قفل برنامه های گوشی سامسونگ از تنظیمات، بدون نصب برنامه"
+ },
+ {
+  "path": "/hide-apps-on-samsung/",
+  "slug": "hide-apps-on-samsung",
+  "kind": "article",
+  "title": "چگونه در گوشی سامسونگ برنامه ها را پنهان کنیم؟ | سام سرویس"
+ },
+ {
+  "path": "/how-to-connect-samsung-phone-to-tv/",
+  "slug": "how-to-connect-samsung-phone-to-tv",
+  "kind": "article",
+  "title": "چگونه گوشی سامسونگ را به تلویزیون وصل کنیم؟"
+ },
+ {
+  "path": "/how-to-activate-samsung-account/",
+  "slug": "how-to-activate-samsung-account",
+  "kind": "article",
+  "title": "چگونه سامسونگ اکانت را فعال کنیم؟ آموزش فارسی و بروزرسانی"
+ },
+ {
+  "path": "/the-most-broken-samsung-phones/",
+  "slug": "the-most-broken-samsung-phones",
+  "kind": "article",
+  "title": "اشنایی با پر خرابی ترین گوشی های سامسونگ؟"
+ },
+ {
+  "path": "/solving-the-samsung-phone-hang-problem/",
+  "slug": "solving-the-samsung-phone-hang-problem",
+  "kind": "article",
+  "title": "بهترین راه برای حل مشکل هنگ گوشی سامسونگ"
+ },
+ {
+  "path": "/solving-the-flashing-problem-of-the-samsung-phone-screen/",
+  "slug": "solving-the-flashing-problem-of-the-samsung-phone-screen",
+  "kind": "article",
+  "title": "روش های حل مشکل چشمک زدن صفحه گوشی سامسونگ"
+ },
+ {
+  "path": "/solving-the-black-screen-problem-of-samsung-phone/",
+  "slug": "solving-the-black-screen-problem-of-samsung-phone",
+  "kind": "article",
+  "title": "راه های حل مشکل سیاه شدن صفحه گوشی سامسونگ"
+ },
+ {
+  "path": "/the-problem-of-parsing-the-package-in-the-samsung-phone/",
+  "slug": "the-problem-of-parsing-the-package-in-the-samsung-phone",
+  "kind": "article",
+  "title": "حل مشکل تجزیه بسته در گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-microphone-repair/",
+  "slug": "samsung-phone-microphone-repair",
+  "kind": "article",
+  "title": "بهترین روش های تعمیر میکروفون گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-speaker-problem/",
+  "slug": "samsung-phone-speaker-problem",
+  "kind": "article",
+  "title": "علت و روش رفع مشکل بلندگوی گوشی سامسونگ"
+ },
+ {
+  "path": "/bluetooth-problems-in-samsung-phones/",
+  "slug": "bluetooth-problems-in-samsung-phones",
+  "kind": "article",
+  "title": "ترفند های رفع مشکلات بلوتوث در گوشی های سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-software-problems/",
+  "slug": "samsung-phone-software-problems",
+  "kind": "article",
+  "title": "رفع مشکلات نرم افزاری گوشی سامسونگ"
+ },
+ {
+  "path": "/the-problem-of-the-samsung-phone-being-occupied/",
+  "slug": "the-problem-of-the-samsung-phone-being-occupied",
+  "kind": "article",
+  "title": "علت اشغال بودن گوشی سامسونگ و رفع بوق اشغال بی دلیل"
+ },
+ {
+  "path": "/why-doesnt-the-samsung-phone-turn-on-after-the-update/",
+  "slug": "why-doesnt-the-samsung-phone-turn-on-after-the-update",
+  "kind": "article",
+  "title": "چرا گوشی سامسونگ بعد از اپدیت بالا نمیاد ؟"
+ },
+ {
+  "path": "/introducing-the-samsung-anti-hanging-program/",
+  "slug": "introducing-the-samsung-anti-hanging-program",
+  "kind": "article",
+  "title": "معرفی برنامه ضد هنگ گوشی سامسونگ"
+ },
+ {
+  "path": "/the-problem-of-disconnecting-and-connecting-wi-fi-of-samsung-phone/",
+  "slug": "the-problem-of-disconnecting-and-connecting-wi-fi-of-samsung-phone",
+  "kind": "article",
+  "title": "مشکل قطع و وصل شدن وای فای گوشی سامسونگ"
+ },
+ {
+  "path": "/solving-the-problem-of-not-receiving-the-telegram-code/",
+  "slug": "solving-the-problem-of-not-receiving-the-telegram-code",
+  "kind": "article",
+  "title": "حل مشکل عدم دریافت کد تلگرام | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/review-and-how-to-use-artificial-intelligence-capabilities-of-galaxy-ai/",
+  "slug": "review-and-how-to-use-artificial-intelligence-capabilities-of-galaxy-ai",
+  "kind": "article",
+  "title": "بررسی و نحوه استفاده از قابلیت های هوش مصنوعی Galaxy AI"
+ },
+ {
+  "path": "/problem-logging-into-samsung-account/",
+  "slug": "problem-logging-into-samsung-account",
+  "kind": "article",
+  "title": "مشکل ورود به سامسونگ اکانت؛ کد تایید نمی آید"
+ },
+ {
+  "path": "/incompatibility-of-samsung-apps/",
+  "slug": "incompatibility-of-samsung-apps",
+  "kind": "article",
+  "title": "رفع مشکل ناسازگاری برنامه ها در گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-charging-problem-a20s/",
+  "slug": "samsung-phone-charging-problem-a20s",
+  "kind": "article",
+  "title": "علت مشکل شارژ گوشی a20s | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/the-problem-of-frosting-of-the-phone-screen-a52s/",
+  "slug": "the-problem-of-frosting-of-the-phone-screen-a52s",
+  "kind": "article",
+  "title": "علت برفکی شدن صفحه گوشی سامسونگ a52s"
+ },
+ {
+  "path": "/phone-image-problem-a12/",
+  "slug": "phone-image-problem-a12",
+  "kind": "article",
+  "title": "مشکل تصویر گوشی A12 | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/samsung-vacuum-cleaner-filter-replacement/",
+  "slug": "samsung-vacuum-cleaner-filter-replacement",
+  "kind": "article",
+  "title": "راهنمای جامع تعویض فیلتر جاروبرقی سامسونگ"
+ },
+ {
+  "path": "/fix-the-problem-of-space-being-full-other/",
+  "slug": "fix-the-problem-of-space-being-full-other",
+  "kind": "article",
+  "title": "راهکار های رفع مشکل پر شدن فضای other | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/increase-the-ram-of-the-samsung-phone/",
+  "slug": "increase-the-ram-of-the-samsung-phone",
+  "kind": "article",
+  "title": "افزایش رم گوشی سامسونگ | روش واقعی و محدودیت ها"
+ },
+ {
+  "path": "/remove-samsung-account-without-password/",
+  "slug": "remove-samsung-account-without-password",
+  "kind": "article",
+  "title": "نحوه حذف سامسونگ اکانت بدون رمز"
+ },
+ {
+  "path": "/clear-cache-of-samsung-phone/",
+  "slug": "clear-cache-of-samsung-phone",
+  "kind": "article",
+  "title": "آموزش کامل پاک کردن حافظه پنهان گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-refrigerator-problems/",
+  "slug": "samsung-refrigerator-problems",
+  "kind": "article",
+  "title": "عیب یابی مشکلات رایج یخچال سامسونگ: راهنمای گام به گام"
+ },
+ {
+  "path": "/fixing-the-problem-of-android-13-conversation-recording-on-samsung-phones/",
+  "slug": "fixing-the-problem-of-android-13-conversation-recording-on-samsung-phones",
+  "kind": "article",
+  "title": "رفع مشکل ضبط مکالمه اندروید 13 در گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-microwave-problems/",
+  "slug": "samsung-microwave-problems",
+  "kind": "article",
+  "title": "مشکلات رایج مایکروفر سامسونگ و راه حل های ساده"
+ },
+ {
+  "path": "/disconnecting-and-connecting-usb-of-samsung-phone/",
+  "slug": "disconnecting-and-connecting-usb-of-samsung-phone",
+  "kind": "article",
+  "title": "رابط USB وصل شد جدا شد سامسونگ یعنی چه؟ علت و رفع"
+ },
+ {
+  "path": "/samsung-laptop-memory-upgrade/",
+  "slug": "samsung-laptop-memory-upgrade",
+  "kind": "article",
+  "title": "افزایش حافظه لپ تاپ سامسونگ: راهنمای جامع برای ارتقا"
+ },
+ {
+  "path": "/what-is-overclockwhat-is-overclocking/",
+  "slug": "what-is-overclockwhat-is-overclocking",
+  "kind": "article",
+  "title": "اورکلاک سیستم یعنی چه؟ مزایا و معایب"
+ },
+ {
+  "path": "/why-is-your-samsung-washing-machine-leaking/",
+  "slug": "why-is-your-samsung-washing-machine-leaking",
+  "kind": "article",
+  "title": "چکه کردن لباسشویی سامسونگ از چیست ؟ 💦 نشت اب لباسشویی"
+ },
+ {
+  "path": "/samsung-laptop-cooling/",
+  "slug": "samsung-laptop-cooling",
+  "kind": "article",
+  "title": "ترفند هایی برای خنک کردن لپ تاپ سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-charging-color/",
+  "slug": "samsung-phone-charging-color",
+  "kind": "article",
+  "title": "رنگ شارژ گوشی سامسونگ"
+ },
+ {
+  "path": "/how-to-speed-up-samsung-laptop/",
+  "slug": "how-to-speed-up-samsung-laptop",
+  "kind": "article",
+  "title": "بهبود سرعت لپ تاپ سامسونگ شما با چند ترفند ساده"
+ },
+ {
+  "path": "/not-installing-the-program-on-the-samsung-phone/",
+  "slug": "not-installing-the-program-on-the-samsung-phone",
+  "kind": "article",
+  "title": "علت نصب نشدن برنامه در گوشی سامسونگ چیست؟ + روش حل مشکل"
+ },
+ {
+  "path": "/fix-a70-charging-problem/",
+  "slug": "fix-a70-charging-problem",
+  "kind": "article",
+  "title": "رفع مشکل شارژ گوشی a70 سامسونگ"
+ },
+ {
+  "path": "/fix-samsung-fingerprint-calibration-problem/",
+  "slug": "fix-samsung-fingerprint-calibration-problem",
+  "kind": "article",
+  "title": "کالیبراسیون اثر انگشت سامسونگ؛ کد تست و روش درست"
+ },
+ {
+  "path": "/fix-problem-of-music-player-in-samsung/",
+  "slug": "fix-problem-of-music-player-in-samsung",
+  "kind": "article",
+  "title": "علت پخش نشدن آهنگ در گوشی سامسونگ و بسته شدن موزیک پلیر"
+ },
+ {
+  "path": "/fix-error-screen-overlay-detectedon-samsung/",
+  "slug": "fix-error-screen-overlay-detectedon-samsung",
+  "kind": "article",
+  "title": "رفع ارور \"Screen Overlay Detected\" در گوشی سامسونگ"
+ },
+ {
+  "path": "/fix-samsung-accidental-touch-problem/",
+  "slug": "fix-samsung-accidental-touch-problem",
+  "kind": "article",
+  "title": "غیر فعال کردن محافظت از لمس اتفاقی سامسونگ (حالت جیب)"
+ },
+ {
+  "path": "/solve-the-problem-of-automatic-conversion-of-sms-to-mms/",
+  "slug": "solve-the-problem-of-automatic-conversion-of-sms-to-mms",
+  "kind": "article",
+  "title": "حل مشکل پیام طولانی در گوشی سامسونگ 📩"
+ },
+ {
+  "path": "/samsung-mic-is-not-working/",
+  "slug": "samsung-mic-is-not-working",
+  "kind": "article",
+  "title": "علت نرفتن صدا در گوشی سامسونگ هنگام مکالمه 🎤"
+ },
+ {
+  "path": "/repair-samsung-mobile-speaker/",
+  "slug": "repair-samsung-mobile-speaker",
+  "kind": "article",
+  "title": "رفع مشکل اسپیکر گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-overheating-problem/",
+  "slug": "samsung-phone-overheating-problem",
+  "kind": "article",
+  "title": "حل مشکل داغ شدن گوشی سامسونگ 🔥"
+ },
+ {
+  "path": "/internet-not-working-on-the-samsung/",
+  "slug": "internet-not-working-on-the-samsung",
+  "kind": "article",
+  "title": "اینترنت گوشی سامسونگ وصل است ولی کار نمی کند؛ علت و رفع"
+ },
+ {
+  "path": "/samsung-galaxy-s25/",
+  "slug": "samsung-galaxy-s25",
+  "kind": "article",
+  "title": "بررسی جزئیات گوشی سامسونگ گلکسی S25"
+ },
+ {
+  "path": "/samsung-phone-recovery/",
+  "slug": "samsung-phone-recovery",
+  "kind": "article",
+  "title": "معرفی 8 برنامه برای ریکاوری اطلاعات موبایل + آموزش تصویری"
+ },
+ {
+  "path": "/repairing-damaged-samsung-phones/",
+  "slug": "repairing-damaged-samsung-phones",
+  "kind": "article",
+  "title": "تعمیر گوشی آب خورده سامسونگ | اقدام فوری و شانس نجات"
+ },
+ {
+  "path": "/samsung-laptop-speaker-problem/",
+  "slug": "samsung-laptop-speaker-problem",
+  "kind": "article",
+  "title": "مشکل اسپیکر لپ تاپ سامسونگ + راهکارهای حل مشکل"
+ },
+ {
+  "path": "/fix-your-connection-is-not-private-problem/",
+  "slug": "fix-your-connection-is-not-private-problem",
+  "kind": "article",
+  "title": "رفع مشکل اتصال شما خصوصی نیست در گوشی | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/fixing-samsung-touch-screen/",
+  "slug": "fixing-samsung-touch-screen",
+  "kind": "article",
+  "title": "رفع مشکل تاچ گوشی سامسونگ | علت لمس نشدن و راه حل"
+ },
+ {
+  "path": "/not-charging-the-samsung-phone/",
+  "slug": "not-charging-the-samsung-phone",
+  "kind": "article",
+  "title": "مشکل شارژ نشدن گوشی سامسونگ | علت و رفع سوکت و باتری"
+ },
+ {
+  "path": "/samsung-phone-cant-connect-to-laptop/",
+  "slug": "samsung-phone-cant-connect-to-laptop",
+  "kind": "article",
+  "title": "مشکل اتصال گوشی سامسونگ به کامپیوتر و لپ تاپ"
+ },
+ {
+  "path": "/samsung-laptop-bluetooth-probleb-repair/",
+  "slug": "samsung-laptop-bluetooth-probleb-repair",
+  "kind": "article",
+  "title": "مشکل بلوتوث لپ تاپ سامسونگ + راه حل های کاربردی"
+ },
+ {
+  "path": "/samsung-laptop-not-turning-on/",
+  "slug": "samsung-laptop-not-turning-on",
+  "kind": "article",
+  "title": "مشکل روشن نشدن لپ تاپ سامسونگ + دلایل و راه حل ها"
+ },
+ {
+  "path": "/samsung-mobile-gps-not-working/",
+  "slug": "samsung-mobile-gps-not-working",
+  "kind": "article",
+  "title": "مشکل کار نکردن جی پی اس در گوشی سامسونگ + دلایل و راه حل ها"
+ },
+ {
+  "path": "/samsung-no-signal/",
+  "slug": "samsung-no-signal",
+  "kind": "article",
+  "title": "علت آنتن ندادن گوشی سامسونگ و ۵ تست پیش از تعمیر"
+ },
+ {
+  "path": "/used-samsung-phone-test/",
+  "slug": "used-samsung-phone-test",
+  "kind": "article",
+  "title": "نحوه تست گوشی سامسونگ کارکرده قبل از خرید"
+ },
+ {
+  "path": "/samsung-problem/",
+  "slug": "samsung-problem",
+  "kind": "article",
+  "title": "مشکلات رایج گوشی سامسونگ | دلایل و راه حل ها"
+ },
+ {
+  "path": "/samsung-phone-backup/",
+  "slug": "samsung-phone-backup",
+  "kind": "article",
+  "title": "بکاپ گرفتن از گوشی سامسونگ؛ ۴ روش کامل و مطمئن"
+ },
+ {
+  "path": "/compare-a70-and-mi9tcamera/",
+  "slug": "compare-a70-and-mi9tcamera",
+  "kind": "article",
+  "title": "مقایسه دوربین a70 و mi9t | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/samsung-tablet-touch/",
+  "slug": "samsung-tablet-touch",
+  "kind": "article",
+  "title": "تعمیر تاچ تبلت سامسونگ | تعویض گلس و ال سی دی"
+ },
+ {
+  "path": "/samsung-tab-a-tablet-speaker/",
+  "slug": "samsung-tab-a-tablet-speaker",
+  "kind": "article",
+  "title": "تعمیر اسپیکر تبلت Tab A سامسونگ | رفع مشکل قطع صدا"
+ },
+ {
+  "path": "/samsung-phone-hard-drive/",
+  "slug": "samsung-phone-hard-drive",
+  "kind": "article",
+  "title": "اطلاعات کامل در مورد هارد گوشی سامسونگ"
+ },
+ {
+  "path": "/samsung-smartwatch/",
+  "slug": "samsung-smartwatch",
+  "kind": "article",
+  "title": "ساعت هوشمند سامسونگ | ، تعمیرات موبایل"
+ },
+ {
+  "path": "/samsung-note-20/",
+  "slug": "samsung-note-20",
+  "kind": "article",
+  "title": "گوشی Note 20 سامسونگ | تعمیرات موبایل"
+ },
+ {
+  "path": "/types-of-phoneglasses/",
+  "slug": "types-of-phoneglasses",
+  "kind": "article",
+  "title": "انواع گلس های گوشی | تعمیرات موبایل | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-charging-socket/",
+  "slug": "samsung-phone-charging-socket",
+  "kind": "article",
+  "title": "دلایل خرابی سوکت شارژ گوشی سامسونگ"
+ },
+ {
+  "path": "/emergency-call-problem/",
+  "slug": "emergency-call-problem",
+  "kind": "article",
+  "title": "مشکل تماس اضطراری | تعمیرات موبایل سامسونگ"
+ },
+ {
+  "path": "/reset-the-phone-without-deleting-the-data/",
+  "slug": "reset-the-phone-without-deleting-the-data",
+  "kind": "article",
+  "title": "ریست کردن گوشی بدون حذف اطلاعات | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/compare-asus-and-samsung-laptops/",
+  "slug": "compare-asus-and-samsung-laptops",
+  "kind": "article",
+  "title": "مقایسه لپ تاپ ایسوس و سامسونگ | تعمیرات لپ تاپ سامسونگ"
+ },
+ {
+  "path": "/install-windows-10/",
+  "slug": "install-windows-10",
+  "kind": "article",
+  "title": "نصب ویندوز 10 | تعمیرات نرم افزاری | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/instagram-password-recovery/",
+  "slug": "instagram-password-recovery",
+  "kind": "article",
+  "title": "بازیابی رمز اینستاگرام | تعمیرات موبایل سامسونگ"
+ },
+ {
+  "path": "/samsung-phone-getshot/",
+  "slug": "samsung-phone-getshot",
+  "kind": "article",
+  "title": "داغ شدن گوشی سامسونگ | تعمیرات موبایل سامسونگ"
+ },
+ {
+  "path": "/samsung-mobile-phone-repair-in-tehran/",
+  "slug": "samsung-mobile-phone-repair-in-tehran",
+  "kind": "article",
+  "title": "تعمیر موبایل سامسونگ تهران | پذیرش حضوری و پیک رایگان"
+ },
+ {
+  "path": "/samsung-galaxy-a80/",
+  "slug": "samsung-galaxy-a80",
+  "kind": "article",
+  "title": "سامسونگ گلکسی A80 | تعمیرات انواع موبایل سامسونگ"
+ },
+ {
+  "path": "/samsung-new-mobile/",
+  "slug": "samsung-new-mobile",
+  "kind": "article",
+  "title": "موبایل جدید سامسونگ | بررسی مشخصات و قیمت مدل های روز"
+ },
+ {
+  "path": "/samsung-new-phone/",
+  "slug": "samsung-new-phone",
+  "kind": "article",
+  "title": "گوشی جدید سامسونگ | معرفی و بررسی مدل های تازه گلکسی"
+ },
+ {
+  "path": "/s20-ultra/",
+  "slug": "s20-ultra",
+  "kind": "article",
+  "title": "بررسی گوشی سامسونگ S20 Ultra | مشخصات و مشکلات رایج"
+ },
+ {
+  "path": "/drk-error/",
+  "slug": "drk-error",
+  "kind": "article",
+  "title": "رفع ارور DRK گوشی سامسونگ | علت و راه حل قطعی"
+ },
+ {
+  "path": "/galaxy-s8-problems/",
+  "slug": "galaxy-s8-problems",
+  "kind": "article",
+  "title": "مشکلات معمول گلکسی s8 و راه برطرف کردن آن ها"
+ },
+ {
+  "path": "/گلکسی-نوت-11-تاریخ-عرضه-و-قیمت/",
+  "slug": "گلکسی-نوت-11-تاریخ-عرضه-و-قیمت",
+  "kind": "article",
+  "title": "galaxy note 11 | تعمیرات سامسونگ"
+ },
+ {
+  "path": "/z-flip/",
+  "slug": "z-flip",
+  "kind": "article",
+  "title": "تحلیل و برسی گوشی جدید سامسونگ z flip"
+ },
+ {
+  "path": "/galaxi-tab-s-10-5/",
+  "slug": "galaxi-tab-s-10-5",
+  "kind": "article",
+  "title": "تبلت سامسونگ Galaxi tab s 10.5"
+ },
+ {
+  "path": "/samsung-company-history/",
+  "slug": "samsung-company-history",
+  "kind": "article",
+  "title": "تاریخچه شرکت سامسونگ"
+ },
+ {
+  "path": "/404/",
+  "slug": "404",
+  "kind": "special",
+  "title": "صفحه پیدا نشد | خطای ۴۰۴"
+ }
+]

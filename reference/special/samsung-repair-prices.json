@@ -1,0 +1,356 @@
+{
+ "path": "/samsung-repair-prices/",
+ "head": {
+  "title": "لیست قیمت تعمیرات سامسونگ | هزینه تعویض ال سی دی و باتری",
+  "description": "لیست قیمت روز تعمیرات سامسونگ: هزینه تعویض ال سی دی، باتری و درب پشت گوشی و تبلت گلکسی در سه کیفیت اورجینال، های کپی و کپی. استعلام قیمت دقیق: ۰۲۱۹۱۳۰۰۳۴۸",
+  "robots": "index, follow",
+  "canonical": "https://samsung-repairer.ir/samsung-repair-prices/",
+  "ogTitle": "لیست قیمت تعمیرات سامسونگ | هزینه تعویض ال سی دی و باتری",
+  "ogDescription": "قیمت روز قطعات و تعمیرات محصولات سامسونگ به تفکیک مدل و کیفیت قطعه.",
+  "ogImage": "https://samsung-repairer.ir/og-default.webp",
+  "ogType": null
+ },
+ "h1": "لیست قیمت تعمیرات سامسونگ",
+ "breadcrumb": [
+  {
+   "name": "خانه",
+   "href": "/"
+  },
+  {
+   "name": "لیست قیمت تعمیرات سامسونگ",
+   "href": "/samsung-repair-prices/"
+  }
+ ],
+ "jsonld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "@id": "https://samsung-repairer.ir/#organization",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "url": "https://samsung-repairer.ir",
+   "logo": "https://samsung-repairer.ir/logo.png",
+   "email": "info@samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "alternateName": "مرکز تخصصی تعمیرات سامسونگ برتر سرویس",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+982191300348",
+    "email": "info@samsung-repairer.ir",
+    "areaServed": "IR",
+    "availableLanguage": [
+     "fa"
+    ],
+    "hoursAvailable": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Saturday",
+       "Sunday",
+       "Monday",
+       "Tuesday",
+       "Wednesday"
+      ],
+      "opens": "09:00",
+      "closes": "18:30"
+     },
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Thursday"
+      ],
+      "opens": "09:00",
+      "closes": "15:00"
+     }
+    ]
+   },
+   "sameAs": [
+    "https://balad.ir/p/6XzuTX4NImGTE7",
+    "https://nshn.ir/87_bvktAVxiGhZ"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://bartar-repairer.com/#organization",
+    "name": "مرکز تخصصی تعمیرات برتر",
+    "alternateName": "برتر سرویس",
+    "url": "https://bartar-repairer.com/"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": [
+    "LocalBusiness",
+    "ElectronicsStore"
+   ],
+   "@id": "https://samsung-repairer.ir/#localbusiness",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "image": "https://samsung-repairer.ir/logo.png",
+   "url": "https://samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "email": "info@samsung-repairer.ir",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 35.723213,
+    "longitude": 51.419641
+   },
+   "hasMap": "https://maps.app.goo.gl/uExWFkiFAPMhdfDr7",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Saturday",
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday"
+     ],
+     "opens": "09:00",
+     "closes": "18:30"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Thursday"
+     ],
+     "opens": "09:00",
+     "closes": "15:00"
+    }
+   ],
+   "areaServed": [
+    "تهران",
+    "کرج",
+    "مشهد",
+    "اصفهان",
+    "شیراز",
+    "تبریز",
+    "رشت",
+    "قم"
+   ],
+   "department": [
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-motahari",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه مرکزی مطهری",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "خیابان مطهری، خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "postalCode": "1586983711",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.72312966785793,
+      "longitude": 51.41953022853353
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/6XzuTX4NImGTE7",
+      "https://nshn.ir/87_bvktAVxiGhZ"
+     ]
+    },
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-saadat-abad",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه سعادت آباد",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "سعادت آباد، میدان کاج، کوچه دوازدهم علی اکبر، پلاک ۳۰، مجتمع اداری کسری، طبقه اول واحد ۵",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.782590705457764,
+      "longitude": 51.37519822649474
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/4OSLJER1SJFnJQ",
+      "https://nshn.ir/46_bvQYp0x4ncY"
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Person",
+   "@id": "https://samsung-repairer.ir/#author",
+   "name": "حمیدرضا آتشین پای",
+   "jobTitle": "مدیر مجموعه برتر سرویس و تکنسین ارشد تعمیرات سامسونگ",
+   "description": "حمیدرضا آتشین پای مدیر مجموعه برتر سرویس است و بیش از ۱۵ سال سابقه تعمیرات دارد. حدود ۱۵ سال از این مدت را در مجموعه خودش و پشت میز تعمیر گذرانده و پیش از آن هم ۸ سال در مراکز دیگر روی تعمیر لوازم خانگی، تلویزیون، ماشین لباسشویی، تبلت، ساعت هوشمند، هندزفری و موبایل سامسونگ کار کرده است.",
+   "knowsAbout": [
+    "تعمیر گوشی سامسونگ",
+    "تعمیر برد موبایل",
+    "تعمیر تلویزیون سامسونگ",
+    "تعمیر لوازم خانگی سامسونگ",
+    "عیب یابی سخت افزاری موبایل"
+   ],
+   "worksFor": {
+    "@id": "https://samsung-repairer.ir/#organization"
+   },
+   "url": "https://samsung-repairer.ir/team/hamidreza-atashinpay/"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "قیمت های این صفحه دقیقا شامل چه چیزی می شود؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "عددهای جدول، هزینه خود قطعه است. اجرت تعویض جداگانه محاسبه می شود و بعد از عیب یابی رایگان و پیش از شروع کار به شما اعلام می گردد؛ یعنی هیچ رقمی بدون اطلاع شما به فاکتور اضافه نمی شود."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "تفاوت قطعه اورجینال، های کپی و کپی در چیست؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "قطعه اورجینال همان قطعه ای است که در خط تولید سامسونگ استفاده می شود و بیشترین عمر و بهترین کیفیت رنگ و لمس را دارد. های کپی از نظر کیفیت به اورجینال نزدیک است و قیمت مناسب تری دارد. قطعه کپی اقتصادی ترین گزینه است و معمولا برای دستگاه های قدیمی تر پیشنهاد می شود. انتخاب با شماست و هر سه گزینه با ضمانت کتبی نصب می شوند."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "چرا قیمت بعضی مدل ها تقریبی است؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "قیمت قطعات موبایل با نرخ ارز و موجودی بازار تغییر می کند. برای مدل هایی که همان روز خریدی برایشان ثبت نشده، به جای عدد قطعی، بازه ای بر اساس مدل های هم رده نمایش می دهیم تا حداقل بدانید حدود هزینه چقدر است. عدد قطعی را با یک تماس رایگان می گیرید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "قیمت ها هر چند وقت به روز می شوند؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "جدول این صفحه مستقیم به سامانه خرید داخلی مرکز وصل است و قیمت را زنده نشان می دهد. یعنی به محض اینکه قیمت خرید یک قطعه عوض شود، همان لحظه در همین صفحه هم عوض می شود و منتظر به روزرسانی دستی سایت نمی ماند."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "اگر مدل دستگاه من در لیست نبود چه کنم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "نبودن مدل در جدول به معنای پذیرش نشدن آن نیست. همه مدل های گلکسی پذیرش می شوند؛ کافی است تماس بگیرید یا فرم درخواست تعمیر را پر کنید تا قیمت روز همان مدل را برایتان بگوییم."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "قیمت تعمیر تلویزیون و لوازم خانگی سامسونگ را از کجا بدانم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "برای تلویزیون، یخچال، لباسشویی، ظرفشویی، کولر گازی، ماکروفر، جاروبرقی و اجاق گاز، بازه هزینه رایج ترین کارها را در همین صفحه آورده ایم. کنار هر عدد نوشته ایم شامل قطعه و اجرت است یا فقط اجرت. عدد دقیق بعد از عیب یابی و پیش از شروع کار اعلام می شود."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "آیا برای تعویض قطعه ضمانت می دهید؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بله. قطعات اورجینال ۶ ماه ضمانت کتبی دارند و قطعه تعویض شده هم به خودتان تحویل داده می شود."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "serviceType": "اعلام هزینه و لیست قیمت تعمیرات سامسونگ",
+   "name": "اعلام هزینه و لیست قیمت تعمیرات سامسونگ",
+   "description": "لیست قیمت روز قطعات و تعمیرات محصولات سامسونگ شامل ال سی دی، باتری و درب پشت به تفکیک مدل و کیفیت قطعه.",
+   "url": "https://samsung-repairer.ir/samsung-repair-prices/",
+   "areaServed": "تهران",
+   "provider": {
+    "@id": "https://samsung-repairer.ir/#localbusiness"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "خانه",
+     "item": "https://samsung-repairer.ir/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "لیست قیمت تعمیرات سامسونگ",
+     "item": "https://samsung-repairer.ir/samsung-repair-prices/"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import PostCard from './PostCard.astro';
+import HelpCard from './HelpCard.astro';
+import Icon from './Icon.astro';
+import { person, people, abs, site } from '../lib/site';
+import PersonCard from './PersonCard.astro';
+import { all } from '../lib/content';
+import { faDigits } from '../lib/fa';
+import { graph, breadcrumb, personLd } from '../lib/schema';
+interface Props { id: string }
+const p = person(Astro.props.id)!;
+const isTeam = p.section === 'team';
+const { articles } = await all();
+const mine = articles.filter((a) => (isTeam ? a.data.reviewer === p.id : a.data.author === p.id));
+const crumbs = [{ name: 'خانه', href: '/' }, { name: isTeam ? 'تیم تعمیرکاران' : 'نویسندگان', href: `/${p.section}/` }, { name: p.name, href: p.path }];
+const skills: string[] = p.skills?.length ? p.skills : (p.knowsAbout ?? []);
+const others = people.filter((x) => x.section === p.section && x.id !== p.id).slice(0, 3);
+// محل کار: فقط جایی که سایت قبلی داشت (مسئول شعبه سعادت آباد)
+const WORKPLACE: Record<string, string> = { 'amirhossein-atashinpay': 'branch-saadat-abad' };
+const work = site.branches.find((b) => b.id === WORKPLACE[p.id]);
+const initials = p.name.split(' ').map((w) => w[0]).slice(0, 2).join(' ');
+const jsonld = graph([
+  { '@type': 'ProfilePage', '@id': abs(p.path) + '#webpage', url: abs(p.path), name: p.seo?.title ?? p.name, inLanguage: 'fa-IR', isPartOf: { '@id': 'https://samsung-repairer.ir/#website' }, mainEntity: { '@id': abs(p.path) + '#person' } },
+  { ...personLd(p.id), description: p.about?.[0], ...(p.sameAs?.length ? { sameAs: p.sameAs } : {}) },
+  breadcrumb(crumbs),
+]);
+---
+<Base title={p.seo?.title ?? p.name} description={p.seo?.description} path={p.path} jsonld={jsonld} type="profile">
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <div class="profile-head">
+        <span class="avatar">{p.image ? <img src={p.image} alt={`عکس ${p.name}`} width="88" height="88" fetchpriority="high" /> : <span aria-hidden="true">{initials}</span>}</span>
+        <div><h1>{p.name}</h1><small>{p.jobTitle}</small>{p.heroLine && <p class="muted" style="margin:4px 0 0">{p.heroLine}</p>}</div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap layout">
+    <div class="main-col">
+      <section class="prose"><h2>درباره {p.name}</h2>{p.about.map((t) => <p>{t}</p>)}</section>
+      {skills.length > 0 && <section><h2 style="font-size:1.15rem;margin-bottom:12px">{isTeam ? 'تخصص ها' : 'حوزه های کاری'}</h2><ul class="skill-list">{skills.map((s) => <li><Icon name="check" size={16} />{s}</li>)}</ul></section>}
+      {mine.length > 0 && (
+        <section>
+          <div class="section-head"><h2>{isTeam ? `مقاله هایی که ${p.name} بازبینی فنی کرده است` : `مقاله های ${p.name}`}</h2><p>{faDigits(mine.length)} مقاله</p></div>
+          <div class="grid grid-3">{mine.map((a) => <PostCard post={a.data} />)}</div>
+        </section>
+      )}
+      {work && <section class="box"><h2>محل کار</h2><p><a href={work.page}>{work.name}</a>: {work.address}</p></section>}
+      <section>
+        <div class="section-head"><h2>{isTeam ? 'همکاران دیگر در کارگاه' : 'نویسندگان دیگر'}</h2></div>
+        <div class="people">{others.map((o) => <PersonCard id={o.id} />)}</div>
+        <p class="muted" style="margin-top:12px">معرفی همه افراد: <a href="/team/">تیم تعمیرکاران</a> و <a href="/authors/">نویسندگان</a></p>
+      </section>
+      <section class="box box-brand">
+        <h2>دستگاهتان را به همین تیم بسپارید</h2>
+        <p>پیش از هر کاری، ایراد و هزینه را تلفنی بپرسید. آدرس هر دو شعبه در صفحه <a href="/contact-us/">تماس با ما</a> آمده است.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a><button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش تعمیر</button></div>
+      </section>
+    </div>
+    <aside class="sidebar"><HelpCard /></aside>
+  </div>
+</Base>

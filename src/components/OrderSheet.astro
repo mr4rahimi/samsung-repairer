@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import OrderForm from './OrderForm.astro';
+---
+<dialog class="sheet" id="order-sheet" aria-labelledby="order-sheet-title">
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head"><h2 id="order-sheet-title">ثبت سفارش تعمیر</h2><button class="icon-btn" type="button" aria-label="بستن" data-order-close><Icon name="close" /></button></div>
+  <div class="sheet-body"><OrderForm id="sheet-order" /></div>
+</dialog>

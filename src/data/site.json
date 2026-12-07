@@ -1,0 +1,57 @@
+{
+  "url": "https://samsung-repairer.ir",
+  "name": "نمایندگی تعمیرات سامسونگ",
+  "alternateName": "مرکز تخصصی تعمیرات سامسونگ برتر سرویس",
+  "shortName": "تعمیرات سامسونگ",
+  "tagline": "مرکز تخصصی تعمیر محصولات Samsung",
+  "phone": "02191300348",
+  "phoneIntl": "+982191300348",
+  "phoneDisplay": "۰۲۱ ۹۱۳۰ ۰۳۴۸",
+  "mobile": "09123976114",
+  "mobileDisplay": "۰۹۱۲ ۳۹۷ ۶۱۱۴",
+  "email": "info@samsung-repairer.ir",
+  "hours": [
+    { "days": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"], "label": "شنبه تا چهارشنبه", "opens": "09:00", "closes": "18:30" },
+    { "days": ["Thursday"], "label": "پنجشنبه", "opens": "09:00", "closes": "15:00" }
+  ],
+  "hoursText": "شنبه تا چهارشنبه ۹ تا ۱۸:۳۰، پنجشنبه ۹ تا ۱۵",
+  "sameAs": ["https://balad.ir/p/6XzuTX4NImGTE7", "https://nshn.ir/87_bvktAVxiGhZ"],
+  "parent": { "id": "https://bartar-repairer.com/#organization", "name": "مرکز تخصصی تعمیرات برتر", "alternateName": "برتر سرویس", "url": "https://bartar-repairer.com/" },
+  "areaServed": ["تهران", "کرج", "مشهد", "اصفهان", "شیراز", "تبریز", "رشت", "قم"],
+  "branches": [
+    {
+      "id": "branch-motahari",
+      "name": "شعبه مرکزی مطهری",
+      "fullName": "نمایندگی تعمیرات سامسونگ، شعبه مرکزی مطهری",
+      "page": "/samsung-repair-motahari/",
+      "street": "خیابان مطهری، خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+      "address": "تهران، خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸، ساختمان برتر سرویس",
+      "postalCode": "1586983711",
+      "lat": 35.72312966785793,
+      "lng": 51.41953022853353,
+      "maps": { "google": "https://maps.app.goo.gl/uExWFkiFAPMhdfDr7", "balad": "https://balad.ir/p/6XzuTX4NImGTE7", "neshan": "https://nshn.ir/87_bvktAVxiGhZ" },
+      "note": "دفتر مرکزی و مرکز تعمیر برد"
+    },
+    {
+      "id": "branch-saadat-abad",
+      "name": "شعبه سعادت آباد",
+      "fullName": "نمایندگی تعمیرات سامسونگ، شعبه سعادت آباد",
+      "page": "/samsung-repair-saadat-abad/",
+      "street": "سعادت آباد، میدان کاج، کوچه دوازدهم علی اکبر، پلاک ۳۰، مجتمع اداری کسری، طبقه اول واحد ۵",
+      "address": "تهران، سعادت آباد، میدان کاج، کوچه دوازدهم علی اکبر، پلاک ۳۰، مجتمع اداری کسری، طبقه اول واحد ۵",
+      "postalCode": null,
+      "lat": 35.782590705457764,
+      "lng": 51.37519822649474,
+      "maps": { "balad": "https://balad.ir/p/4OSLJER1SJFnJQ", "neshan": "https://nshn.ir/46_bvQYp0x4ncY" },
+      "note": "پذیرش حضوری غرب تهران"
+    }
+  ],
+  "crm": {
+    "chatKey": "9jteaHBEC7uCiddu",
+    "chatSrc": "https://9fx.ir/chat.js",
+    "orderApi": "https://9fx.ir/api/public/repair-request",
+    "orderSource": "samsung-repairer",
+    "orderIframe": "https://9fx.ir/embed/repair-request?site=samsung-repairer&brand=%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%DA%AF&lock=1",
+    "umamiSite": "d427855f-5b08-46c7-a576-4418eeafbe8f"
+  }
+}

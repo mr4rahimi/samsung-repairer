@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro';
+import { site, cities } from '../lib/site';
+import { faDigits } from '../lib/fa';
+const year = faDigits(new Intl.DateTimeFormat('en-u-ca-persian', { year: 'numeric' }).format(new Date()).replace(/\D/g, ''));
+/* پیوندهای فوتر = همان پیوندهای فوتر سایت قبلی (گراف لینک داخلی). تنها تغییر: انکر
+   /contact-us/ دیگر «نمایندگی تعمیرات سامسونگ در تهران» نیست (قاعده‌ی L1، docs/14). */
+const servicesCol = [
+  ['/samsung-mobile-repairs/', 'تعمیرات موبایل سامسونگ'], ['/samsung-laptop-repairs/', 'تعمیرات لپ تاپ سامسونگ'],
+  ['/samsung-home-appliance-repairs/', 'تعمیرات لوازم خانگی سامسونگ'], ['/samsung-watch-repairs/', 'تعمیرات ساعت هوشمند سامسونگ'],
+  ['/samsung-tablet-repairs/', 'تعمیرات تبلت سامسونگ'], ['/samsung-monitor-repairs/', 'تعمیرات مانیتور سامسونگ'],
+  ['/samsung-tv-repairs/', 'تعمیر تلویزیون سامسونگ'], ['/samsung-refrigerator-repair/', 'تعمیر یخچال سامسونگ'],
+  ['/samsung-washing-machine-repair/', 'تعمیر لباسشویی سامسونگ'], ['/samsung-dishwasher-repair/', 'تعمیر ظرفشویی سامسونگ'],
+  ['/samsung-air-conditioner-repair/', 'تعمیر کولر گازی سامسونگ'], ['/samsung-vacuum-cleaner-repair/', 'تعمیر جاروبرقی سامسونگ'],
+];
+const quick = [
+  ['/', 'صفحه اصلی'], ['/samsung-repair-prices/', 'لیست قیمت تعمیرات سامسونگ'], ['/samsung-warranty/', 'گارانتی سامسونگ و شرایط آن'],
+  ['/samsung-phone-battery-replacement/', 'تعویض باتری گوشی سامسونگ'], ['/samsung-lcd-replacement/', 'تعمیر ال سی دی گوشی سامسونگ'],
+  ['/repair-samsung-phone-board/', 'تعمیر برد گوشی سامسونگ'], ['/samsung-microwave-repairs/', 'تعمیر ماکروفر سامسونگ'],
+  ['/office-machine-repairs/', 'تعمیرات ماشین های اداری'], ['/samsung-repair-portfolio/', 'نمونه کارها'], ['/blog/', 'مقالات آموزشی'],
+  ['/contact-us/', 'لیست نمایندگی های سامسونگ در تهران'], ['/site-map/', 'نقشه سایت'],
+];
+---
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="/" style="color:#fff"><img src="/logo.webp" width="80" height="33" alt="" loading="lazy" /><span><b style="color:#fff">{site.name}</b><small style="color:#a9b6e6">{site.tagline}</small></span></a>
+      <p>مرکز تخصصی تعمیر موبایل، تبلت، ساعت، لپ تاپ و لوازم خانگی سامسونگ با بیش از ۱۵ سال سابقه، در دو شعبه مطهری و سعادت آباد تهران. <a href="/about-us/">بیشتر درباره ما بخوانید</a></p>
+      <div class="foot-contact">
+        <div><Icon name="phoneCall" /><a href={`tel:${site.phone}`} dir="ltr">{site.phoneDisplay}</a></div>
+        <div><Icon name="mail" /><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        <div><Icon name="clock" /><span>{site.hoursText}</span></div>
+        {site.branches.map((b) => <div><Icon name="pin" /><span><a href={b.page}>{b.name}</a>: {b.street}</span></div>)}
+      </div>
+      <p style="margin-top:14px"><a href="/team/">تیم تعمیرکاران</a> · <a href="/authors/">نویسندگان</a></p>
+    </div>
+    <div><h2>خدمات تعمیر</h2><ul>{servicesCol.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></div>
+    <div><h2>دسترسی سریع</h2><ul>{quick.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></div>
+    <div>
+      <h2>شهرهای تحت پوشش</h2>
+      <div class="city-chips"><a href="/samsung-repair-tehran/">تهران</a>{cities.map((c) => <a href={c.href}>{c.label}</a>)}</div>
+      <h2 style="margin-top:20px">مجموعه برتر سرویس</h2>
+      <ul><li><a href="https://bartar-repairer.com/">برتر سرویس</a></li><li><a href="https://bartar-repairer.com/group/">سایت های مجموعه</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom"><span>© {year} {site.name}. همه حقوق محفوظ است.</span><span>عضو مجموعه <a href={site.parent.url}>برتر سرویس</a></span></div>
+</footer>

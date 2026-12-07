@@ -1,0 +1,28 @@
+---
+import { site, abs } from '../lib/site';
+interface Props { title: string; description?: string | null; path: string; robots?: string; ogTitle?: string; ogDescription?: string; image?: string; imageW?: number | null; imageH?: number | null; type?: string; jsonld?: any; prev?: string; next?: string }
+const p = Astro.props;
+const url = abs(p.path);
+const img = p.image ? abs(p.image) : `${site.url}/og-default.webp`;
+const w = p.image ? p.imageW : 1200; const h = p.image ? p.imageH : 630;
+---
+<title>{p.title}</title>
+{p.description && <meta name="description" content={p.description} />}
+<meta name="robots" content={p.robots ?? 'index, follow'} />
+<link rel="canonical" href={url} />
+{p.prev && <link rel="prev" href={abs(p.prev)} />}
+{p.next && <link rel="next" href={abs(p.next)} />}
+<meta property="og:title" content={p.ogTitle ?? p.title} />
+{(p.ogDescription ?? p.description) && <meta property="og:description" content={p.ogDescription ?? p.description} />}
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="fa_IR" />
+<meta property="og:type" content={p.type ?? 'website'} />
+<meta property="og:image" content={img} />
+{w && <meta property="og:image:width" content={String(w)} />}
+{h && <meta property="og:image:height" content={String(h)} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={p.ogTitle ?? p.title} />
+{(p.ogDescription ?? p.description) && <meta name="twitter:description" content={p.ogDescription ?? p.description} />}
+<meta name="twitter:image" content={img} />
+{p.jsonld && <script type="application/ld+json" set:html={JSON.stringify(p.jsonld).replace(/</g, '\\u003c')} />}

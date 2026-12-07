@@ -1,0 +1,72 @@
+{
+  "_source": "آمار تجمیعی CRM کارگاه (bartar-crm)، فقط خواندنی؛ بدون نام و شماره مشتری. برداشت ۱۴۰۵/۰۹/۱۶. داده های انتقالی سیستم قبلی (۴۳۴ قبض بی نتیجه ثبت شده) در نرخ ها حساب نشده اند.",
+  "asOf": "2026-12-07",
+  "asOfFa": "آذر ۱۴۰۵",
+  "since": "اسفند ۱۴۰۱",
+  "workshop": { "tickets": 15315, "mobileTickets": 13014, "callsAnswered": 48860 },
+  "samsung": {
+    "tickets": 1911,
+    "models": 302,
+    "byDevice": [
+      { "label": "گوشی موبایل", "n": 1564 },
+      { "label": "تبلت", "n": 191 },
+      { "label": "ساعت هوشمند", "n": 135 },
+      { "label": "لپ تاپ", "n": 14 },
+      { "label": "سایر", "n": 7 }
+    ],
+    "byYear": [
+      { "label": "۱۴۰۲", "n": 251 },
+      { "label": "۱۴۰۳", "n": 477 },
+      { "label": "۱۴۰۴", "n": 606 },
+      { "label": "۱۴۰۵ تا آذر", "n": 564 }
+    ],
+    "outcome": { "repaired": 1233, "notRepaired": 161, "customerDeclined": 62, "decided": 1394 },
+    "warranty": { "repairedTracked": 1195, "claimsInWarranty": 16, "sameIssue": 3 },
+    "turnaround": { "tracked": 165, "medianDays": 1.16, "within24h": 69, "within72h": 107,
+      "byIssue": [
+        { "label": "تعویض باتری", "hours": 4, "n": 36 },
+        { "label": "تعویض ال سی دی و تاچ", "hours": 25, "n": 32 },
+        { "label": "سوکت و مسیر شارژ", "hours": 50, "n": 13 },
+        { "label": "خاموشی و ایراد برد", "hours": 75, "n": 55 },
+        { "label": "آنتن و شبکه", "hours": 120, "n": 6 }
+      ] },
+    "topPhones": [
+      { "model": "Galaxy A51", "n": 84 },
+      { "model": "Galaxy S23 Ultra", "n": 80 },
+      { "model": "Galaxy A50", "n": 52 },
+      { "model": "Galaxy Note20 Ultra", "n": 44 },
+      { "model": "Galaxy A54", "n": 42 },
+      { "model": "Galaxy A70", "n": 39 },
+      { "model": "Galaxy A12", "n": 39 },
+      { "model": "Galaxy S21 FE", "n": 35 },
+      { "model": "Galaxy A53", "n": 30 },
+      { "model": "Galaxy S22 Ultra", "n": 29 }
+    ],
+    "topTablets": [ { "model": "Galaxy Tab A7", "n": 33 }, { "model": "Galaxy Tab A 8.0", "n": 34 }, { "model": "Galaxy Tab S2", "n": 14 }, { "model": "Galaxy Tab S6 Lite", "n": 10 } ],
+    "topWatches": [ { "model": "Galaxy Watch Active 2", "n": 36 }, { "model": "Gear S3", "n": 18 }, { "model": "Galaxy Watch4", "n": 19 } ],
+    "calls": {
+      "analyzed": 1542,
+      "topics": [
+        { "label": "قیمت قطعه", "n": 546 },
+        { "label": "هزینه تعمیر", "n": 520 },
+        { "label": "مشاوره فنی", "n": 387 },
+        { "label": "زمان تعمیر", "n": 157 },
+        { "label": "پیگیری سفارش", "n": 116 },
+        { "label": "نرم افزار و قفل", "n": 105 },
+        { "label": "گارانتی", "n": 46 }
+      ],
+      "parts": [
+        { "label": "ال سی دی", "n": 606 },
+        { "label": "باتری", "n": 327 },
+        { "label": "برد", "n": 125 },
+        { "label": "گلس", "n": 95 },
+        { "label": "درب پشت", "n": 59 },
+        { "label": "نرم افزار", "n": 51 },
+        { "label": "سوکت شارژ", "n": 19 },
+        { "label": "فریم", "n": 18 },
+        { "label": "اثر انگشت", "n": 15 }
+      ],
+      "models": [ { "model": "Galaxy S23 Ultra", "n": 142 }, { "model": "Galaxy S22 Ultra", "n": 46 }, { "model": "Galaxy Note 8", "n": 25 }, { "model": "Galaxy A55", "n": 23 }, { "model": "Galaxy A52", "n": 22 } ]
+    }
+  }
+}

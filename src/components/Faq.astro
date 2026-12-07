@@ -1,0 +1,17 @@
+---
+/** پرسش‌های متداول — همان پرسش‌هایی که در FAQPage می‌آیند، عیناً روی صفحه (قاعده‌ی گوگل). */
+interface Props { faq?: { q: string; a: string }[]; title?: string; id?: string; openFirst?: boolean }
+/** title خالی = بدون عنوان (گروه های داخل یک بخش بزرگ تر). */
+const { faq = [], title = 'سوالات متداول', id = 'faq', openFirst = true } = Astro.props;
+---
+{faq.length > 0 && (
+  <section class="faq" aria-labelledby={title ? `${id}-title` : undefined} id={id}>
+    {title && <h2 id={`${id}-title`}>{title}</h2>}
+    {faq.map((f, i) => (
+      <details open={openFirst && i === 0}>
+        <summary>{f.q}</summary>
+        <div class="answer" set:html={/^\s*</.test(f.a) ? f.a : `<p>${f.a}</p>`} />
+      </details>
+    ))}
+  </section>
+)}

@@ -1,0 +1,149 @@
+---
+/** /contact-us/ — «لیست نمایندگی های تعمیرات سامسونگ در تهران» (تأیید کاربر ۱۴۰۵/۰۹/۱۶، docs/14 §۱۴.۱۰ هـ).
+ *  ترتیب: جواب سریع ← راه های تماس ← دو شعبه ما ← نشانی پستی ← جستجو و فهرست مراکز تهران به تفکیک منطقه ← سوالات ← فرم.
+ *  فهرست مراکز: service-centers.json (فهرست رسمی مراکز خدمات سامسونگ، مختصات تقریبی در حد محله). */
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Icon from '../components/Icon.astro';
+import Branches from '../components/Branches.astro';
+import OrderForm from '../components/OrderForm.astro';
+import Faq from '../components/Faq.astro';
+import centersData from '../data/service-centers.json';
+import { site, abs, areas } from '../lib/site';
+import { faDigits, jalali } from '../lib/fa';
+import { graph, breadcrumb, faqPage } from '../lib/schema';
+
+const path = '/contact-us/';
+const fa = (s: string) => s.replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+const norm = (s: string) => s.replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+type C = (typeof centersData.centers)[number];
+const tehran = centersData.centers.filter((c) => c.city === 'تهران');
+const kindOrder: Record<string, number> = { own: 0, samsung: 1, authorized: 2 };
+const kindLabel: Record<string, string> = { own: 'شعبه ما', samsung: 'مرکز خدمات فنی', authorized: 'مرکز مجاز' };
+const region = (c: C) => {
+  if (c.lat == null || c.lng == null) return 'center';
+  if (c.lat >= 35.745) return 'north';
+  if (c.lat <= 35.665) return 'south';
+  if (c.lng <= 51.36) return 'west';
+  if (c.lng >= 51.45) return 'east';
+  return 'center';
+};
+const REGIONS = [
+  { id: 'center', title: 'نمایندگی سامسونگ در مرکز تهران', text: 'دفتر مرکزی ما در خیابان مطهری با مرکز تعمیر برد، و مراکز محدوده جمهوری، هلال احمر، خوش و انقلاب.', link: { href: '/samsung-repair-motahari/', text: 'نمایندگی سامسونگ در مطهری' } },
+  { id: 'north', title: 'نمایندگی سامسونگ در شمال و شمال غرب تهران', text: 'شعبه سعادت آباد ما کنار میدان کاج، و مراکز قلهک، آفریقا، میرداماد و سردار دریا.', link: { href: '/samsung-repair-saadat-abad/', text: 'نمایندگی سامسونگ در سعادت آباد' } },
+  { id: 'west', title: 'نمایندگی سامسونگ در غرب تهران', text: 'بیشترین تعداد مراکز در ستارخان، صادقیه، شهرآرا، طوس و آزادی است. نزدیک ترین شعبه ما به غرب تهران، سعادت آباد است.', link: { href: '/samsung-repair-in-west-of-tehran/', text: 'تعمیرات سامسونگ در غرب تهران' } },
+  { id: 'east', title: 'نمایندگی سامسونگ در شرق تهران', text: 'ما در شرق تهران شعبه نداریم، اما پیک دستگاه کوچک را تحویل می گیرد و برای لوازم خانگی تکنسین اعزام می شود.', link: { href: '/samsung-repair-in-east/', text: 'تعمیرات سامسونگ در شرق تهران' } },
+  { id: 'south', title: 'نمایندگی سامسونگ در جنوب تهران', text: 'مراکز کمتری در جنوب شهر هست؛ پیک ما دستگاه را از همان محل تحویل می گیرد.', link: { href: '/samsung-repair-in-south/', text: 'تعمیرات سامسونگ در جنوب تهران' } },
+];
+const sorted = [...tehran].sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind] || (a.distance ?? 99) - (b.distance ?? 99));
+const byRegion = REGIONS.map((r) => ({ ...r, list: sorted.filter((c) => region(c) === r.id) })).filter((r) => r.list.length);
+const count = (k: string) => tehran.filter((c) => c.kind === k).length;
+const mapUrl = (c: C) => (c.lat != null && c.lng != null ? `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lng}` : null);
+const listDate = jalali(centersData.updatedAt);
+const motahari = site.branches[0];
+
+const faq = [
+  { q: 'نمایندگی رسمی سامسونگ در تهران کجاست؟', a: 'سامسونگ به خاطر تحریم دفتر رسمی و نمایندگی تعمیر مستقیم در ایران ندارد. گارانتی دستگاه ها را شرکت های واردکننده می دهند و مراکز این فهرست، از جمله ما، مراکز مستقل خدمات پس از فروش سامسونگ هستند. اگر دستگاه شما گارانتی فعال دارد، اول به مرکز معرفی شده در کارت گارانتی بروید.' },
+  { q: 'فرق «مرکز خدمات فنی» و «مرکز مجاز» در این فهرست چیست؟', a: 'هر دو در فهرست رسمی مراکز خدمات سامسونگ آمده اند. مراکز خدمات فنی بیشتر لوازم خانگی و صوتی تصویری را پوشش می دهند و مراکز مجاز در یک یا چند دسته دستگاه کار می کنند. زیر نام هر مرکز نوشته ایم چه دستگاه هایی را می پذیرد؛ پیش از رفتن تماس بگیرید.' },
+  { q: 'نزدیک ترین نمایندگی سامسونگ به من کدام است؟', a: 'نام محله یا خیابان خود را در جستجوی همین صفحه بنویسید تا مراکز همان محدوده بیاید. اگر نزدیک مرکز یا شمال غرب تهران هستید، دو شعبه ما در مطهری و سعادت آباد در دسترس است و برای گوشی و تبلت پیک از هر جای تهران دستگاه را تحویل می گیرد.' },
+  { q: 'برای ارسال دستگاه از شهرستان چه کنم؟', a: `پیش از ارسال تماس بگیرید تا راهنمای بسته بندی را بگیرید و بعد دستگاه را با پست یا باربری بیمه شده به دفتر مرکزی بفرستید: ${motahari.address}، کد پستی ${faDigits(motahari.postalCode ?? '')}. بیشترین آسیبی که در مسیر می بینیم، شکستن صفحه به خاطر بسته بندی ناکافی است.` },
+  { q: 'بعد از ثبت درخواست آنلاین، چه زمانی تماس می گیرید؟', a: 'در ساعات کاری، همکاران ما در کمتر از یک ساعت برای هماهنگی پذیرش دستگاه تماس می گیرند. اگر بیرون از ساعت کاری درخواست داده اید، اول وقت روز کاری بعد تماس می گیریم.' },
+  { q: 'ساعت کاری نمایندگی تعمیرات سامسونگ شما چیست؟', a: `هر دو شعبه ${site.hoursText} پذیرش دارند و جمعه تعطیل است. فرم سایت و چت همیشه باز است.` },
+];
+
+const crumbs = [{ name: 'خانه', href: '/' }, { name: 'لیست نمایندگی های سامسونگ در تهران', href: path }];
+const jsonld = graph([
+  { '@type': ['WebPage', 'ContactPage'], '@id': abs(path) + '#webpage', url: abs(path), name: 'لیست نمایندگی های تعمیرات سامسونگ در تهران', inLanguage: 'fa-IR',
+    isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#localbusiness` }, breadcrumb: { '@id': abs(path) + '#breadcrumb' }, dateModified: centersData.updatedAt,
+    mainEntity: { '@type': 'ItemList', '@id': abs(path) + '#centers', name: 'مراکز تعمیر سامسونگ در تهران', numberOfItems: tehran.length,
+      itemListElement: sorted.map((c, i) => ({ '@type': 'ListItem', position: i + 1,
+        item: c.kind === 'own'
+          ? { '@id': `${site.url}/#${c.name.includes('سعادت') ? 'branch-saadat-abad' : 'branch-motahari'}` }
+          : { '@type': 'LocalBusiness', name: norm(c.name), address: { '@type': 'PostalAddress', streetAddress: norm(c.address), addressLocality: 'تهران', addressCountry: 'IR' }, ...(c.phone ? { telephone: c.phone } : {}) } })) } },
+  { ...breadcrumb(crumbs), '@id': abs(path) + '#breadcrumb' },
+  faqPage(faq, path),
+], { business: true });
+---
+<Base title="لیست نمایندگی های تعمیرات سامسونگ در تهران | آدرس و تلفن" description={`آدرس و تلفن ${faDigits(tehran.length)} نمایندگی و مرکز تعمیرات سامسونگ در تهران به تفکیک منطقه، همراه با تلفن، آدرس و ساعت کاری دو شعبه مطهری و سعادت آباد ما و فرم ثبت درخواست تعمیر.`} path={path} jsonld={jsonld}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>لیست نمایندگی های تعمیرات سامسونگ در تهران</h1>
+      <div class="answer-box" style="margin-top:14px">
+        <p>
+          سامسونگ در ایران نمایندگی تعمیر مستقیم ندارد؛ گارانتی با شرکت واردکننده است و مراکز تعمیر مستقل اند. در این صفحه آدرس و تلفن
+          <strong>{faDigits(tehran.length)} مرکز تعمیر سامسونگ در تهران</strong> را به تفکیک منطقه آورده ایم. نمایندگی تعمیرات سامسونگ ما دو شعبه دارد:
+          <strong>مطهری</strong> و <strong>سعادت آباد</strong>، {site.hoursText}، تلفن <a href={`tel:${site.phone}`} dir="ltr">{site.phoneDisplay}</a>.
+        </p>
+        <ul class="answer-facts">
+          <li><b>{faDigits(tehran.length)} مرکز</b><span>در تهران</span></li>
+          <li><b>{faDigits(count('samsung'))} مرکز</b><span>خدمات فنی</span></li>
+          <li><b>{faDigits(count('authorized'))} مرکز</b><span>مجاز</span></li>
+          <li><b>۲ شعبه</b><span>نمایندگی ما</span></li>
+        </ul>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        <button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش تعمیر</button>
+        <a class="btn btn-ghost" href="#centers">فهرست مراکز</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap section stack">
+    <section aria-labelledby="ways-title">
+      <div class="section-head"><div><h2 id="ways-title">شماره تماس و راه های ارتباط با نمایندگی ما</h2><p>مشاوره فنی تلفنی همیشه رایگان است.</p></div></div>
+      <div class="kpis">
+        <a class="kpi contact-way" href={`tel:${site.phone}`}><Icon name="phoneCall" /><b dir="ltr">{site.phoneDisplay}</b><span>تلفن ثابت هر دو شعبه</span><small>پاسخ کارشناس فنی</small></a>
+        <a class="kpi contact-way" href={`tel:${site.mobile}`}><Icon name="phone" /><b dir="ltr">{site.mobileDisplay}</b><span>موبایل، تماس یا پیامک</span><small>مدل دستگاه و ایراد را پیامک کنید</small></a>
+        <button class="kpi contact-way" type="button" data-chat-open><Icon name="chat" /><b>چت آنلاین</b><span>همین حالا بپرسید</span><small>قیمت، پیگیری یا هر سوال دیگر</small></button>
+        <a class="kpi contact-way" href={`mailto:${site.email}`}><Icon name="mail" /><b style="font-size:1rem">{site.email}</b><span>ایمیل</span><small>پاسخ تا یک روز کاری</small></a>
+      </div>
+    </section>
+
+    <Branches heading="آدرس دو شعبه حضوری ما در تهران" />
+
+    <section class="card card-pad" aria-labelledby="post-title">
+      <h2 id="post-title" style="font-size:1.1rem">نشانی پستی برای ارسال دستگاه از شهرستان</h2>
+      <p style="margin-top:8px;line-height:2">{motahari.address}، کد پستی <span dir="ltr">{faDigits(motahari.postalCode ?? '')}</span>. فقط دفتر مرکزی مطهری مرسوله دریافت می کند. پیش از ارسال تماس بگیرید تا راهنمای بسته بندی را بگیرید.</p>
+    </section>
+
+    <section id="centers" aria-labelledby="centers-title" data-price-filter>
+      <div class="section-head"><div><h2 id="centers-title">آدرس و تلفن مراکز تعمیر سامسونگ در تهران</h2><p>از فهرست رسمی مراکز خدمات سامسونگ، به روزرسانی {listDate}. هیچ کدام از این مراکز، از جمله ما، شعبه خود شرکت سامسونگ نیستند.</p></div></div>
+      <div class="sticky-tools">
+        <label class="sr-only" for="center-q">جستجوی مرکز، محله یا دستگاه</label>
+        <input id="center-q" class="price-search" type="search" placeholder="جستجو: محله، خیابان، نام مرکز یا دستگاه" autocomplete="off" />
+      </div>
+      <nav class="faq-nav" aria-label="مناطق" style="margin-top:12px">{byRegion.map((r) => <a href={`#${r.id}`}>{r.title.replace('نمایندگی سامسونگ در ', '')} ({faDigits(r.list.length)})</a>)}</nav>
+      {byRegion.map((r) => (
+        <section class="region" data-price-group aria-labelledby={r.id}>
+          <h3 id={r.id}>{r.title}</h3>
+          <p class="muted">{r.text} <a href={r.link.href}>{r.link.text}</a></p>
+          <ul class="centers-list">
+            {r.list.map((c) => (
+              <li class={`center${c.kind === 'own' ? ' is-own' : ''}`} data-price-row data-search={norm(`${c.name} ${c.address} ${c.devicesLabel} ${kindLabel[c.kind]}`).toLowerCase()}>
+                <div class="center-head"><b>{fa(c.name)}</b><span class={`tag tag-${c.kind}`}>{kindLabel[c.kind]}</span></div>
+                <p>{fa(c.address)}</p>
+                <p class="muted"><Icon name="wrench" size={14} /> {c.devicesLabel}</p>
+                <div class="center-actions">
+                  {c.phone && <a class="btn btn-ghost btn-sm" href={`tel:${c.phone}`}><Icon name="phoneCall" size={16} /><span dir="ltr">{fa(c.phone)}</span></a>}
+                  {mapUrl(c) && <a class="btn btn-ghost btn-sm" href={mapUrl(c)} target="_blank" rel="noopener nofollow"><Icon name="pin" size={16} />{c.approx ? 'محدوده روی نقشه' : 'روی نقشه'}</a>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <p class="muted" data-price-empty hidden>مرکزی با این مشخصات پیدا نشد. با <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> تماس بگیرید تا راهنمایی تان کنیم.</p>
+      <p class="chart-source" style="margin-top:12px">موقعیت روی نقشه برای مراکز دیگر در حد محله و تقریبی است. محله هایی که صفحه جدا دارند: {areas.map((a, i) => <>{i > 0 && '، '}<a href={a.href}>{a.label}</a></>)}.</p>
+    </section>
+
+    <Faq faq={faq} title="سوالات متداول درباره نمایندگی های سامسونگ در تهران" />
+
+    <section class="card card-pad" aria-labelledby="form-title">
+      <h2 id="form-title">فرم درخواست تعمیر و مشاوره</h2>
+      <p class="muted" style="margin:6px 0 14px">مشخصات و ایراد دستگاه را بنویسید؛ هزینه را پیش از کار اعلام می کنیم.</p>
+      <OrderForm id="contact-order" />
+    </section>
+  </div>
+</Base>

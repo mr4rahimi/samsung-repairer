@@ -1,0 +1,64 @@
+{
+ "officialSource": {
+  "html": "<div><span></span><div><p>منبع رسمی</p><p>برای مطالعه ردیابی رسمی دستگاه می توانید مستقیم به <a href=\"https://findmymobile.samsung.com/\" target=\"_blank\" rel=\"noopener\">سرویس رسمی Find My Mobile سامسونگ</a> مراجعه کنید. اطلاعات این صفحه بر پایه همان مستندات رسمی و تجربه کارگاهی ما تنظیم شده است.</p></div></div>",
+  "links": [
+   {
+    "href": "https://findmymobile.samsung.com/",
+    "text": "سرویس رسمی Find My Mobile سامسونگ"
+   }
+  ]
+ },
+ "relatedService": {
+  "html": "<span>خدمت مرتبط با این مطلب</span><h2 id=\"related-service-title\">اگر مشکل با راهکارهای بالا حل نشد، تعمیرات موبایل سامسونگ را به ما بسپارید</h2><p>بعضی ایرادها ریشه سخت افزاری دارند و با تنظیمات نرم افزاری برطرف نمی شوند. در این حالت تکنسین های ما دستگاه را رایگان عیب یابی می کنند و پیش از هر اقدامی هزینه دقیق را به شما اعلام می کنند.</p><div><a href=\"/samsung-mobile-repairs/\">تعمیرات موبایل سامسونگ</a><a href=\"tel:02191300348\"><span dir=\"ltr\">۰۲۱ ۹۱۳۰ ۰۳۴۸</span></a></div><div><p>خدمات پرتکرار این بخش:</p><div><a href=\"/samsung-lcd-replacement/\">تعویض ال سی دی گوشی سامسونگ</a><a href=\"/samsung-phone-battery-replacement/\">تعویض باتری گوشی سامسونگ</a><a href=\"/repair-samsung-phone-board/\">تعمیر برد گوشی سامسونگ</a><a href=\"/samsung-phone-back-cover-replacement/\">تعویض درب پشت گوشی سامسونگ</a></div></div>",
+  "links": [
+   {
+    "href": "/samsung-mobile-repairs/",
+    "text": "تعمیرات موبایل سامسونگ"
+   },
+   {
+    "href": "/samsung-lcd-replacement/",
+    "text": "تعویض ال سی دی گوشی سامسونگ"
+   },
+   {
+    "href": "/samsung-phone-battery-replacement/",
+    "text": "تعویض باتری گوشی سامسونگ"
+   },
+   {
+    "href": "/repair-samsung-phone-board/",
+    "text": "تعمیر برد گوشی سامسونگ"
+   },
+   {
+    "href": "/samsung-phone-back-cover-replacement/",
+    "text": "تعویض درب پشت گوشی سامسونگ"
+   }
+  ]
+ },
+ "bylineCards": [
+  "/authors/mahdi-rahimi/",
+  "/team/alireza-ghahremani/"
+ ],
+ "ifNotSolved": {
+  "intro": "اگر بعد از انجام مراحل بالا مشکل حل نشد، معمولا علت سخت افزاری است و بدون تجهیزات تخصصی نمی شود تشخیص داد. این صفحات به مشکل شما نزدیک هستند:",
+  "links": [
+   {
+    "href": "/repair-samsung-phone-board/",
+    "text": "تعمیر برد گوشی سامسونگ"
+   },
+   {
+    "href": "/contact-us/",
+    "text": "شماره نمایندگی تعمیرات سامسونگ"
+   },
+   {
+    "href": "/samsung-warranty/",
+    "text": "گارانتی تعمیرات سامسونگ"
+   }
+  ]
+ },
+ "ctaSimilar": true,
+ "related": [
+  "/fixing-the-problem-of-samsung-phone-clock-going-forward/",
+  "/old-samsung-mobile-phone-repairs/",
+  "/samsung-phone-registry-imei-check/",
+  "/disconnecting-and-connecting-usb-of-samsung-phone/"
+ ]
+}

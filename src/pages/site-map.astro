@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { all } from '../lib/content';
+import { services, areas, cities } from '../lib/site';
+import { faDigits } from '../lib/fa';
+import { graph, breadcrumb } from '../lib/schema';
+const { articles, pages } = await all();
+const hubSet = new Set([...services.map((s) => s.href), ...areas.map((a) => a.href), ...cities.map((c) => c.href)]);
+const main = [['/', 'صفحه اصلی'], ['/blog/', 'مقالات'], ['/contact-us/', 'لیست نمایندگی های سامسونگ در تهران'], ['/about-us/', 'درباره ما'], ['/team/', 'تیم تعمیرکاران'], ['/authors/', 'نویسندگان'], ['/samsung-repair-prices/', 'لیست قیمت تعمیرات سامسونگ'], ['/samsung-warranty/', 'گارانتی سامسونگ و شرایط آن'], ['/samsung-repair-portfolio/', 'نمونه کارها']];
+const mainSet = new Set(main.map(([h]) => h));
+const rest = pages.filter((p) => !hubSet.has(p.data.path) && !mainSet.has(p.data.path));
+const crumbs = [{ name: 'خانه', href: '/' }, { name: 'نقشه سایت', href: '/site-map/' }];
+const groups: [string, [string, string][]][] = [
+  ['صفحات اصلی', main as [string, string][]],
+  ['خدمات تعمیر', services.map((s) => [s.href, s.label])],
+  ['شهرها و محله های تحت پوشش', [...areas, ...cities].map((a) => [a.href, pages.find((p) => p.data.path === a.href)?.data.h1 ?? a.label])],
+  ['صفحات تخصصی تعمیرات', rest.map((p) => [p.data.path, p.data.h1])],
+  [`مقالات (${faDigits(articles.length)} مقاله)`, articles.map((a) => [a.data.path, a.data.h1])],
+];
+---
+<Base title="نقشه سایت | دسترسی سریع به همه صفحات" description="نقشه کامل سایت تعمیرات سامسونگ: صفحات خدمات، شهرهای تحت پوشش، صفحات تخصصی و فهرست همه مقالات آموزشی در یک صفحه؛ کوتاه ترین راه رسیدن به مطلبی که می خواهید." path="/site-map/" jsonld={graph([breadcrumb(crumbs)])}>
+  <section class="page-hero"><div class="wrap"><Crumbs items={crumbs} /><h1>نقشه سایت</h1><p class="lead">دسترسی سریع به همه بخش های سایت نمایندگی تعمیرات سامسونگ</p></div></section>
+  <div class="wrap section stack">
+    {groups.map(([t, links]) => (
+      <section class="box"><h2>{t}</h2><ul class="sitemap-list">{links.map(([h, x]) => <li><a href={h}>{x}</a></li>)}</ul></section>
+    ))}
+  </div>
+</Base>

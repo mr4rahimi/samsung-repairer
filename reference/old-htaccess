@@ -1,0 +1,239 @@
+# تنظیمات آپاچی برای سایت استاتیک نمایندگی تعمیرات سامسونگ
+# محل آپلود: ریشه public_html در کنار فایل های خروجی پوشه out
+
+# ---------- ریدایرکت HTTPS و حذف www ----------
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# اجبار HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# حذف www
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1%{REQUEST_URI} [R=301,L]
+
+# ---------- ریدایرکت آدرس های قدیمی وردپرس ----------
+# مسیر شکسته تصویر مقاله گلکسی اس ۸ به همان تصویر واقعی منتقل می شود.
+RewriteRule ^galaxy-s8-problems/__UPLOAD__/2020/04/smasung-galexy-s8-8\.png$ /images/2020/04/smasung-galexy-s8-8.webp [R=301,L]
+
+# ---------- رفع ۴۰۴ های گزارش آمار خزش سرچ کنسول (۲۱ آبان ۱۴۰۵) ----------
+# منبع: خروجی Crawl stats بخش Not found از ۹ اوت تا ۷ نوامبر ۲۰۲۶، ۲۳۵ درخواست روی ۱۰۰ نشانی.
+# هیچ کدام از این نشانی ها در سایت فعلی لینک داخلی ندارند؛ از لینک های بیرونی و حافظه قدیمی گوگل می آیند.
+# جزئیات و جدول کامل: task-log/fix/2026-11-12-crawl-stats-404.md
+
+# لوگو و آیکون های سایت وردپرس قدیم
+RewriteRule ^wp-content/uploads/20\d\d/\d\d/Samsung_Logo\.svg\.webp$ /logo.webp [R=301,L]
+RewriteRule ^wp-content/uploads/2024/06/cropped-005930\.KS-c814b965-1-180x180\.webp$ /apple-icon.png [R=301,L]
+RewriteRule ^wp-content/uploads/2024/06/cropped-005930\.KS-c814b965-1-\d+x\d+\.webp$ /icon.png [R=301,L]
+
+# تصاویر WebP قدیمی که همان فایل در پوشه images هست؛ به ترتیب: نام دقیق، بدون پسوند سایز،
+# بدون پسوند سایز با پسوند «-1» که وردپرس هنگام تبدیل به WebP اضافه کرده بود.
+# شرط -f یعنی فقط وقتی ریدایرکت کن که فایل مقصد واقعا روی هاست باشد.
+RewriteCond %{DOCUMENT_ROOT}/images/$1.webp -f
+RewriteRule ^wp-content/uploads/(.+)\.webp$ /images/$1.webp [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/images/$1.webp -f
+RewriteRule ^wp-content/uploads/(.+?)-\d+x\d+\.webp$ /images/$1.webp [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/images/$1-1.webp -f
+RewriteRule ^wp-content/uploads/(.+?)-\d+x\d+\.webp$ /images/$1-1.webp [R=301,L]
+# فایل های WebP و ویدیوی قدیمی که دیگر وجود ندارند (مثل s-l1200-6 و clipfly) ۴۱۰ می گیرند
+# تا گوگل زودتر از فهرست خزش برشان دارد.
+RewriteRule ^wp-content/uploads/.+\.(webp|mp4)$ - [G,L]
+
+# مقاله هایی که با نشانی دیگری بازنویسی شده اند (فید هر کدام هم مستقیم به مقصد نهایی می رود)
+RewriteRule ^network-is-not-registered-on-the-samsung-phone(/feed)?/?$ /not-registered-on-the-network/ [R=301,L]
+RewriteRule ^fix-farsi-keyboard-problem-on-samsung(/feed)?/?$ /samsung-persian-keyboard/ [R=301,L]
+RewriteRule ^fix-parse-error-on-samsung-phone(/feed)?/?$ /the-problem-of-parsing-the-package-in-the-samsung-phone/ [R=301,L]
+RewriteRule ^(samsung-bluetooth-connection-problem|samsung-phone-bluetooth-not-working)(/feed)?/?$ /bluetooth-problems-in-samsung-phones/ [R=301,L]
+
+# صفحه های تعمیر مدل گوشی که دیگر وجود ندارند و صفحه های قدیمی تعمیرات موبایل به پیلار موبایل
+RewriteRule ^samsung-(a53|a73)-repair(/feed)?/?$ /samsung-mobile-repairs/ [R=301,L]
+RewriteRule ^samsung-mobile/.*$ /samsung-mobile-repairs/ [R=301,L]
+RewriteRule ^(تعمیرات-موبایل-سامسونگ|نمایندگی-تعمیرات-موبایل-سامسونگ(-\d+)?)(/feed)?/?$ /samsung-mobile-repairs/ [R=301,L]
+
+# مقاله های بررسی گوشی که حذف شده اند به صفحه معرفی و بررسی گوشی های جدید سامسونگ
+RewriteRule ^(بررسی-تخصصی-سامسونگ-گلکسی-m40|بررسی-سامسونگ-گلکسی-a50s|بررسی-گوشی-سامسونگ-گلکسی-m30s-مشخصات|گوشی-گلکسی-a8-و-a8-پلاس|نمایندگی-تعمیرات-سامسونگ-مقایسه-s7-و-lg-g5-سر|samsung-rugged-phone)(/feed)?/?$ /samsung-new-phone/ [R=301,L]
+RewriteRule ^galaxy-s9-and-s9-plus(/.*)?$ /samsung-new-phone/ [R=301,L]
+# نسخه فارسی نشانی بررسی زد فلیپ همان مقاله ای است که حالا روی /z-flip/ منتشر می شود
+RewriteRule ^تحلیل-و-برسی-گوشی-جدید-سامسونگ-z-flip(/feed)?/?$ /z-flip/ [R=301,L]
+
+# برگه ها و پیوست های قدیمی وردپرس
+RewriteRule ^لپ-تاپ-سامسونگ-9پن(/.*)?$ /samsung-laptop-repairs/ [R=301,L]
+RewriteRule ^نمایندگی-تعمیرات-ماشین-های-اداری-سامس(/feed)?/?$ /office-machine-repairs/ [R=301,L]
+RewriteRule ^(خدمات-ما|صفحه-اصلی)(/feed)?/?$ / [R=301,L]
+
+# بایگانی تاریخی وردپرس مثل /2018/09/ به آرشیو مقالات
+RewriteRule ^20\d\d/(\d\d/)?(\d\d/)?$ /blog/ [R=301,L]
+
+# فایل استایل نسبی که قالب قدیم زیر نشانی مقاله ها درخواست می کرد
+RewriteRule ^.+/style\.css$ - [G,L]
+
+# تصاویر قدیمی wp-content به مسیر جدید WebP (با حذف پسوند سایز وردپرس)
+RewriteRule ^wp-content/uploads/(.+?)(-\d+x\d+)?\.(jpe?g|png|gif)$ /images/$1.webp [R=301,L]
+
+# صفحه ال سی دی که با صفحه اصلی تعویض ال سی دی ادغام شد
+RewriteRule ^samsung-phone-lcd-repair/?$ /samsung-lcd-replacement/ [R=301,L]
+# شش صفحه تکراری ال سی دی که با صفحه اصلی رقابت می کردند (۱۸ مهر ۱۴۰۵)
+RewriteRule ^samsung-phone-lcd-repairs/?$ /samsung-lcd-replacement/ [R=301,L]
+RewriteRule ^lcd-phone-repairs/?$ /samsung-lcd-replacement/ [R=301,L]
+RewriteRule ^touch-and-lcd-of-samsung-phone/?$ /samsung-lcd-replacement/ [R=301,L]
+RewriteRule ^samsung-a71-lcd/?$ /samsung-lcd-replacement/ [R=301,L]
+RewriteRule ^lcd-of-galaxy-s10/?$ /samsung-lcd-replacement/ [R=301,L]
+RewriteRule ^samsung-phone-lcd-repalcement/?$ /samsung-lcd-replacement/ [R=301,L]
+# سه صفحه کم محتوای بدون نمایش که در صفحه هم موضوع قوی تر ادغام شدند (۱۹ مهر ۱۴۰۵)
+RewriteRule ^phone-speaker-repairs/?$ /repair-samsung-mobile-speaker/ [R=301,L]
+RewriteRule ^original-samsung-mobile-battery/?$ /samsung-phone-battery-replacement/ [R=301,L]
+RewriteRule ^شماره-نمایندگی-تعمیرات-سامسونگ(/feed)?/?$ /contact-us/ [R=301,L]
+RewriteRule ^replace-the-phone-glass/?$ /difference-between-glass-and-lcd-replacement/ [R=301,L]
+# صفحه تعمیر تلویزیون در تهران که با پیلار تلویزیون هم نوع خواری داشت (۱۴ آبان ۱۴۰۵)
+RewriteRule ^samsung-tv-repair-tehran/?$ /samsung-tv-repairs/ [R=301,L]
+
+# مقاله تکراری ریست فکتوری
+# جهت ریدایرکت عمدا برعکس حالت قبل است: آدرس reset-the-phone-without-deleting-the-data
+# پرترافیک ترین صفحه کل سایت است (حدود ۳۰۰ کلیک در ۲۸ روز، میانگین جایگاه ۴.۵) و باید بماند.
+# متن کامل تر مقاله factory-reset روی همان آدرس منتشر شده است.
+RewriteRule ^factory-reset-without-erasing-data/?$ /reset-the-phone-without-deleting-the-data/ [R=301,L]
+
+# صفحه تماس دامنه قدیمی sam-service.org (/contact/) با ۳۰۱ به /contact/ همین دامنه می آید و
+# اینجا ۴۰۴ می گرفت؛ سمراش لینک های آن را «Lost: Page redirect» ثبت کرده بود (۲ مهر ۱۴۰۵).
+RewriteRule ^contact/?$ /contact-us/ [R=301,L]
+
+# نسخه بدون کلمه سامسونگ همان مقاله اشغال بودن گوشی
+RewriteRule ^the-problem-of-the-phone-being-occupied/?$ /the-problem-of-the-samsung-phone-being-occupied/ [R=301,L]
+
+# صفحه بندی بلاگ (۱۴ مهر ۱۴۰۵)
+# قبلا همه /blog/page/N/ به /blog/ می رفتند و گوگل راهی جز نقشه سایت برای رسیدن به مقالات
+# قدیمی تر نداشت؛ ۲۰ مقاله در سرچ کنسول «کشف شده ولی ایندکس نشده» مانده بودند.
+# حالا /blog/page/2/ به بعد صفحه واقعی دارند و فقط صفحه یک، که همان /blog/ است، ریدایرکت می شود.
+RewriteRule ^blog/page/1/?$ /blog/ [R=301,L]
+
+# صفحه درباره ما در وردپرس با نشانی /about/ هم لینک گرفته بود و ۴۰۴ می داد
+RewriteRule ^about/?$ /about-us/ [R=301,L]
+
+# نقشه های سایت قدیمی
+RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^(post|page)-sitemap\.xml$ /sitemap.xml [R=301,L]
+
+# دسته بندی های وردپرس به صفحه خدمات هم موضوع خودشان می روند (۱۴ مهر ۱۴۰۵)
+# قبلا همه به /blog/ می رفتند و سرچ کنسول آن ها را جزو «صفحه دارای ریدایرکت» و
+# «مستثنی با noindex» نگه داشته بود. اسلاگ ها از جدول seo_terms دیتابیس وردپرس آمده اند.
+# آپاچی مسیر را پیش از تطبیق از حالت درصدی خارج می کند، پس الگوها با حروف فارسی نوشته شده اند.
+# مسیرهای /feed/ و /page/N/ زیر هر دسته هم با همین قواعد به همان صفحه خدمت می روند.
+RewriteRule ^category/[^/]*(لوازم-خانگی|لباسشویی) /samsung-home-appliance-repairs/ [R=301,L]
+RewriteRule ^category/[^/]*تبلت /samsung-tablet-repairs/ [R=301,L]
+RewriteRule ^category/[^/]*لپ-تاپ /samsung-laptop-repairs/ [R=301,L]
+RewriteRule ^category/[^/]*(گوشی|موبایل) /samsung-mobile-repairs/ [R=301,L]
+# دسته های عمومی (uncategorized، «تعمیرات»، «تمامی مقالات» و «مجموعه محصولات») همان آرشیو مقالات اند
+RewriteRule ^category/(.*)$ /blog/ [R=301,L]
+RewriteRule ^tag/(.*)$ /blog/ [R=301,L]
+RewriteRule ^author/(.*)$ /blog/ [R=301,L]
+RewriteRule ^feed/?$ /blog/ [R=301,L]
+
+# فیدهای باقی مانده از وردپرس (۱۴ مهر ۱۴۰۵)
+# سرچ کنسول ۳۴ آدرس ۴۰۴ گزارش کرده بود که بیشترشان /نام-مقاله/feed/ بودند.
+# فید دیدگاه ها دیگر وجود ندارد و 410 می گیرد تا گوگل زودتر رهایش کند؛
+# فید هر مقاله با 301 به خود مقاله می رود. اگر مقاله ای حذف شده باشد، مقصد همان ۴۰۴ عادی است.
+RewriteRule ^comments/feed/?$ - [G,L]
+RewriteRule ^(.+?)/feed/?$ /$1/ [R=301,L]
+
+# مسدودسازی مسیرهای وردپرس (دیگر وجود ندارند)
+RewriteRule ^(wp-admin|wp-login\.php|xmlrpc\.php|wp-json)(.*)$ - [G,L]
+</IfModule>
+
+# ---------- صفحه ۴۰۴ ----------
+ErrorDocument 404 /404.html
+
+# ---------- فشرده سازی ----------
+# اولویت با brotli است و اگر روی سرور نبود، gzip کار را انجام می دهد.
+# اندازه گیری واقعی صفحه اصلی: ۶۶۵ کیلوبایت خام، ۱۰۴ کیلوبایت با gzip، ۵۱ کیلوبایت با brotli.
+# یعنی فعال بودن brotli حجم انتقالی را نصف می کند؛ روی اینترنت موبایل ایران
+# این تفاوت مستقیم روی LCP دیده می شود.
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+# پروکسی ها باید بدانند پاسخ بر اساس هدر Accept-Encoding متفاوت است،
+# وگرنه ممکن است نسخه فشرده را به مرورگری بدهند که آن را نمی فهمد
+<IfModule mod_headers.c>
+Header append Vary Accept-Encoding
+</IfModule>
+</IfModule>
+
+# ---------- کش مرورگر ----------
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType image/webp "access plus 6 months"
+ExpiresByType image/png "access plus 6 months"
+ExpiresByType image/svg+xml "access plus 6 months"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType application/json "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_headers.c>
+# فایل های استاتیک نکست دارای هش هستند و می توانند برای همیشه کش شوند
+<FilesMatch "\.(woff2|css|js)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+<FilesMatch "\.(webp|png|svg|ico)$">
+Header set Cache-Control "public, max-age=15552000"
+</FilesMatch>
+# هدرهای امنیتی
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+# اجبار مرورگر به استفاده از https در مراجعه های بعدی.
+# بدون این هدر، نخستین بازدید هر کاربر همچنان از مسیر http قابل شنود و دستکاری است.
+# مقدار یک سال است؛ اگر روزی خواستید دامنه را از https خارج کنید، اول این مقدار را
+# به صفر برسانید و چند روز صبر کنید.
+#
+# توکن preload اضافه شد. کارش این است که دامنه واجد شرایط ثبت در فهرست preload
+# مرورگرها شود؛ یعنی حتی **نخستین** مراجعه کاربر هم از همان اول https می رود و
+# پنجره حمله اولین بازدید بسته می شود.
+#
+# هشدار مهم پیش از ثبت: افزودن توکن به تنهایی کافی نیست، باید دامنه را در
+# hstspreload.org هم ثبت کنید. ولی بیرون آمدن از آن فهرست ماه ها طول می کشد و
+# در تمام آن مدت همه زیردامنه ها اجبارا https خواهند بود. پس فقط وقتی ثبت کنید
+# که مطمئن باشید همه زیردامنه های فعلی و آینده گواهی معتبر دارند.
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+# سیاست امنیت محتوا.
+# سایت هیچ اسکریپت، فونت یا تصویری از دامنه خارجی بارگذاری نمی کند، بنابراین سیاست
+# سختگیرانه self ریسکی ندارد. تنها استثناها:
+#   - unsafe-inline برای استایل و اسکریپت، چون Next.js استایل بحرانی و داده هیدریشن را
+#     به صورت درون خطی تزریق می کند
+#   - data: برای تصاویر، بابت تصاویر درون خطی کوچک
+#   - tile.openstreetmap.org در img-src برای کاشی های نقشه. خود کتابخانه Leaflet
+#     از پوشه vendor روی هاست خودمان می آید، ولی تصویر کاشی ها ناچار از سرور
+#     OpenStreetMap گرفته می شود. بدون این مورد، نقشه صفحه تماس با ما و نقشه
+#     مراکز خدمات خاکستری و خالی نمایش داده می شود.
+#   - frame-src برای نقشه گوگل که در صفحه تماس با ما امبد شده است و برای سامانه
+#     ۹اف ایکس که جدول زنده قیمت قطعات را در صفحه اصلی و صفحه لیست قیمت نشان می دهد.
+#     اگر این دامنه از frame-src برداشته شود، جدول قیمت در مرورگر مسدود می شود و
+#     کاربر فقط یک قاب خالی می بیند.
+#   - 9fx.ir در script-src برای ویجت گفتگوی آنلاین پشتیبانی که در قالب اصلی
+#     بارگذاری می شود. این دامنه به **هر دو** بخش script-src و frame-src نیاز
+#     دارد: اولی برای خود فایل chat.js و دومی برای پنجره گفتگو که یک iframe است.
+#     اگر فقط یکی را بدهید، یا ویجت اصلا بالا نمی آید یا حبابش می آید و پنجره اش
+#     خالی می ماند.
+Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://9fx.ir; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src https://www.google.com https://maps.google.com https://9fx.ir; frame-ancestors 'self'"
+
+# محدود کردن دسترسی به قابلیت های حساس مرورگر که سایت اصلا از آن ها استفاده نمی کند
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>
+
+# ---------- جلوگیری از مشاهده فایل کانفیگ ایمیل ----------
+<Files "mail-config.php">
+Require all denied
+</Files>
+<Files "mail-config.sample.php">
+Require all denied
+</Files>
+
+# پشتیبانی از کاراکترهای فارسی در آدرس ها
+AddDefaultCharset UTF-8

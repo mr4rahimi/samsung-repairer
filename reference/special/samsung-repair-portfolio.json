@@ -1,0 +1,380 @@
+{
+ "path": "/samsung-repair-portfolio/",
+ "head": {
+  "title": "نمونه کارهای تعمیرات سامسونگ | عکس واقعی از کارگاه",
+  "description": "نمونه کارهای واقعی تعمیرات سامسونگ: تعویض باتری، ال سی دی، درب پشت و تعمیر برد گوشی گلکسی. همه عکس ها از کارگاه خودمان است. مشاوره رایگان: ۰۲۱۹۱۳۰۰۳۴۸",
+  "robots": "index, follow",
+  "canonical": "https://samsung-repairer.ir/samsung-repair-portfolio/",
+  "ogTitle": "نمونه کارهای تعمیرات سامسونگ | عکس واقعی از کارگاه",
+  "ogDescription": "گزارش تصویری از تعمیرات انجام شده روی محصولات سامسونگ در کارگاه تخصصی ما.",
+  "ogImage": "https://samsung-repairer.ir/og-default.webp",
+  "ogType": null
+ },
+ "h1": "نمونه کارهای تعمیرات سامسونگ",
+ "breadcrumb": [
+  {
+   "name": "نمونه کارها",
+   "href": "/samsung-repair-portfolio/"
+  }
+ ],
+ "jsonld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "@id": "https://samsung-repairer.ir/#organization",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "url": "https://samsung-repairer.ir",
+   "logo": "https://samsung-repairer.ir/logo.png",
+   "email": "info@samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "alternateName": "مرکز تخصصی تعمیرات سامسونگ برتر سرویس",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+982191300348",
+    "email": "info@samsung-repairer.ir",
+    "areaServed": "IR",
+    "availableLanguage": [
+     "fa"
+    ],
+    "hoursAvailable": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Saturday",
+       "Sunday",
+       "Monday",
+       "Tuesday",
+       "Wednesday"
+      ],
+      "opens": "09:00",
+      "closes": "18:30"
+     },
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Thursday"
+      ],
+      "opens": "09:00",
+      "closes": "15:00"
+     }
+    ]
+   },
+   "sameAs": [
+    "https://balad.ir/p/6XzuTX4NImGTE7",
+    "https://nshn.ir/87_bvktAVxiGhZ"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://bartar-repairer.com/#organization",
+    "name": "مرکز تخصصی تعمیرات برتر",
+    "alternateName": "برتر سرویس",
+    "url": "https://bartar-repairer.com/"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": [
+    "LocalBusiness",
+    "ElectronicsStore"
+   ],
+   "@id": "https://samsung-repairer.ir/#localbusiness",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "image": "https://samsung-repairer.ir/logo.png",
+   "url": "https://samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "email": "info@samsung-repairer.ir",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 35.723213,
+    "longitude": 51.419641
+   },
+   "hasMap": "https://maps.app.goo.gl/uExWFkiFAPMhdfDr7",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Saturday",
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday"
+     ],
+     "opens": "09:00",
+     "closes": "18:30"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Thursday"
+     ],
+     "opens": "09:00",
+     "closes": "15:00"
+    }
+   ],
+   "areaServed": [
+    "تهران",
+    "کرج",
+    "مشهد",
+    "اصفهان",
+    "شیراز",
+    "تبریز",
+    "رشت",
+    "قم"
+   ],
+   "department": [
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-motahari",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه مرکزی مطهری",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "خیابان مطهری، خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "postalCode": "1586983711",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.72312966785793,
+      "longitude": 51.41953022853353
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/6XzuTX4NImGTE7",
+      "https://nshn.ir/87_bvktAVxiGhZ"
+     ]
+    },
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-saadat-abad",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه سعادت آباد",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "سعادت آباد، میدان کاج، کوچه دوازدهم علی اکبر، پلاک ۳۰، مجتمع اداری کسری، طبقه اول واحد ۵",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.782590705457764,
+      "longitude": 51.37519822649474
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/4OSLJER1SJFnJQ",
+      "https://nshn.ir/46_bvQYp0x4ncY"
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Person",
+   "@id": "https://samsung-repairer.ir/#author",
+   "name": "حمیدرضا آتشین پای",
+   "jobTitle": "مدیر مجموعه برتر سرویس و تکنسین ارشد تعمیرات سامسونگ",
+   "description": "حمیدرضا آتشین پای مدیر مجموعه برتر سرویس است و بیش از ۱۵ سال سابقه تعمیرات دارد. حدود ۱۵ سال از این مدت را در مجموعه خودش و پشت میز تعمیر گذرانده و پیش از آن هم ۸ سال در مراکز دیگر روی تعمیر لوازم خانگی، تلویزیون، ماشین لباسشویی، تبلت، ساعت هوشمند، هندزفری و موبایل سامسونگ کار کرده است.",
+   "knowsAbout": [
+    "تعمیر گوشی سامسونگ",
+    "تعمیر برد موبایل",
+    "تعمیر تلویزیون سامسونگ",
+    "تعمیر لوازم خانگی سامسونگ",
+    "عیب یابی سخت افزاری موبایل"
+   ],
+   "worksFor": {
+    "@id": "https://samsung-repairer.ir/#organization"
+   },
+   "url": "https://samsung-repairer.ir/team/hamidreza-atashinpay/"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "serviceType": "نمونه کارهای تعمیرات محصولات سامسونگ",
+   "name": "نمونه کارهای تعمیرات محصولات سامسونگ",
+   "description": "گزارش تصویری از تعمیرات انجام شده روی گوشی، تبلت و برد محصولات سامسونگ.",
+   "url": "https://samsung-repairer.ir/samsung-repair-portfolio/",
+   "areaServed": "ایران",
+   "provider": {
+    "@id": "https://samsung-repairer.ir/#localbusiness"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "این عکس ها واقعا مربوط به کارگاه شماست؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بله. همه عکس های این صفحه در جریان کار روزمره و روی میز تعمیر همین مجموعه گرفته شده اند و هیچ کدام عکس آماده اینترنتی نیست. به همین دلیل هم بعضی از آنها کاملا تمیز و آراسته نیستند؛ چون واقعیت کار تعمیر همین است."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "چرا در بعضی عکس ها باتری باد کرده دیده می شود؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "باد کردن باتری یکی از رایج ترین ایرادهایی است که به ما مراجعه می شود. باتری لیتیومی بعد از چند سال گاز تولید می کند و ورم می کند. اگر به موقع تعویض نشود، به قاب و نمایشگر فشار می آورد و هزینه تعمیر را چند برابر می کند. برای همین این عکس ها را عمدا نشان می دهیم تا علامت هشدار را بشناسید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "آیا برای دستگاه من هم قبل و بعد از تعمیر عکس می گیرید؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بله. در پذیرش، وضعیت ظاهری دستگاه ثبت و در صورت نیاز عکس گرفته می شود تا هنگام تحویل هیچ ابهامی درباره وضعیت اولیه دستگاه وجود نداشته باشد. اگر خودتان هم بخواهید مراحل کار را ببینید، می توانید هنگام تعمیر حضور داشته باشید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "کیفیت قطعاتی که در این تعمیرات استفاده شده چگونه است؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "در نمونه کارهای این صفحه از قطعه اصلی استفاده شده است. البته انتخاب کیفیت قطعه با خود شماست و هر سه گزینه اورجینال، های کپی و کپی موجود است. تفاوت قیمت و کیفیت هر کدام پیش از شروع کار توضیح داده می شود و در هر حالت، تعمیر ضمانت کتبی دارد."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "نمونه کارها",
+     "item": "https://samsung-repairer.ir/samsung-repair-portfolio/"
+    }
+   ]
+  },
+  [
+   {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "تعویض ال سی دی گلکسی A16",
+    "description": "از باز کردن قاب و جدا کردن نمایشگر شکسته تا نصب ال سی دی نو و تست لمس. همان کاری که روزانه روی ده ها گوشی گلکسی انجام می دهیم.",
+    "thumbnailUrl": "https://samsung-repairer.ir/images/showcase/lcd-replacement-thumb.webp",
+    "embedUrl": "https://www.aparat.com/video/video/embed/videohash/ghh2z74/vt/frame",
+    "uploadDate": "2026-08-02T10:00:00+03:30",
+    "publisher": {
+     "@type": "Organization",
+     "name": "نمایندگی تعمیرات سامسونگ",
+     "url": "https://samsung-repairer.ir"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "تعویض باتری گلکسی A54",
+    "description": "جدا کردن درب پشت با حرارت کنترل شده، خارج کردن باتری فرسوده و نصب باتری اصلی سامسونگ. کل کار زیر یک ساعت انجام می شود.",
+    "thumbnailUrl": "https://samsung-repairer.ir/images/showcase/samsung-battery-replacement-thumb.webp",
+    "embedUrl": "https://www.aparat.com/video/video/embed/videohash/etb8n1y/vt/frame",
+    "uploadDate": "2026-08-02T10:00:00+03:30",
+    "publisher": {
+     "@type": "Organization",
+     "name": "نمایندگی تعمیرات سامسونگ",
+     "url": "https://samsung-repairer.ir"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "تعویض سوکت شارژ گلکسی A52",
+    "description": "سوکت شارژ یکی از پرتکرارترین ایرادهای سری A است. اینجا سوکت معیوب جدا و برد شارژ نو نصب می شود؛ بدون آسیب به بقیه قطعات.",
+    "thumbnailUrl": "https://samsung-repairer.ir/images/showcase/board-close-up-thumb.webp",
+    "embedUrl": "https://www.aparat.com/video/video/embed/videohash/iqt47u9/vt/frame",
+    "uploadDate": "2026-08-02T10:00:00+03:30",
+    "publisher": {
+     "@type": "Organization",
+     "name": "نمایندگی تعمیرات سامسونگ",
+     "url": "https://samsung-repairer.ir"
+    }
+   },
+   {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "رفع مشکل شارژ نشدن گلکسی A52",
+    "description": "وقتی گوشی شارژ نمی شود، همیشه مقصر سوکت نیست. مراحل عیب یابی را ببینید تا بدانید چرا پیش از تعویض هر قطعه، اول تست می گیریم.",
+    "thumbnailUrl": "https://samsung-repairer.ir/images/showcase/diagnostic-software-thumb.webp",
+    "embedUrl": "https://www.aparat.com/video/video/embed/videohash/icdu5w9/vt/frame",
+    "uploadDate": "2026-08-02T10:00:00+03:30",
+    "publisher": {
+     "@type": "Organization",
+     "name": "نمایندگی تعمیرات سامسونگ",
+     "url": "https://samsung-repairer.ir"
+    }
+   }
+  ]
+ ]
+}

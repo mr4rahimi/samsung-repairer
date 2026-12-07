@@ -1,0 +1,11 @@
+{
+ "officialSource": {
+  "html": "<div><span></span><div><p>منبع رسمی</p><p>برای مطالعه سایت رسمی برند می توانید مستقیم به <a href=\"https://www.samsung.com/iran/\" target=\"_blank\" rel=\"noopener\">سایت رسمی سامسونگ ایران</a> مراجعه کنید. اطلاعات این صفحه بر پایه همان مستندات رسمی و تجربه کارگاهی ما تنظیم شده است.</p></div></div>",
+  "links": [
+   {
+    "href": "https://www.samsung.com/iran/",
+    "text": "سایت رسمی سامسونگ ایران"
+   }
+  ]
+ }
+}

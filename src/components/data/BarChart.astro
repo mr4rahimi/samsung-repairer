@@ -1,0 +1,23 @@
+---
+/** نمودار میله ای افقی با داده واقعی؛ بدون جاوااسکریپت. هر ردیف عدد خودش را هم متنی نشان می دهد (دسترس پذیر). */
+import { faDigits } from '../../lib/fa';
+interface Item { label: string; n: number; href?: string; note?: string }
+interface Props { items: Item[]; title?: string; caption?: string; unit?: string; percent?: boolean; tone?: 'brand' | 'accent' | 'ok' }
+const { items, title, caption, unit = '', percent = false, tone = 'brand' } = Astro.props;
+const max = Math.max(...items.map((i) => i.n));
+const total = items.reduce((s, i) => s + i.n, 0);
+const fmt = (n: number) => percent ? `${faDigits(Math.round((n / total) * 100))}٪` : `${faDigits(n.toLocaleString('en-US').replace(/,/g, '٬'))}${unit ? ' ' + unit : ''}`;
+---
+<figure class={`chart chart-${tone}`}>
+  {title && <figcaption class="chart-title">{title}</figcaption>}
+  <ul class="hbars">
+    {items.map((i) => (
+      <li>
+        <span class="hb-label">{i.href ? <a href={i.href}>{i.label}</a> : i.label}{i.note && <small>{i.note}</small>}</span>
+        <span class="hb-track" aria-hidden="true"><span class="hb-fill" style={`width:${Math.max(3, (i.n / max) * 100).toFixed(1)}%`}></span></span>
+        <b class="hb-val">{fmt(i.n)}</b>
+      </li>
+    ))}
+  </ul>
+  {caption && <p class="chart-source">{caption}</p>}
+</figure>

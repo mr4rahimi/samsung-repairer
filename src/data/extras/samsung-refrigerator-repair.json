@@ -1,0 +1,41 @@
+{
+ "note": {
+  "html": "نشانی و ساعت کاری دو شعبه ما، به همراه فهرست مراکز دیگر تهران روی نقشه، در صفحه <a href=\"/contact-us/\">شماره نمایندگی سامسونگ</a> آمده است.",
+  "links": [
+   {
+    "href": "/contact-us/",
+    "text": "شماره نمایندگی سامسونگ"
+   }
+  ]
+ },
+ "parentHub": {
+  "title": "این خدمت بخشی از تعمیرات لوازم خانگی سامسونگ است",
+  "html": "<h2>این خدمت بخشی از تعمیرات لوازم خانگی سامسونگ است</h2><p>اگر دستگاه شما بیش از یک ایراد دارد، بهتر است کل مجموعه خدمات را ببینید تا هزینه و زمان تعمیر یک جا برآورد شود.</p><a href=\"/samsung-home-appliance-repairs/\">مشاهده صفحه تعمیرات لوازم خانگی سامسونگ</a><div><p>خدمات مرتبط دیگر:</p><div><a href=\"/samsung-microwave-repairs/\">تعمیر ماکروفر سامسونگ</a><a href=\"/samsung-washing-machine-repair/\">تعمیر ماشین لباسشویی سامسونگ</a><a href=\"/samsung-dishwasher-repair/\">تعمیر ماشین ظرفشویی سامسونگ</a><a href=\"/samsung-air-conditioner-repair/\">تعمیر کولر گازی و اسپلیت سامسونگ</a><a href=\"/samsung-vacuum-cleaner-repair/\">تعمیر جاروبرقی سامسونگ</a></div></div>",
+  "links": [
+   {
+    "href": "/samsung-home-appliance-repairs/",
+    "text": "مشاهده صفحه تعمیرات لوازم خانگی سامسونگ"
+   },
+   {
+    "href": "/samsung-microwave-repairs/",
+    "text": "تعمیر ماکروفر سامسونگ"
+   },
+   {
+    "href": "/samsung-washing-machine-repair/",
+    "text": "تعمیر ماشین لباسشویی سامسونگ"
+   },
+   {
+    "href": "/samsung-dishwasher-repair/",
+    "text": "تعمیر ماشین ظرفشویی سامسونگ"
+   },
+   {
+    "href": "/samsung-air-conditioner-repair/",
+    "text": "تعمیر کولر گازی و اسپلیت سامسونگ"
+   },
+   {
+    "href": "/samsung-vacuum-cleaner-repair/",
+    "text": "تعمیر جاروبرقی سامسونگ"
+   }
+  ]
+ }
+}

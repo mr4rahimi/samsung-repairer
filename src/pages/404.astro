@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { services, site } from '../lib/site';
+---
+<Base title="صفحه پیدا نشد | نمایندگی تعمیرات سامسونگ" description="این صفحه پیدا نشد. از صفحه اصلی، مقالات یا خدمات تعمیر سامسونگ ادامه دهید." path="/404/" robots="noindex, follow">
+  <section class="page-hero">
+    <div class="wrap" style="text-align:center;padding-block:48px">
+      <p class="eyebrow">۴۰۴</p>
+      <h1 style="margin-top:12px">این صفحه پیدا نشد</h1>
+      <p class="lead" style="margin-inline:auto">احتمالا آدرس تغییر کرده یا اشتباه وارد شده است. نگران نباشید؛ از مسیرهای زیر به مقصد می رسید.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn btn-primary" href="/"><Icon name="home" />صفحه اصلی</a>
+        <a class="btn btn-ghost" href="/blog/"><Icon name="book" />مقالات</a>
+        <a class="btn btn-accent" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap section">
+    <div class="section-head"><h2>خدمات تعمیر سامسونگ</h2></div>
+    <div class="cats">{services.map((s) => <a class="cat" href={s.href}><span class="ring"><Icon name={s.icon} /></span>{s.short}</a>)}</div>
+  </div>
+</Base>

@@ -1,0 +1,887 @@
+{
+ "path": "/contact-us/",
+ "head": {
+  "title": "نمایندگی تعمیرات سامسونگ در تهران | تلفن و آدرس",
+  "description": "شماره تلفن، آدرس و ساعت کاری مرکز تخصصی تعمیرات سامسونگ؛ شعبه مطهری و شعبه سعادت آباد با شماره ۰۲۱۹۱۳۰۰۳۴۸، به همراه نشانی ۲۰ مرکز خدمات سامسونگ روی نقشه.",
+  "robots": "index, follow",
+  "canonical": "https://samsung-repairer.ir/contact-us/",
+  "ogTitle": "نمایندگی تعمیرات سامسونگ در تهران | تلفن و آدرس",
+  "ogDescription": "راه های ارتباط با مرکز تخصصی تعمیرات سامسونگ در تهران.",
+  "ogImage": "https://samsung-repairer.ir/og-default.webp",
+  "ogType": null
+ },
+ "h1": "نمایندگی تعمیرات سامسونگ در تهران؛ شماره تماس، آدرس و ساعت کاری",
+ "breadcrumb": [
+  {
+   "name": "صفحه اصلی",
+   "href": "/"
+  },
+  {
+   "name": "تماس با ما",
+   "href": "/contact-us/"
+  }
+ ],
+ "jsonld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "@id": "https://samsung-repairer.ir/#organization",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "url": "https://samsung-repairer.ir",
+   "logo": "https://samsung-repairer.ir/logo.png",
+   "email": "info@samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "alternateName": "مرکز تخصصی تعمیرات سامسونگ برتر سرویس",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+982191300348",
+    "email": "info@samsung-repairer.ir",
+    "areaServed": "IR",
+    "availableLanguage": [
+     "fa"
+    ],
+    "hoursAvailable": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Saturday",
+       "Sunday",
+       "Monday",
+       "Tuesday",
+       "Wednesday"
+      ],
+      "opens": "09:00",
+      "closes": "18:30"
+     },
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Thursday"
+      ],
+      "opens": "09:00",
+      "closes": "15:00"
+     }
+    ]
+   },
+   "sameAs": [
+    "https://balad.ir/p/6XzuTX4NImGTE7",
+    "https://nshn.ir/87_bvktAVxiGhZ"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://bartar-repairer.com/#organization",
+    "name": "مرکز تخصصی تعمیرات برتر",
+    "alternateName": "برتر سرویس",
+    "url": "https://bartar-repairer.com/"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": [
+    "LocalBusiness",
+    "ElectronicsStore"
+   ],
+   "@id": "https://samsung-repairer.ir/#localbusiness",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "image": "https://samsung-repairer.ir/logo.png",
+   "url": "https://samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "email": "info@samsung-repairer.ir",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 35.723213,
+    "longitude": 51.419641
+   },
+   "hasMap": "https://maps.app.goo.gl/uExWFkiFAPMhdfDr7",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Saturday",
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday"
+     ],
+     "opens": "09:00",
+     "closes": "18:30"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Thursday"
+     ],
+     "opens": "09:00",
+     "closes": "15:00"
+    }
+   ],
+   "areaServed": [
+    "تهران",
+    "کرج",
+    "مشهد",
+    "اصفهان",
+    "شیراز",
+    "تبریز",
+    "رشت",
+    "قم"
+   ],
+   "department": [
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-motahari",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه مرکزی مطهری",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "خیابان مطهری، خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "postalCode": "1586983711",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.72312966785793,
+      "longitude": 51.41953022853353
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/6XzuTX4NImGTE7",
+      "https://nshn.ir/87_bvktAVxiGhZ"
+     ]
+    },
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-saadat-abad",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه سعادت آباد",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "سعادت آباد، میدان کاج، کوچه دوازدهم علی اکبر، پلاک ۳۰، مجتمع اداری کسری، طبقه اول واحد ۵",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.782590705457764,
+      "longitude": 51.37519822649474
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/4OSLJER1SJFnJQ",
+      "https://nshn.ir/46_bvQYp0x4ncY"
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Person",
+   "@id": "https://samsung-repairer.ir/#author",
+   "name": "حمیدرضا آتشین پای",
+   "jobTitle": "مدیر مجموعه برتر سرویس و تکنسین ارشد تعمیرات سامسونگ",
+   "description": "حمیدرضا آتشین پای مدیر مجموعه برتر سرویس است و بیش از ۱۵ سال سابقه تعمیرات دارد. حدود ۱۵ سال از این مدت را در مجموعه خودش و پشت میز تعمیر گذرانده و پیش از آن هم ۸ سال در مراکز دیگر روی تعمیر لوازم خانگی، تلویزیون، ماشین لباسشویی، تبلت، ساعت هوشمند، هندزفری و موبایل سامسونگ کار کرده است.",
+   "knowsAbout": [
+    "تعمیر گوشی سامسونگ",
+    "تعمیر برد موبایل",
+    "تعمیر تلویزیون سامسونگ",
+    "تعمیر لوازم خانگی سامسونگ",
+    "عیب یابی سخت افزاری موبایل"
+   ],
+   "worksFor": {
+    "@id": "https://samsung-repairer.ir/#organization"
+   },
+   "url": "https://samsung-repairer.ir/team/hamidreza-atashinpay/"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "ContactPage",
+   "@id": "https://samsung-repairer.ir/contact-us/#webpage",
+   "url": "https://samsung-repairer.ir/contact-us/",
+   "name": "تماس با نمایندگی تعمیرات سامسونگ",
+   "description": "شماره تلفن، آدرس، ساعت کاری و فرم درخواست تعمیر مرکز تخصصی تعمیرات سامسونگ در تهران، به همراه فهرست مراکز خدمات سامسونگ در تهران.",
+   "inLanguage": "fa-IR",
+   "dateModified": "2026-11-12",
+   "mainEntity": {
+    "@id": "https://samsung-repairer.ir/#localbusiness"
+   },
+   "reviewedBy": {
+    "@id": "https://samsung-repairer.ir/#author"
+   },
+   "about": {
+    "@id": "https://samsung-repairer.ir/contact-us/#centers"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "ItemList",
+   "@id": "https://samsung-repairer.ir/contact-us/#centers",
+   "name": "فهرست مراکز خدمات سامسونگ در تهران",
+   "numberOfItems": 20,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://samsung-repairer.ir/#branch-motahari"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://samsung-repairer.ir/#branch-saadat-abad"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "مرکز خدمات فنی جنوب",
+      "telephone": "+982126700133",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "خیابان شریعتی، نرسیده به دوراهی قلهک، کوچه مشکانی (کودکان غزه)، پلاک 46، واحد 1"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.76693114069063,
+       "longitude": 51.44233343233727
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "سامسونگ سنتر",
+      "telephone": "+982166488069",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "جمهوری، تقاطع کارگر، پلاک 1205"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.697291335436255,
+       "longitude": 51.39235972275416
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "مرکز سرویس ایران",
+      "telephone": "+982144260998",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "تهران، ستارخان، خیابان صادقی پور (خسرو جنوبی)، خیابان سیار، پلاک 33"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.72122398907764,
+       "longitude": 51.3450094494528
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "تعمیر تلویزیون سامسونگ (تهرانپارس)",
+      "telephone": "+982177713022",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "تهرانپارس، فرجام بعد از سراج، خیابان طباطبایی نسب (اردیبهشت سابق)، نبش ۱۸۰.۱، پلاک ۶۹، طبقه سوم، واحد ۱۰"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.7404440136319,
+       "longitude": 51.519641772831406
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "جاوید الکترونیک",
+      "telephone": "+982177506506",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "خیابان نامجو (گرگان)، بالاتر از چهارراه قجاوند، پلاک 547، طبقه 3، واحد 11"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.709518147752384,
+       "longitude": 51.44868590166892
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "تعمیرات سامسونگ مهرجو",
+      "telephone": "+982166151085",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "مالک اشتر بین جیهون و یادگار، کوچه مهرجو، پلاک ۱۶"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.68467846047813,
+       "longitude": 51.35851738817814
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "تعمیرگاه مجاز سام سرویس",
+      "telephone": "+982166074150",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "خیابان آزادی، خیابان شهیدان، نرسیده به دکتر هوشیار"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.6984860885136,
+       "longitude": 51.35644606860352
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "سام تهویه",
+      "telephone": "+982166052405",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "خیابان طوس، بعد از ۲۱متری جی، نبش بشارت، پلاک ۵۱۷"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.694155999667174,
+       "longitude": 51.3497470537844
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "خانه سام",
+      "telephone": "+982144213354",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "منطقه ۲، خیابان ستارخان، بین فلکه اول و دوم صادقیه (P8CP+VRG)"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.72231631647787,
+       "longitude": 51.337357524947095
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "سامسونگ سرویس (بخارست)",
+      "telephone": "+98218255",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "خیابان احمد قصیر (بخارست)، نبش خیابان دوازدهم، پلاک 30"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.73339260859303,
+       "longitude": 51.41700808447114
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "پارسینا الکترونیک",
+      "telephone": "+982188284142",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "بزرگراه جلال آل احمد، شهرآرا، خیابان آرش مهر، خیابان گلرخ، پلاک ۱۳ و ۱۴"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.72519150531964,
+       "longitude": 51.37265414979296
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "24سامسونگ",
+      "telephone": "+982145102",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "فلکه دوم صادقیه، برج گلدیس، طبقه 11، واحد 1114"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.72198747892425,
+       "longitude": 51.33685883420913
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "السامسونگ",
+      "telephone": "+982188697020",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "سعادت آباد، بلوار دریا، تقاطع مطهری (سردار دریا شمالی)، پلاک 165"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.77139267319381,
+       "longitude": 51.36672942165959
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "همراه سرویس خاورمیانه",
+      "telephone": "+982184030",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "بلوار آفریقا، بعد از خیابان آرش، بلوار نلسون ماندلا، آرش غربی، پلاک ۳۷"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.770829577032934,
+       "longitude": 51.42170724769867
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "سامسونگ راشان",
+      "telephone": "+982188209821",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "تهران، بلوار میرداماد، پلاک 12"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.76021937684605,
+       "longitude": 51.446072472830444
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "لوازم خانگی متحرک",
+      "telephone": "+982188089955",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "منطقه ۲، بلوار ایوانک، پلاک 12"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.754026623647235,
+       "longitude": 51.36475643652355
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "مرکز سخت افزار ایران",
+      "telephone": "+982154114",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "تهران، خیابان ستارخان، بین شادمهر و بهبودی، کوچه نجاری، پلاک ۱۸، طبقه همکف"
+      },
+      "geo": {
+       "@type": "GeoCoordinates",
+       "latitude": 35.7128809,
+       "longitude": 51.3690393
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "item": {
+      "@type": "LocalBusiness",
+      "name": "ایران رهجو (خدمات گارانتی موبایل)",
+      "telephone": "+98218300",
+      "address": {
+       "@type": "PostalAddress",
+       "addressCountry": "IR",
+       "addressLocality": "تهران",
+       "addressRegion": "تهران",
+       "streetAddress": "تهران، بلوار میرداماد، مجتمع کامپیوتر پایتخت، بلوک A، طبقه اول، واحد ۱۱۹"
+      },
+      "areaServed": {
+       "@type": "City",
+       "name": "تهران"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "صفحه اصلی",
+     "item": "https://samsung-repairer.ir/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "تماس با ما",
+     "item": "https://samsung-repairer.ir/contact-us/"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "چطور مطمئن شوم مرکز انتخابی مجاز است؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "سامسونگ در ایران نمایندگی تعمیر مستقیم ندارد. فهرست مراکزی که سامسونگ ایران معرفی می کند در بخش یافتن مرکز خدمات سایت سامسونگ ایران آمده است. هر مرکزی را که انتخاب کردید، پیش از تحویل دستگاه برگه پذیرش با شرح ایراد بخواهید، بپرسید قطعه اورجینال است یا کپی و مدت ضمانت را روی همان برگه بنویسند."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "کدام مرکز برای دستگاه من مناسب تر است؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "از فیلتر «مدل دستگاه» استفاده کنید. سپس روی مرکز کلیک کنید تا روی نقشه نمایش داده شود و بتوانید مسیر را بگیرید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "هزینه تعمیرات چگونه مشخص می شود؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "پس از عیب یابی رایگان، قیمت قطعه و اجرت جدا و پیش از شروع کار اعلام می شود. قیمت روز قطعات موبایل و بازه هزینه تلویزیون و لوازم خانگی را در صفحه لیست قیمت تعمیرات سامسونگ منتشر کرده ایم تا پیش از تماس هم حدود هزینه را بدانید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "آیا امکان مراجعه حضوری بدون هماهنگی وجود دارد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بهتر است قبل از مراجعه تماس بگیرید تا از ساعات کاری و پذیرش مدل دستگاه مطمئن شوید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "آیا نمایندگی رسمی سامسونگ در ایران وجود دارد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "سامسونگ به دلیل تحریم ها در ایران نمایندگی تعمیر مستقیم ندارد و گارانتی دستگاه ها از طریق شرکت های واردکننده ارائه می شود. ما یک مرکز تخصصی و مستقل تعمیر محصولات سامسونگ هستیم؛ قطعات اورجینال ۶ ماه ضمانت کتبی دارند و قطعه تعویض شده به خودتان تحویل داده می شود. اگر دستگاه شما گارانتی معتبر شرکت واردکننده دارد، اول از همان مسیر اقدام کنید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "چه محصولاتی در نمایندگی های تعمیرات سامسونگ تهران تعمیر می شوند؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "در مراکز تعمیرات سامسونگ تهران، تعمیر انواع تلویزیون، موبایل و تبلت، لپ تاپ، یخچال و فریزر، ماشین لباسشویی و ظرفشویی، کولر گازی و اسپلیت، مایکروویو، جاروبرقی و سایر لوازم خانگی سامسونگ انجام می شود. با استفاده از فیلتر «مدل دستگاه» در همین صفحه می توانید مرکز مناسب نوع دستگاه خود را پیدا کنید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "آیا تعمیرات سامسونگ گارانتی دارد و مدت آن چقدر است؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "بله. در مرکز ما قطعات اورجینال ۶ ماه ضمانت کتبی دارند و اگر همان ایراد در این مدت تکرار شود، بررسی و رفع آن رایگان است. شرایط ضمانت قطعه کپی هنگام پذیرش جدا اعلام می شود. برای مراکز دیگر، پیش از تحویل دستگاه مدت ضمانت را بپرسید و بخواهید روی برگه پذیرش نوشته شود."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "آیا امکان اعزام تکنسین به محل برای تعمیر لوازم خانگی وجود دارد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "برای لوازم خانگی حجیم مانند یخچال، ماشین لباسشویی، ظرفشویی و تلویزیون، در بسیاری از مراکز امکان اعزام تکنسین به محل وجود دارد. کافی است با مرکز نزدیک به خود تماس بگیرید تا پس از هماهنگی، کارشناس برای عیب یابی و تعمیر به محل اعزام شود."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "چطور نزدیک ترین نمایندگی تعمیرات سامسونگ به خودم را پیدا کنم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "در همین صفحه با دکمه «نزدیک ترین به من» یا جستجوی نام محله، نزدیک ترین مرکز را روی نقشه ببینید؛ مراکز در شمال، جنوب، شرق، غرب و مرکز تهران پراکنده اند. پیش از رفتن به هر نمایندگی تعمیر سامسونگ تماس بگیرید و بپرسید مدل دستگاه شما را می پذیرند و قطعه اش موجود است یا نه. اگر راهتان تا شعبه های ما دور است، پیک رایگان ما در همه مناطق تهران دستگاه را تحویل می گیرد و برمی گرداند."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "خارج از ساعت کاری یا روز جمعه چطور درخواست تعمیر بدهم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "فرم درخواست تعمیر همین صفحه همیشه باز است. نام، شماره و ایراد دستگاه را بنویسید تا در نخستین ساعت کاری با شما تماس بگیریم. ایمیل هم می توانید بفرستید. اگر دستگاه آب خورده، تا تماس ما آن را روشن نکنید و شارژ نزنید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "برای تحویل دستگاه چه چیزهایی همراه بیاورم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "خود دستگاه کافی است. اگر گوشی است، پیش از آمدن از اطلاعات مهم نسخه پشتیبان بگیرید، سیم کارت و کارت حافظه را خارج کنید و رمز یا الگوی صفحه را بدانید تا پس از تعمیر بتوانیم دستگاه را کامل تست کنیم. اگر فاکتور خرید یا کارت گارانتی دارید، آن را هم بیاورید."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "چطور وضعیت دستگاهی را که تحویل داده ام پیگیری کنم؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "هنگام پذیرش رسید با شرح ایراد می گیرید. با همان شماره تلفن مرکز تماس بگیرید و نام یا شماره رسید را بگویید تا مرحله تعمیر و زمان تحویل را بشنوید. اگر در عیب یابی هزینه ای بیشتر از برآورد اول پیدا شود، پیش از ادامه کار با شما تماس می گیریم."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "تعمیر هر دستگاه معمولا چقدر طول می کشد؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "تعویض ال سی دی گوشی در شعبه معمولا ۲ تا ۶ ساعت است و باتری کوتاه تر. دستگاهی که با پیک می آید معمولا همان روز یا روز بعد برمی گردد. تعمیر برد گوشی و تلویزیون بسته به ایراد یک تا سه روز طول می کشد. برای لوازم خانگی، زمان رسیدن تکنسین به هر منطقه در جدول اعزام همین صفحه آمده است."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "در جنوب تهران یا کرج هم نمایندگی سامسونگ دارید؟",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "شعبه حضوری ما فقط دو جاست: مطهری و سعادت آباد. ولی پیک رایگان ما در هر ۲۲ منطقه تهران، از جمله جنوب شهر، دستگاه را تحویل می گیرد و برمی گرداند. برای کرج و حومه، اعزام تکنسین با هماهنگی قبلی انجام می شود."
+     }
+    }
+   ]
+  }
+ ]
+}

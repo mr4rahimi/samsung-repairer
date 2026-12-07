@@ -1,0 +1,13 @@
+---
+import { person } from '../lib/site';
+interface Props { id?: string | null; role?: string }
+const { id, role } = Astro.props;
+const p = person(id);
+const initials = p ? p.name.split(' ').map((w) => w[0]).slice(0, 2).join(' ') : '';
+---
+{p && (
+  <a class="person" href={p.path}>
+    <span class="avatar" aria-hidden="true">{p.image ? <img src={p.image} alt="" width="56" height="56" loading="lazy" /> : initials}</span>
+    <span>{role && <small>{role}</small>}<b>{p.name}</b><span>{p.jobTitle}</span></span>
+  </a>
+)}

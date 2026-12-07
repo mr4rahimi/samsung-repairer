@@ -1,0 +1,20 @@
+---
+/** ستون عمودی برای روند (مثلا پذیرش سالانه). */
+import { faDigits } from '../../lib/fa';
+interface Props { items: { label: string; n: number; hint?: string }[]; title?: string; caption?: string }
+const { items, title, caption } = Astro.props;
+const max = Math.max(...items.map((i) => i.n));
+---
+<figure class="chart">
+  {title && <figcaption class="chart-title">{title}</figcaption>}
+  <ul class="cols" style={`--cols:${items.length}`}>
+    {items.map((i, k) => (
+      <li>
+        <b>{faDigits(i.n.toLocaleString('en-US').replace(/,/g, '٬'))}</b>
+        <span class="col-track" aria-hidden="true"><span class={`col-fill${k === items.length - 1 ? ' is-last' : ''}`} style={`height:${((i.n / max) * 100).toFixed(1)}%`}></span></span>
+        <span class="col-label">{i.label}</span>
+      </li>
+    ))}
+  </ul>
+  {caption && <p class="chart-source">{caption}</p>}
+</figure>

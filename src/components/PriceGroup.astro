@@ -1,0 +1,25 @@
+---
+/** یک جدول قیمت (یک قطعه از یک نوع دستگاه) — HTML واقعی و قابل خزش، با دکمه‌ی «سفارش با همین قیمت». */
+import { GRADES, priceText, searchKey, orderPrice, type Group } from '../lib/prices';
+interface Props { group: Group; heading?: 'h2' | 'h3'; titleHtml?: string }
+const { group: g, heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<section class="price-group" data-price-group aria-labelledby={g.id}>
+  <H id={g.id}>{g.title}</H>
+  <div class="price-wrap">
+    <table class="price-table">
+      <caption>قیمت خود قطعه به تومان، بدون اجرت تعویض</caption>
+      <thead><tr><th scope="col">مدل</th>{GRADES.map((x) => <th scope="col">{x.name}</th>)}<th scope="col"><span class="sr-only">سفارش</span></th></tr></thead>
+      <tbody>
+        {g.rows.map((r) => (
+          <tr data-price-row data-search={searchKey(r)}>
+            <th scope="row" class="model" dir="ltr">{r.model}</th>
+            {GRADES.map((x) => <td class={r.prices[x.id] ? undefined : 'na'}>{priceText(r.prices[x.id])}</td>)}
+            <td><button type="button" class="btn btn-ghost btn-sm" data-order-open data-label={`${g.part === 'ال سی دی' ? 'تعویض ال سی دی' : `تعویض ${g.part}`} ${r.model}`} data-price={orderPrice(r)}>سفارش</button></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

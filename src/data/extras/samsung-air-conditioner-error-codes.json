@@ -1,0 +1,30 @@
+{
+ "bylineCards": [
+  "/authors/ali-kargar/",
+  "/team/hamidreza-atashinpay/"
+ ],
+ "ifNotSolved": {
+  "intro": "اگر بعد از انجام مراحل بالا مشکل حل نشد، معمولا علت سخت افزاری است و بدون تجهیزات تخصصی نمی شود تشخیص داد. این صفحات به مشکل شما نزدیک هستند:",
+  "links": [
+   {
+    "href": "/samsung-air-conditioner-repair/",
+    "text": "تعمیر کولر گازی سامسونگ"
+   },
+   {
+    "href": "/samsung-home-appliance-repairs/",
+    "text": "تعمیرات لوازم خانگی سامسونگ"
+   },
+   {
+    "href": "/samsung-gas-stove-repair/",
+    "text": "تعمیر اجاق گاز و فر سامسونگ"
+   }
+  ]
+ },
+ "ctaSimilar": true,
+ "related": [
+  "/samsung-refrigerator-error-codes/",
+  "/samsung-microwave-error-codes/",
+  "/samsung-vacuum-cleaner-error-codes/",
+  "/samsung-washing-machine-error-codes/"
+ ]
+}

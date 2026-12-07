@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { jalali, faDigits } from '../lib/fa';
+interface Props { post: any; eager?: boolean; heading?: 'h2' | 'h3' }
+const { post: d, eager = false, heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<article class="post-card">
+  {d.image ? (
+    <a class="thumb" href={d.path} tabindex="-1" aria-hidden="true">
+      <img src={d.image.src} alt={d.image.alt || d.h1} width={d.image.width ?? 525} height={d.image.height ?? 270} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </a>
+  ) : <span class="thumb" aria-hidden="true"><span /></span>}
+  <div class="body">
+    <H class="post-title"><a href={d.path}>{d.h1}</a></H>
+    {d.excerpt && <p>{d.excerpt.length > 150 ? d.excerpt.slice(0, 150).replace(/\s\S*$/, '') + '…' : d.excerpt}</p>}
+    <div class="foot">
+      {d.modDate && <span><Icon name="calendar" size={15} /><time datetime={d.modDate.slice(0, 10)}>{jalali(d.modDate)}</time></span>}
+      {d.readingTime && <span><Icon name="clock" size={15} />{faDigits(d.readingTime)} دقیقه</span>}
+    </div>
+  </div>
+</article>

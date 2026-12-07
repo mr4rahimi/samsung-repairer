@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { site, services, areas, cities } from '../lib/site';
+const here = Astro.url.pathname;
+const cur = (h: string) => (decodeURI(here) === h ? 'page' : undefined);
+---
+<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <button class="icon-btn menu-btn" type="button" aria-label="باز کردن منو" aria-controls="drawer" aria-expanded="false" data-drawer-open><Icon name="menu" /></button>
+    <a class="brand" href="/" aria-label={`${site.name}، صفحه اصلی`}>
+      <img src="/logo.webp" width="80" height="33" alt="" fetchpriority="high" />
+      <span><b>{site.name}</b><small>{site.tagline}</small></span>
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="/" aria-current={cur('/')}>صفحه اصلی</a>
+      <div class="dd">
+        <button type="button" aria-haspopup="true">خدمات تعمیر <Icon name="chevronDown" size={16} /></button>
+        <div class="dd-panel">
+          {services.map((s) => <a href={s.href}><Icon name={s.icon} />{s.label}</a>)}
+        </div>
+      </div>
+      <a href="/samsung-repair-prices/" aria-current={cur('/samsung-repair-prices/')}>لیست قیمت</a>
+      <div class="dd">
+        <button type="button" aria-haspopup="true">شعبه ها و مناطق <Icon name="chevronDown" size={16} /></button>
+        <div class="dd-panel">
+          {areas.map((a) => <a href={a.href}><Icon name="pin" />{a.label}</a>)}
+          {cities.filter((c) => c.label !== 'کرج').map((c) => <a href={c.href}><Icon name="pin" />{c.label}</a>)}
+        </div>
+      </div>
+      <a href="/blog/" aria-current={cur('/blog/')}>مقالات</a>
+      <a href="/contact-us/" aria-current={cur('/contact-us/')}>تماس با ما</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary header-call" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+      <a class="icon-btn call-mobile" href={`tel:${site.phone}`} aria-label={`تماس با ${site.phoneDisplay}`}><Icon name="phoneCall" /></a>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-drawer-close></div>
+  <nav class="drawer-panel" aria-label="منوی موبایل">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <a class="brand" href="/"><img src="/logo.webp" width="80" height="33" alt="" loading="lazy" /><span><b>{site.name}</b></span></a>
+      <button class="icon-btn" type="button" aria-label="بستن منو" data-drawer-close><Icon name="close" /></button>
+    </div>
+    <h3>خدمات</h3>
+    {services.map((s) => <a href={s.href}><Icon name={s.icon} />{s.label}</a>)}
+    <a href="/samsung-repair-prices/"><Icon name="tag" />لیست قیمت تعمیرات سامسونگ</a>
+    <a href="/blog/"><Icon name="book" />مقالات</a>
+    <a href="/contact-us/"><Icon name="pin" />تماس با ما</a>
+    <h3>شعبه ها و مناطق</h3>
+    <div class="chips">{[...areas, ...cities.filter((c) => c.label !== 'کرج')].map((a) => <a href={a.href}>{a.label}</a>)}</div>
+  </nav>
+</div>

@@ -1,0 +1,25 @@
+---
+/** کارت افقی مقاله با تصویر بیرون زده (طرح مجله نکست شاپ). متن لینک فقط تیتر است؛ کل کارت با ::after کلیک پذیر می شود. */
+import Icon from './Icon.astro';
+import { jalali, faDigits } from '../lib/fa';
+import { blogTopic, topicLabel } from '../lib/linkrules';
+interface Props { post: any; eager?: boolean; heading?: 'h2' | 'h3'; index?: number }
+const { post: d, eager = false, heading = 'h3', index = 0 } = Astro.props;
+const H = heading;
+const ex = d.excerpt ? (d.excerpt.length > 170 ? d.excerpt.slice(0, 170).replace(/\s\S*$/, '') + '…' : d.excerpt).replace(/\s*…$/, '…') : '';
+---
+<article class="mcard" style={index ? `--d:${Math.min(index, 8) * 50}ms` : undefined}>
+  <span class="mcard-img" aria-hidden="true">
+    {d.image ? <img src={d.image.src} alt="" width={d.image.width ?? 525} height={d.image.height ?? 270} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" /> : <span class="mcard-ph"><Icon name="book" size={34} /></span>}
+  </span>
+  <div class="mcard-box">
+    <H class="mcard-title"><a href={d.path}>{d.h1}</a></H>
+    {ex && <p class="mcard-ex">{ex}</p>}
+    <div class="mcard-foot">
+      <span class="mcard-topic">{topicLabel(blogTopic(d))}</span>
+      {d.modDate && <time datetime={d.modDate.slice(0, 10)}>{jalali(d.modDate)}</time>}
+      {d.readingTime && <span class="mcard-rt"><Icon name="clock" size={13} />{faDigits(d.readingTime)} دقیقه</span>}
+      <span class="mcard-go" aria-hidden="true">مطالعه</span>
+    </div>
+  </div>
+</article>

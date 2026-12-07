@@ -1,0 +1,41 @@
+{
+ "note": {
+  "html": "نشانی و ساعت کاری دو شعبه ما، به همراه فهرست مراکز دیگر تهران روی نقشه، در صفحه <a href=\"/contact-us/\">مرکز خدمات سامسونگ در تهران</a> آمده است.",
+  "links": [
+   {
+    "href": "/contact-us/",
+    "text": "مرکز خدمات سامسونگ در تهران"
+   }
+  ]
+ },
+ "parentHub": {
+  "title": "این خدمت بخشی از تعمیرات موبایل سامسونگ است",
+  "html": "<h2>این خدمت بخشی از تعمیرات موبایل سامسونگ است</h2><p>اگر دستگاه شما بیش از یک ایراد دارد، بهتر است کل مجموعه خدمات را ببینید تا هزینه و زمان تعمیر یک جا برآورد شود.</p><a href=\"/samsung-mobile-repairs/\">مشاهده صفحه تعمیرات موبایل سامسونگ</a><div><p>خدمات مرتبط دیگر:</p><div><a href=\"/samsung-lcd-replacement/\">تعویض ال سی دی گوشی سامسونگ</a><a href=\"/repair-samsung-phone-board/\">تعمیر برد گوشی سامسونگ</a><a href=\"/samsung-phone-back-cover-replacement/\">تعویض درب پشت گوشی سامسونگ</a><a href=\"/samsung-s23-phone-repair/\">تعمیر گوشی سامسونگ S23</a><a href=\"/repair-z-fold-samsung/\">تعمیر گوشی های تاشو Z Fold</a></div></div>",
+  "links": [
+   {
+    "href": "/samsung-mobile-repairs/",
+    "text": "مشاهده صفحه تعمیرات موبایل سامسونگ"
+   },
+   {
+    "href": "/samsung-lcd-replacement/",
+    "text": "تعویض ال سی دی گوشی سامسونگ"
+   },
+   {
+    "href": "/repair-samsung-phone-board/",
+    "text": "تعمیر برد گوشی سامسونگ"
+   },
+   {
+    "href": "/samsung-phone-back-cover-replacement/",
+    "text": "تعویض درب پشت گوشی سامسونگ"
+   },
+   {
+    "href": "/samsung-s23-phone-repair/",
+    "text": "تعمیر گوشی سامسونگ S23"
+   },
+   {
+    "href": "/repair-z-fold-samsung/",
+    "text": "تعمیر گوشی های تاشو Z Fold"
+   }
+  ]
+ }
+}

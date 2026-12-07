@@ -1,0 +1,48 @@
+{
+ "note": {
+  "html": "نشانی و ساعت کاری دو شعبه ما، به همراه فهرست مراکز دیگر تهران روی نقشه، در صفحه <a href=\"/contact-us/\">نمایندگی تعمیر سامسونگ</a> آمده است.",
+  "links": [
+   {
+    "href": "/contact-us/",
+    "text": "نمایندگی تعمیر سامسونگ"
+   }
+  ]
+ },
+ "otherCities": {
+  "title": "دیگر شهرهای تحت پوشش",
+  "links": [
+   {
+    "href": "/samsung-repair-tehran/",
+    "text": "تهران"
+   },
+   {
+    "href": "/samsung-repair-mashhad/",
+    "text": "مشهد"
+   },
+   {
+    "href": "/samsung-repair-isfahan/",
+    "text": "اصفهان"
+   },
+   {
+    "href": "/samsung-repair-shiraz/",
+    "text": "شیراز"
+   },
+   {
+    "href": "/samsung-repair-agency-in-tabriz/",
+    "text": "تبریز"
+   },
+   {
+    "href": "/samsung-repair-rasht/",
+    "text": "رشت"
+   },
+   {
+    "href": "/samsung-repair-qom/",
+    "text": "قم"
+   },
+   {
+    "href": "/samsung-repair-agency-in-karaj/",
+    "text": "کرج"
+   }
+  ]
+ }
+}

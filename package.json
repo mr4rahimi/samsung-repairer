@@ -1,0 +1,39 @@
+{
+  "name": "samsung-repairer",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "build": "npm run build:only && npm run check:urls && npm run check:parity && npm run check:links",
+    "build:only": "node scripts/fetch-crm.mjs && astro build && node scripts/postbuild.mjs",
+    "extract": "node scripts/extract-old-site.mjs",
+    "check:urls": "node scripts/check-urls.mjs",
+    "check:parity": "node scripts/check-parity.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "panel:dev": "astro dev --config astro.config.panel.mjs",
+    "panel:build": "astro build --config astro.config.panel.mjs",
+    "panel:start": "node dist-panel/server/entry.mjs",
+    "test:ui": "node tools/ui-test.mjs",
+    "test:nginx": "tools/nginx-test.sh"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.1.2",
+    "@astrojs/react": "6.0.2",
+    "@astrojs/sitemap": "3.7.3",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.9",
+    "astro": "7.2.2",
+    "js-yaml": "4.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "0.35.3"
+  },
+  "devDependencies": {
+    "playwright": "^1.62.1"
+  }
+}

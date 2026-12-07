@@ -1,0 +1,270 @@
+---
+/** تعمیر گوشی سامسونگ — صفحه هاب پرجستجوترین خدمت (docs/14 §۱۴.۱۰ هـ).
+ *  ترتیب بر اساس نیاز کاربر: جواب سریع (قیمت/زمان/ضمانت) ← قیمت روز مدل ها ← انتخاب ایراد ← زمان واقعی ← آمار کارگاه ←
+ *  مراحل ← متن تخصصی (از Keystatic) ← تعمیرکاران ← شعبه ها ← سوالات واقعی مشتری ها.
+ *  عددها: crm-stats.json (آمار تجمیعی CRM، بدون داده شخصی) و crm-prices.json (قیمت روز، هفتگی). */
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import PersonCard from '../components/PersonCard.astro';
+import Branches from '../components/Branches.astro';
+import LinkBlock from '../components/LinkBlock.astro';
+import OrderForm from '../components/OrderForm.astro';
+import BarChart from '../components/data/BarChart.astro';
+import ColumnChart from '../components/data/ColumnChart.astro';
+import Donut from '../components/data/Donut.astro';
+import { all, withToc } from '../lib/content';
+import { applyLinkRules, topicOf, clicksOf } from '../lib/linkrules';
+import PostCard from '../components/PostCard.astro';
+import { extrasFor, site, abs } from '../lib/site';
+import { faDigits, jalali, toman, isoDate } from '../lib/fa';
+import { groups, findRow, lowHigh, priceText, updatedAt, offerCatalog, orderPrice } from '../lib/prices';
+import { graph, breadcrumb, faqPage, personLd } from '../lib/schema';
+import stats from '../data/crm-stats.json';
+
+const PATH = '/samsung-mobile-repairs/';
+const { byPath, articles } = await all();
+// L5: پرخواننده ترین راهنماهای گوشی (کلیک سرچ کنسول)
+const guides = articles.filter((a) => topicOf(a.data as any) === 'phone').sort((a, b) => clicksOf(b.data.path) - clicksOf(a.data.path)).slice(0, 8);
+const entry = byPath.get(PATH)!;
+const d: any = entry.data;
+const x = extrasFor(PATH);
+const { html } = withToc(applyLinkRules(entry.body ?? '', PATH, 'phone'));
+const S = stats.samsung;
+const n = (v: number) => faDigits(v.toLocaleString('en-US').replace(/,/g, '٬'));
+const pct = (a: number, b: number, digits = 0) => faDigits(((a / b) * 100).toFixed(digits)).replace('.', '٫') + '٪';
+const phones = S.byDevice[0].n;
+const repairRate = pct(S.outcome.repaired, S.outcome.decided);
+const sameIssue = pct(S.warranty.sameIssue, S.warranty.repairedTracked, 2);
+const within24 = pct(S.turnaround.within24h, S.turnaround.tracked);
+const priceDate = jalali(updatedAt);
+
+// قیمت روز مدل های پرمراجعه (ترتیب = بیشترین پذیرش در کارگاه)
+const MODELS = ['Galaxy A51', 'Galaxy S23 Ultra', 'Galaxy A54', 'Galaxy A55', 'Galaxy A70', 'Galaxy A12', 'Galaxy S21 FE', 'Galaxy A53', 'Galaxy S22 Ultra', 'Galaxy A35', 'Galaxy A16', 'Galaxy S24 Ultra', 'Galaxy A52', 'Galaxy A32', 'Galaxy S23 FE'];
+const table = MODELS.map((m) => ({ model: m, lcd: findRow(m, 'ال سی دی'), bat: findRow(m, 'باتری'), back: findRow(m, 'درب پشت') })).filter((r) => r.lcd || r.bat);
+const lcdRange = lowHigh('ال سی دی');
+const batRange = lowHigh('باتری');
+const p = (m: string, part: string) => findRow(m, part)?.prices.ORIGINAL;
+
+// ایرادها ← صفحه اختصاصی؛ عدد = تماس هایی که درباره همین قطعه بوده (تحلیل تماس CRM)
+const callPart = (label: string) => S.calls.parts.find((c) => c.label === label)?.n ?? 0;
+const issues = [
+  { icon: 'phone', title: 'شکستن یا خط افتادن صفحه', text: 'تعویض ال سی دی و تاچ، معمولا همان روز', href: '/samsung-lcd-replacement/', meta: `${n(callPart('ال سی دی'))} تماس درباره ال سی دی` },
+  { icon: 'battery', title: 'باتری ضعیف یا باد کرده', text: 'تعویض باتری اورجینال در چند ساعت', href: '/samsung-phone-battery-replacement/', meta: `${n(callPart('باتری'))} تماس درباره باتری` },
+  { icon: 'cpu', title: 'خاموشی و ایراد برد', text: 'عیب یابی زیر میکروسکوپ و تعمیر برد', href: '/repair-samsung-phone-board/', meta: `${n(callPart('برد'))} تماس درباره برد` },
+  { icon: 'plug', title: 'شارژ نشدن', text: 'سوکت، برد شارژ یا آی سی شارژ', href: '/samsung-phone-charging-socket/', meta: 'پرتکرار در سری A' },
+  { icon: 'shield', title: 'درب پشت و قاب', text: 'تعویض درب پشت اورجینال و فریم', href: '/samsung-phone-back-cover-replacement/', meta: `${n(callPart('درب پشت'))} تماس درباره درب پشت` },
+  { icon: 'droplet', title: 'گوشی آب خورده', text: 'شستشوی برد و رفع خوردگی', href: '/repairing-damaged-samsung-phones/', meta: 'هرچه زودتر، شانس بیشتر' },
+  { icon: 'code', title: 'نرم افزار و قفل', text: 'بوت لوپ، فلش رسمی، قفل FRP', href: '/mobile-software-repairs/', meta: `${n(S.calls.topics.find((t) => t.label === 'نرم افزار و قفل')?.n ?? 0)} تماس نرم افزاری` },
+  { icon: 'phone', title: 'گوشی تاشو Z Fold و Flip', text: 'ال سی دی داخلی، لولا و باتری', href: '/repair-z-fold-samsung/', meta: 'تعمیر تخصصی تاشوها' },
+];
+
+// سوال های پرتکرار با جواب از داده زنده (قیمت و زمان)؛ بعد سوال های فرانت متر (Keystatic)
+const dynFaq = [
+  { q: 'هزینه تعمیر گوشی سامسونگ چقدر است؟',
+    a: `به ایراد و مدل بستگی دارد. طبق قیمت روز سامانه ما (${priceDate})، ال سی دی اورجینال گلکسی A51 ${priceText(p('Galaxy A51', 'ال سی دی'))}، A55 ${priceText(p('Galaxy A55', 'ال سی دی'))} و S23 Ultra ${priceText(p('Galaxy S23 Ultra', 'ال سی دی'))} است. باتری اورجینال بیشتر مدل های سری A بین ${priceText(p('Galaxy A51', 'باتری'))} تا ${priceText(p('Galaxy A55', 'باتری'))} است. اجرت جدا و پیش از شروع کار گفته می شود و عیب یابی رایگان است.` },
+  { q: 'تعمیر گوشی سامسونگ چقدر طول می کشد؟',
+    a: `در گوشی هایی که زمان تحویلشان در سامانه ثبت شده، نیمی از گوشی ها در کمتر از ${faDigits(S.turnaround.medianDays.toFixed(1)).replace('.', '٫')} روز تحویل شده اند و ${within24} در کمتر از ۲۴ ساعت. تعویض باتری معمولا چند ساعت، تعویض ال سی دی حدود یک روز و تعمیر برد چند روز طول می کشد. این عددها از پذیرش تا تحویل به مشتری است، یعنی زمانی که مشتری برای گرفتن گوشی می آید هم حساب شده است.` },
+  { q: 'قیمت تعویض ال سی دی گوشی سامسونگ چقدر است؟',
+    a: `بیشترین سوال تماس های ما همین است. ال سی دی اورجینال گوشی های سامسونگ در لیست امروز ما از ${lcdRange ? toman(lcdRange.low) : 'استعلام'} تا ${lcdRange ? toman(lcdRange.high) : 'استعلام'} است؛ سری A ارزان تر و سری S Ultra و تاشوها گران ترند. جدول همین صفحه قیمت مدل های پرمراجعه را نشان می دهد و قیمت همه مدل ها در لیست قیمت تعمیرات آمده است.` },
+];
+const faq = [...dynFaq, ...(d.faq ?? [])];
+
+const techs = [
+  { id: 'alireza-ghahremani', role: 'تعمیرکار ارشد موبایل و برد' },
+  { id: 'erfan-sadeghi', role: 'تعویض قطعات گلکسی' },
+  { id: 'ilia-farzaneh', role: 'تعمیر موبایل گلکسی' },
+  { id: 'mohammadreza-akbarpour', role: 'نرم افزار و تهیه قطعه' },
+];
+
+const url = abs(PATH);
+const heroImg = { src: '/images/workshop/technician-microscope.webp', width: 1000, height: 753, alt: 'تکنسین در حال تعمیر برد گوشی سامسونگ زیر میکروسکوپ' };
+const mobileGroups = groups.filter((g) => g.device === 'موبایل');
+const jsonld = graph([
+  { '@type': 'WebPage', '@id': url + '#webpage', url, name: d.title, headline: d.h1, description: d.description, inLanguage: 'fa-IR', isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': url + '#service' }, mainEntity: { '@id': url + '#service' }, breadcrumb: { '@id': url + '#breadcrumb' },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(heroImg.src), width: heroImg.width, height: heroImg.height, caption: heroImg.alt },
+    dateModified: isoDate(updatedAt), reviewedBy: { '@id': abs('/team/hamidreza-atashinpay/') + '#person' }, lastReviewed: updatedAt?.slice(0, 10) },
+  { '@type': 'Service', '@id': url + '#service', name: 'تعمیر گوشی سامسونگ', serviceType: 'تعمیر موبایل',
+    alternateName: ['تعمیرات گوشی سامسونگ', 'تعمیر موبایل سامسونگ', 'تعمیرات موبایل سامسونگ', 'تعمیر گوشی گلکسی'],
+    description: d.description, url, image: abs(heroImg.src), brand: { '@type': 'Brand', name: 'Samsung', alternateName: 'سامسونگ' },
+    provider: { '@id': `${site.url}/#localbusiness` }, areaServed: [{ '@type': 'City', name: 'تهران' }, { '@type': 'Country', name: 'ایران' }],
+    availableChannel: [
+      { '@type': 'ServiceChannel', name: 'پذیرش حضوری', serviceLocation: site.branches.map((b) => ({ '@id': `${site.url}/#${b.id}` })) },
+      { '@type': 'ServiceChannel', name: 'ثبت سفارش آنلاین و پیک', serviceUrl: url, servicePhone: { '@type': 'ContactPoint', telephone: site.phoneIntl, contactType: 'customer service' } },
+    ],
+    hoursAvailable: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
+    hasOfferCatalog: offerCatalog('قیمت روز قطعات و تعمیر گوشی سامسونگ', mobileGroups),
+    termsOfService: abs('/samsung-warranty/') },
+  { '@type': 'Dataset', '@id': url + '#dataset', name: 'آمار پذیرش و تعمیر گوشی سامسونگ در نمایندگی تعمیرات سامسونگ',
+    description: `آمار تجمیعی ${n(S.tickets)} دستگاه سامسونگ پذیرش شده در نمایندگی از ${stats.since} تا ${stats.asOfFa}: نوع دستگاه، مدل های پرمراجعه، نرخ تعمیر موفق، برگشت در دوره ضمانت، زمان تحویل و موضوع تماس های مشتریان. بدون هیچ داده شخصی.`,
+    creator: { '@id': `${site.url}/#organization` }, temporalCoverage: `2023-02/${stats.asOf}`, dateModified: stats.asOf, inLanguage: 'fa-IR', isAccessibleForFree: true,
+spatialCoverage: { '@type': 'Place', name: 'تهران' },
+    variableMeasured: ['تعداد پذیرش', 'مدل دستگاه', 'نرخ تعمیر موفق', 'برگشت در دوره ضمانت', 'زمان پذیرش تا تحویل', 'موضوع تماس'] },
+  { ...breadcrumb(d.breadcrumb), '@id': url + '#breadcrumb' },
+  faqPage(faq, PATH),
+  personLd('hamidreza-atashinpay'),
+], { business: true });
+---
+<Base title={d.title} description={d.description} path={PATH} robots={d.robots} image={heroImg.src} imageW={heroImg.width} imageH={heroImg.height} jsonld={jsonld}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={d.breadcrumb} />
+      <h1>{d.h1}</h1>
+      <div class="answer-box" style="margin-top:14px">
+                <p>
+          <strong>تعمیر گوشی سامسونگ</strong> در نمایندگی تعمیرات سامسونگ ما با <strong>عیب یابی رایگان</strong> شروع می شود و هزینه پیش از کار گفته می شود.
+          ال سی دی اورجینال از {lcdRange ? toman(lcdRange.low) : 'استعلام'} و باتری اورجینال از {batRange ? toman(batRange.low) : 'استعلام'} شروع می شود (قیمت روز، {priceDate}).
+          از {n(phones)} گوشی سامسونگی که از {stats.since} پذیرش کرده ایم، نیمی در کمتر از حدود یک روز تحویل شده اند و قطعه اورجینال <strong>۶ ماه ضمانت کتبی</strong> دارد.
+        </p>
+        <ul class="answer-facts">
+          <li><b>{n(phones)} گوشی</b><span>سامسونگ پذیرش شده</span></li>
+          <li><b>{repairRate}</b><span>تعمیر و تحویل موفق</span></li>
+          <li><b>{within24}</b><span>تحویل زیر ۲۴ ساعت</span></li>
+          <li><b>{sameIssue}</b><span>برگشت با همان ایراد</span></li>
+        </ul>
+      </div>
+      <div class="hero-cta">
+        <button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش تعمیر</button>
+        <a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        <a class="btn btn-ghost" href="#prices"><Icon name="tag" />قیمت مدل من</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prices" aria-labelledby="prices-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 id="prices-title">قیمت روز تعمیر گوشی سامسونگ؛ مدل های پرمراجعه</h2><p>قیمت قطعه اورجینال از سامانه خرید نمایندگی، به روز شده {priceDate}. اجرت جدا و پیش از کار گفته می شود.</p></div>
+        <a class="more" href="/samsung-repair-prices/">قیمت همه مدل ها <Icon name="chevron" size={16} /></a>
+      </div>
+      <div class="data-table">
+        <table>
+          <caption>قیمت ال سی دی، باتری و درب پشت اورجینال گوشی سامسونگ ({priceDate})</caption>
+          <thead><tr><th scope="col">مدل</th><th scope="col">ال سی دی و تاچ</th><th scope="col">باتری</th><th scope="col">درب پشت</th><th scope="col"><span class="sr-only">سفارش</span></th></tr></thead>
+          <tbody>
+            {table.map((r) => (
+              <tr>
+                <th scope="row" dir="ltr" style="text-align:right">{r.model}</th>
+                <td class="num">{priceText(r.lcd?.prices.ORIGINAL)}</td>
+                <td class="num">{priceText(r.bat?.prices.ORIGINAL)}</td>
+                <td class="num">{priceText(r.back?.prices.ORIGINAL)}</td>
+                <td><button type="button" class="btn btn-ghost btn-sm" data-order-open data-label={`تعمیر ${r.model}`} data-price={r.lcd ? `ال سی دی ${orderPrice(r.lcd)}` : r.bat ? `باتری ${orderPrice(r.bat)}` : ''}>سفارش</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-source" style="margin-top:8px">«استعلام» یعنی قیمت آن قطعه این هفته در سامانه ثبت نشده است؛ تماس بگیرید تا همان لحظه بپرسیم. کیفیت های های کپی و کپی هم در لیست کامل قیمت آمده است.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--brand-50)" aria-labelledby="issues-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="issues-title">ایراد گوشی شما کدام است؟</h2><p>روی ایراد بزنید تا هزینه، زمان و جزئیات همان تعمیر را ببینید.</p></div></div>
+      <div class="issue-grid">
+        {issues.map((i) => (
+          <a class="issue" href={i.href}>
+            <span class="ring"><Icon name={i.icon} /></span>
+            <h3>{i.title}</h3>
+            <p>{i.text}</p>
+            <span class="meta">{i.meta}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="time-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="time-title">تعمیر گوشی سامسونگ واقعا چقدر طول می کشد؟</h2><p>میانه زمان از پذیرش تا تحویل به مشتری، از روی گوشی هایی که زمان تحویلشان در سامانه ثبت شده است.</p></div></div>
+      <div class="charts">
+        <BarChart title="میانه زمان پذیرش تا تحویل، بر اساس نوع تعمیر"
+          items={S.turnaround.byIssue.map((t) => ({ label: t.label, n: t.hours, note: `${faDigits(t.n)} گوشی` }))} unit="ساعت"
+          caption={`منبع: سامانه پذیرش نمایندگی، ${stats.asOfFa}. زمانی که مشتری برای گرفتن گوشی می آید هم در عدد حساب شده است.`} />
+        <Donut title="سرعت تحویل گوشی های تعمیر شده"
+          segments={[
+            { label: 'کمتر از ۲۴ ساعت', n: S.turnaround.within24h },
+            { label: '۱ تا ۳ روز', n: S.turnaround.within72h - S.turnaround.within24h },
+            { label: 'بیش از ۳ روز (برد و قطعه سفارشی)', n: S.turnaround.tracked - S.turnaround.within72h },
+          ]}
+          center={within24} centerSub="زیر ۲۴ ساعت"
+          caption={`${faDigits(S.turnaround.tracked)} گوشی سامسونگ با زمان تحویل ثبت شده در سامانه.`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-block:1px solid var(--line)" aria-labelledby="data-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="data-title">آمار واقعی تعمیر گوشی سامسونگ در نمایندگی ما</h2><p>داده تجمیعی سامانه پذیرش و تماس، از {stats.since} تا {stats.asOfFa}. هیچ نام یا شماره ای از مشتری منتشر نمی شود.</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><Icon name="phone" /><b>{n(phones)}</b><span>گوشی سامسونگ پذیرش شده</span><small>از {n(S.models)} مدل مختلف گلکسی</small></div>
+        <div class="kpi"><Icon name="check" /><b>{repairRate}</b><span>تعمیر و تحویل موفق</span><small>بقیه یا قابل تعمیر نبود یا مشتری انصراف داد</small></div>
+        <div class="kpi"><Icon name="shield" /><b>{sameIssue}</b><span>برگشت با همان ایراد در دوره ضمانت</span><small>{faDigits(S.warranty.sameIssue)} مورد از {n(S.warranty.repairedTracked)} دستگاه تعمیر شده</small></div>
+        <div class="kpi"><Icon name="phoneCall" /><b>{n(S.calls.analyzed)}</b><span>تماس درباره سامسونگ در ۴ ماه اخیر</span><small>میانه مکالمه حدود ۸۰ ثانیه</small></div>
+      </div>
+      <div class="charts" style="margin-top:16px">
+        <BarChart title="پرمراجعه ترین گوشی های سامسونگ در نمایندگی" items={S.topPhones.map((m) => ({ label: m.model, n: m.n }))} unit="دستگاه"
+          caption="تعداد پذیرش هر مدل از اسفند ۱۴۰۱. سری A بیشترین سهم را دارد و S23 Ultra پرمراجعه ترین پرچمدار است." />
+        <BarChart title="مشتری ها پشت تلفن بیشتر درباره کدام قطعه می پرسند؟" tone="accent"
+          items={S.calls.parts.map((c) => ({ label: c.label, n: c.n }))} percent
+          caption={`سهم هر قطعه از ${n(S.calls.parts.reduce((s, c) => s + c.n, 0))} موضوع قطعه در تماس های سامسونگ (تحلیل خودکار تماس ها، مرداد تا آذر ۱۴۰۵).`} />
+        <Donut title="مشتری ها برای چه زنگ می زنند؟"
+          segments={S.calls.topics.slice(0, 5).map((t) => ({ label: t.label, n: t.n }))}
+          center={pct(S.calls.topics[0].n + S.calls.topics[1].n, S.calls.topics.slice(0, 5).reduce((s, t) => s + t.n, 0))} centerSub="سوال قیمت"
+          caption="به همین دلیل قیمت روز قطعه ها را در همین صفحه و لیست قیمت منتشر می کنیم." />
+        <ColumnChart title="روند پذیرش دستگاه های سامسونگ در سال" items={S.byYear}
+          caption="۱۴۰۵ هنوز تمام نشده و ستون آخر تا آذر است. سال ۱۴۰۱ فقط اسفند بود و در نمودار نیامده است." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="steps-title">از تماس تا تحویل گوشی، پنج قدم</h2><p>حضوری در دو شعبه یا با پیک از هر جای تهران.</p></div></div>
+      <ol class="timeline">
+        <li><b>ثبت سفارش یا تماس</b><span>در ساعات کاری، همکاران ما در کمتر از یک ساعت برای هماهنگی پذیرش تماس می گیرند.</span><small>رایگان</small></li>
+        <li><b>پذیرش و قبض</b><span>وضعیت ظاهری، ایراد و لوازم همراه روی قبض ثبت می شود.</span><small>شماره پذیرش برای پیگیری</small></li>
+        <li><b>عیب یابی و اعلام هزینه</b><span>قیمت قطعه و اجرت جدا گفته می شود؛ تا تایید نکنید کاری انجام نمی شود.</span><small>عیب یابی رایگان</small></li>
+        <li><b>تعمیر و تست</b><span>نصب قطعه با کیفیتی که خودتان انتخاب کرده اید و تست کامل.</span><small>قطعه قدیمی به خودتان</small></li>
+        <li><b>تحویل با ضمانت</b><span>برگه ضمانت کتبی؛ قطعه اورجینال ۶ ماه ضمانت دارد.</span><small>{within24} زیر ۲۴ ساعت</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <div class="main-col">
+      <article class="prose" set:html={html} />
+      <LinkBlock block={x.subServices} />
+    </div>
+    <aside class="sidebar" aria-label="ستون کناری">
+      <div class="card card-pad" style="position:sticky;top:calc(var(--header-h) + 12px)">
+        <h2 style="font-size:1.05rem;margin-bottom:10px">ثبت سفارش تعمیر گوشی</h2>
+        <OrderForm id="side-order" compact />
+      </div>
+    </aside>
+  </div>
+
+  <section class="section" style="background:var(--brand-50)" aria-labelledby="techs-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="techs-title">چه کسانی گوشی سامسونگ شما را تعمیر می کنند</h2><p>هر تعمیر به اسم یک تعمیرکار در سامانه ثبت می شود. صفحه هر نفر سابقه و کارهایش را نشان می دهد.</p></div><a class="more" href="/team/">همه تیم <Icon name="chevron" size={16} /></a></div>
+      <div class="people">{techs.map((t) => <PersonCard id={t.id} role={t.role} />)}</div>
+    </div>
+  </section>
+
+  <section class="section related-posts" aria-labelledby="guides-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="guides-title">پیش از تعمیر، این راهنماها را ببینید</h2><p>پرخواننده ترین راهنماهای گوشی سامسونگ؛ خیلی از ایرادهای نرم افزاری بدون تعمیر حل می شوند.</p></div><a class="more" href="/blog/">همه مقالات <Icon name="chevron" size={16} /></a></div>
+      <div class="grid grid-4">{guides.map((a) => <PostCard post={a.data} heading="h3" />)}</div>
+    </div>
+  </section>
+
+  <div class="wrap section"><Branches heading="تعمیر گوشی سامسونگ حضوری در دو شعبه تهران" /></div>
+
+  <div class="wrap section" style="padding-top:0">
+    <Faq faq={faq} title="سوال های واقعی مشتری ها درباره تعمیر گوشی سامسونگ" />
+    <p class="chart-source" style="margin-top:10px">این سوال ها از تماس ها و چت های سایت برداشته و بازنویسی شده اند؛ بدون نام و شماره پرسنده.</p>
+    {x.note && <p class="note-line"><Icon name="pin" size={18} /><span set:html={x.note.html} /></p>}
+  </div>
+</Base>

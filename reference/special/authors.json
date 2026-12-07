@@ -1,0 +1,373 @@
+{
+ "path": "/authors/",
+ "head": {
+  "title": "نویسندگان سامسونگ برتر سرویس | تیم محتوا و روال بازبینی فنی",
+  "description": "نویسندگان مقاله های سامسونگ برتر سرویس و روال انتشار: هر راهنما از سوال واقعی مشتری شروع می شود و پیش از انتشار با تعمیرکار همان حوزه بازبینی فنی می شود.",
+  "robots": "index, follow",
+  "canonical": "https://samsung-repairer.ir/authors/",
+  "ogTitle": "نویسندگان سامسونگ برتر سرویس",
+  "ogDescription": "نویسندگان مقاله های سامسونگ برتر سرویس و روال انتشار: هر راهنما از سوال واقعی مشتری شروع می شود و پیش از انتشار با تعمیرکار همان حوزه بازبینی فنی می شود.",
+  "ogImage": "https://samsung-repairer.ir/og-default.webp",
+  "ogType": null
+ },
+ "h1": "نویسندگان سامسونگ برتر سرویس",
+ "breadcrumb": [
+  {
+   "name": "خانه",
+   "href": "/"
+  },
+  {
+   "name": "نویسندگان",
+   "href": "/authors/"
+  }
+ ],
+ "jsonld": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "@id": "https://samsung-repairer.ir/#organization",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "url": "https://samsung-repairer.ir",
+   "logo": "https://samsung-repairer.ir/logo.png",
+   "email": "info@samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "alternateName": "مرکز تخصصی تعمیرات سامسونگ برتر سرویس",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+982191300348",
+    "email": "info@samsung-repairer.ir",
+    "areaServed": "IR",
+    "availableLanguage": [
+     "fa"
+    ],
+    "hoursAvailable": [
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Saturday",
+       "Sunday",
+       "Monday",
+       "Tuesday",
+       "Wednesday"
+      ],
+      "opens": "09:00",
+      "closes": "18:30"
+     },
+     {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+       "Thursday"
+      ],
+      "opens": "09:00",
+      "closes": "15:00"
+     }
+    ]
+   },
+   "sameAs": [
+    "https://balad.ir/p/6XzuTX4NImGTE7",
+    "https://nshn.ir/87_bvktAVxiGhZ"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "@id": "https://bartar-repairer.com/#organization",
+    "name": "مرکز تخصصی تعمیرات برتر",
+    "alternateName": "برتر سرویس",
+    "url": "https://bartar-repairer.com/"
+   }
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": [
+    "LocalBusiness",
+    "ElectronicsStore"
+   ],
+   "@id": "https://samsung-repairer.ir/#localbusiness",
+   "name": "نمایندگی تعمیرات سامسونگ",
+   "image": "https://samsung-repairer.ir/logo.png",
+   "url": "https://samsung-repairer.ir",
+   "telephone": "+982191300348",
+   "email": "info@samsung-repairer.ir",
+   "priceRange": "$$",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "خیابان مطهری، ابتدای خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+    "addressLocality": "تهران",
+    "addressRegion": "تهران",
+    "postalCode": "1586983711",
+    "addressCountry": "IR"
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 35.723213,
+    "longitude": 51.419641
+   },
+   "hasMap": "https://maps.app.goo.gl/uExWFkiFAPMhdfDr7",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Saturday",
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday"
+     ],
+     "opens": "09:00",
+     "closes": "18:30"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Thursday"
+     ],
+     "opens": "09:00",
+     "closes": "15:00"
+    }
+   ],
+   "areaServed": [
+    "تهران",
+    "کرج",
+    "مشهد",
+    "اصفهان",
+    "شیراز",
+    "تبریز",
+    "رشت",
+    "قم"
+   ],
+   "department": [
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-motahari",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه مرکزی مطهری",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "خیابان مطهری، خیابان قائم مقام فراهانی جنوبی، پلاک ۱۵۸",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "postalCode": "1586983711",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.72312966785793,
+      "longitude": 51.41953022853353
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/6XzuTX4NImGTE7",
+      "https://nshn.ir/87_bvktAVxiGhZ"
+     ]
+    },
+    {
+     "@type": [
+      "LocalBusiness",
+      "ElectronicsStore"
+     ],
+     "@id": "https://samsung-repairer.ir/#branch-saadat-abad",
+     "name": "نمایندگی تعمیرات سامسونگ ، شعبه سعادت آباد",
+     "telephone": "+982191300348",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "سعادت آباد، میدان کاج، کوچه دوازدهم علی اکبر، پلاک ۳۰، مجتمع اداری کسری، طبقه اول واحد ۵",
+      "addressLocality": "تهران",
+      "addressRegion": "تهران",
+      "addressCountry": "IR"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.782590705457764,
+      "longitude": 51.37519822649474
+     },
+     "openingHoursSpecification": [
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Saturday",
+        "Sunday",
+        "Monday",
+        "Tuesday",
+        "Wednesday"
+       ],
+       "opens": "09:00",
+       "closes": "18:30"
+      },
+      {
+       "@type": "OpeningHoursSpecification",
+       "dayOfWeek": [
+        "Thursday"
+       ],
+       "opens": "09:00",
+       "closes": "15:00"
+      }
+     ],
+     "sameAs": [
+      "https://balad.ir/p/4OSLJER1SJFnJQ",
+      "https://nshn.ir/46_bvQYp0x4ncY"
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Person",
+   "@id": "https://samsung-repairer.ir/#author",
+   "name": "حمیدرضا آتشین پای",
+   "jobTitle": "مدیر مجموعه برتر سرویس و تکنسین ارشد تعمیرات سامسونگ",
+   "description": "حمیدرضا آتشین پای مدیر مجموعه برتر سرویس است و بیش از ۱۵ سال سابقه تعمیرات دارد. حدود ۱۵ سال از این مدت را در مجموعه خودش و پشت میز تعمیر گذرانده و پیش از آن هم ۸ سال در مراکز دیگر روی تعمیر لوازم خانگی، تلویزیون، ماشین لباسشویی، تبلت، ساعت هوشمند، هندزفری و موبایل سامسونگ کار کرده است.",
+   "knowsAbout": [
+    "تعمیر گوشی سامسونگ",
+    "تعمیر برد موبایل",
+    "تعمیر تلویزیون سامسونگ",
+    "تعمیر لوازم خانگی سامسونگ",
+    "عیب یابی سخت افزاری موبایل"
+   ],
+   "worksFor": {
+    "@id": "https://samsung-repairer.ir/#organization"
+   },
+   "url": "https://samsung-repairer.ir/team/hamidreza-atashinpay/"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "AboutPage",
+   "url": "https://samsung-repairer.ir/authors/",
+   "name": "نویسندگان سامسونگ برتر سرویس",
+   "inLanguage": "fa-IR",
+   "about": {
+    "@id": "https://samsung-repairer.ir/#organization"
+   },
+   "mentions": [
+    {
+     "@type": "Person",
+     "@id": "https://samsung-repairer.ir/authors/mahdi-rahimi/#person",
+     "name": "مهدی رحیمی",
+     "jobTitle": "سئو کار ارشد و مدیر بخش سئو",
+     "url": "https://samsung-repairer.ir/authors/mahdi-rahimi/",
+     "knowsAbout": [
+      "استراتژی محتوا",
+      "تحلیل داده سرچ کنسول",
+      "ساختار صفحات سایت"
+     ],
+     "worksFor": {
+      "@id": "https://samsung-repairer.ir/#organization"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://samsung-repairer.ir/authors/ali-kargar/#person",
+     "name": "علی کارگر",
+     "jobTitle": "کارشناس سئو داخلی و خارجی",
+     "url": "https://samsung-repairer.ir/authors/ali-kargar/",
+     "knowsAbout": [
+      "سئو فنی",
+      "لینک سازی داخلی",
+      "داده ساختاریافته"
+     ],
+     "worksFor": {
+      "@id": "https://samsung-repairer.ir/#organization"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://samsung-repairer.ir/authors/nima-madadi-nemati/#person",
+     "name": "نیما مددی نعمتی",
+     "jobTitle": "کارشناس سئو داخلی و تولید محتوا",
+     "url": "https://samsung-repairer.ir/authors/nima-madadi-nemati/",
+     "knowsAbout": [
+      "راهنمای عیب یابی",
+      "سئو داخلی",
+      "تحقیق کلمات کلیدی"
+     ],
+     "worksFor": {
+      "@id": "https://samsung-repairer.ir/#organization"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://samsung-repairer.ir/authors/maziar-korozhdeh/#person",
+     "name": "مازیار کروژده",
+     "jobTitle": "نویسنده و تولید کننده محتوا",
+     "url": "https://samsung-repairer.ir/authors/maziar-korozhdeh/",
+     "knowsAbout": [
+      "آموزش تنظیمات گوشی گلکسی",
+      "آموزش تلویزیون هوشمند",
+      "نگارش ساده و کاربرمحور"
+     ],
+     "worksFor": {
+      "@id": "https://samsung-repairer.ir/#organization"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://samsung-repairer.ir/authors/anita-sardari/#person",
+     "name": "آنیتا سرداری",
+     "jobTitle": "تولید کننده محتوا و کارشناس سئو",
+     "url": "https://samsung-repairer.ir/authors/anita-sardari/",
+     "knowsAbout": [
+      "تولید محتوای سئو محور",
+      "طراحی گرافیک و فتوشاپ",
+      "ویرایش عکس و ویدیو",
+      "مدیریت شبکه های اجتماعی"
+     ],
+     "worksFor": {
+      "@id": "https://samsung-repairer.ir/#organization"
+     },
+     "sameAs": [
+      "https://github.com/anita08sdr"
+     ]
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "خانه",
+     "item": "https://samsung-repairer.ir/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "نویسندگان",
+     "item": "https://samsung-repairer.ir/authors/"
+    }
+   ]
+  }
+ ]
+}

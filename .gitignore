@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-panel/
+.astro/
+.env*
+old-site/
+*.log

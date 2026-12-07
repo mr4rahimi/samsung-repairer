@@ -1,0 +1,30 @@
+{
+ "bylineCards": [
+  "/authors/mahdi-rahimi/",
+  "/team/mohammadreza-akbarpour/"
+ ],
+ "ifNotSolved": {
+  "intro": "اگر بعد از انجام مراحل بالا مشکل حل نشد، معمولا علت سخت افزاری است و بدون تجهیزات تخصصی نمی شود تشخیص داد. این صفحات به مشکل شما نزدیک هستند:",
+  "links": [
+   {
+    "href": "/samsung-repair-in-west-of-tehran/",
+    "text": "تعمیرات سامسونگ غرب تهران"
+   },
+   {
+    "href": "/samsung-repair-isfahan/",
+    "text": "تعمیرات سامسونگ در اصفهان"
+   },
+   {
+    "href": "/samsung-repair-mashhad/",
+    "text": "تعمیرات سامسونگ در مشهد"
+   }
+  ]
+ },
+ "ctaSimilar": true,
+ "related": [
+  "/problem-receiving-digital-networks-on-samsung-tv/",
+  "/solving-the-black-screen-problem-of-samsung-phone/",
+  "/solving-the-flashing-problem-of-the-samsung-phone-screen/",
+  "/solving-the-samsung-phone-hang-problem/"
+ ]
+}

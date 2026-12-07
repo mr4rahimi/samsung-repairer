@@ -1,0 +1,30 @@
+{
+ "bylineCards": [
+  "/authors/maziar-korozhdeh/",
+  "/team/amirhossein-atashinpay/"
+ ],
+ "ifNotSolved": {
+  "intro": "اگر بعد از انجام مراحل بالا مشکل حل نشد، معمولا علت سخت افزاری است و بدون تجهیزات تخصصی نمی شود تشخیص داد. این صفحات به مشکل شما نزدیک هستند:",
+  "links": [
+   {
+    "href": "/samsung-repair-motahari/",
+    "text": "تعمیرات سامسونگ مطهری"
+   },
+   {
+    "href": "/samsung-repair-north-tehran/",
+    "text": "تعمیرات سامسونگ شمال تهران"
+   },
+   {
+    "href": "/samsung-repair-qom/",
+    "text": "تعمیرات سامسونگ در قم"
+   }
+  ]
+ },
+ "ctaSimilar": true,
+ "related": [
+  "/what-is-the-best-samsung-gaming-phone/",
+  "/what-is-samsung-boot-loop-and-how-to-fix-it/",
+  "/what-is-samsung-frp-lock-and-how-to-remove-it/",
+  "/de-error-on-samsung-washing-machine/"
+ ]
+}

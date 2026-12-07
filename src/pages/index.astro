@@ -1,0 +1,320 @@
+---
+/** خانه — هدف کلیدواژه «نمایندگی تعمیرات سامسونگ» و «مرکز تعمیرات سامسونگ» (docs/14 §۱۴.۱۰ هـ).
+ *  ترتیب بر اساس نیاز کاربر: جواب سریع (کیستیم، کجا، چقدر، چه ضمانتی) ← دستگاه ← قیمت روز ← گارانتی رسمی یا ما ←
+ *  آمار واقعی ← مراحل ← نمونه کار و تیم ← شعبه ها و مناطق ← متن کامل ← سوالات ← مقاله ها.
+ *  عددها از crm-stats.json (تجمیعی CRM) و crm-prices.json (هفتگی)؛ متن بلند و ۴۳ سوال از خانه سایت قبلی (بازبینی شده). */
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import PersonCard from '../components/PersonCard.astro';
+import Branches from '../components/Branches.astro';
+import Faq from '../components/Faq.astro';
+import BarChart from '../components/data/BarChart.astro';
+import ColumnChart from '../components/data/ColumnChart.astro';
+import Donut from '../components/data/Donut.astro';
+import { site, services, areas, cities, abs } from '../lib/site';
+import { all } from '../lib/content';
+import { topicOf, clicksOf } from '../lib/linkrules';
+import portfolio from '../data/portfolio.json';
+import homeFaq from '../data/home-faq.json';
+import stats from '../data/crm-stats.json';
+import { groups, findRow, lowHigh, priceText, updatedAt, offerCatalog, orderPrice } from '../lib/prices';
+import { faDigits, jalali, toman, isoDate } from '../lib/fa';
+import { graph, faqPage, personLd } from '../lib/schema';
+
+const { articles } = await all();
+const latest = [...articles].sort((a, b) => (b.data.modDate ?? '').localeCompare(a.data.modDate ?? '')).slice(0, 4);
+// L5: پرخواننده ترین راهنماها (کلیک سرچ کنسول)، بدون تکرار با تازه ترین ها
+const popular = articles.filter((a) => !latest.includes(a)).sort((a, b) => clicksOf(b.data.path) - clicksOf(a.data.path)).slice(0, 8);
+const works = portfolio.sections.flatMap((s) => s.items).filter((i: any) => i.title && !i.video).slice(0, 8);
+const S = stats.samsung;
+const W = stats.workshop;
+const n = (v: number) => faDigits(v.toLocaleString('en-US').replace(/,/g, '٬'));
+const pct = (a: number, b: number, digits = 0) => faDigits(((a / b) * 100).toFixed(digits)).replace('.', '٫') + '٪';
+const priceDate = jalali(updatedAt);
+const lcd = lowHigh('ال سی دی');
+const bat = lowHigh('باتری');
+const tabLcd = lowHigh('ال سی دی', 'تبلت');
+const within24 = pct(S.turnaround.within24h, S.turnaround.tracked);
+
+const deviceCount: Record<string, number> = { موبایل: S.byDevice[0].n, تبلت: S.byDevice[1].n, ساعت: S.byDevice[2].n, 'لپ تاپ': S.byDevice[3].n };
+const svcText: Record<string, string> = {
+  '/samsung-mobile-repairs/': 'ال سی دی، باتری، برد، شارژ و درب پشت همه گلکسی ها، از سری A تا S Ultra و تاشوها',
+  '/samsung-tablet-repairs/': 'تعویض ال سی دی و باتری و تعمیر برد تبلت های Tab A و Tab S',
+  '/samsung-watch-repairs/': 'صفحه نمایش، باتری و نرم افزار ساعت های گلکسی واچ و Gear',
+  '/samsung-laptop-repairs/': 'تعمیر برد، ارتقا، تعویض ال سی دی و باتری لپ تاپ های سامسونگ',
+  '/samsung-monitor-repairs/': 'پنل، بکلایت و برد مانیتورهای سامسونگ',
+  '/samsung-home-appliance-repairs/': 'یخچال، لباسشویی، ظرفشویی، ماکروفر و تلویزیون، با اعزام تکنسین به محل',
+};
+
+const PRICE_MODELS = ['Galaxy A51', 'Galaxy S23 Ultra', 'Galaxy A54', 'Galaxy A55', 'Galaxy A12', 'Galaxy S22 Ultra'];
+const priceRows = PRICE_MODELS.map((m) => ({ model: m, lcd: findRow(m, 'ال سی دی'), bat: findRow(m, 'باتری') })).filter((r) => r.lcd || r.bat);
+
+const techs = ['hamidreza-atashinpay', 'alireza-ghahremani', 'erfan-sadeghi', 'mohammadreza-akbarpour', 'amirhossein-atashinpay', 'mohammad-saadi'];
+
+// سوال های پایه (همان FAQPage سایت قبلی، با جواب دقیق تر و عدد واقعی)
+const mainFaq = [
+  { q: 'آیا اینجا نمایندگی رسمی سامسونگ است؟', a: 'سامسونگ به خاطر تحریم دفتر رسمی و نمایندگی تعمیر مستقیم در ایران ندارد و گارانتی ها را شرکت های واردکننده می دهند. ما مرکز تخصصی و مستقل تعمیرات سامسونگ هستیم با دو شعبه حضوری در تهران که فقط روی محصولات همین برند کار می کند. اگر دستگاه شما گارانتی فعال دارد، اول سراغ شرکت گارانتی بروید.' },
+  { q: 'تعمیر گوشی سامسونگ چقدر طول می کشد؟', a: `تعویض باتری معمولا چند ساعت و تعویض ال سی دی حدود یک روز طول می کشد. در سامانه ما ${within24} گوشی های تعمیر شده در کمتر از ۲۴ ساعت از پذیرش تا تحویل آماده شده اند. تعمیر برد بسته به ایراد یک تا چند روز کاری زمان می برد.` },
+  { q: 'هزینه تعمیر چطور حساب می شود؟', a: `بعد از عیب یابی رایگان، هزینه قطعه و اجرت جدا و کتبی گفته می شود و فقط با تایید شما کار شروع می شود. اگر منصرف شدید، بابت عیب یابی پولی نمی دهید. قیمت روز قطعه ها مثل ال سی دی (اورجینال از ${lcd ? toman(lcd.low) : 'استعلام'}) و باتری (از ${bat ? toman(bat.low) : 'استعلام'}) در لیست قیمت سایت هر هفته به روز می شود.` },
+  { q: 'قطعه هایی که نصب می کنید اصل هستند؟', a: 'قطعه را در سه کیفیت اورجینال، های کپی و کپی داریم و پیش از نصب فرق هر کدام و قیمتش را می گوییم؛ انتخاب با شماست. قطعه اورجینال ۶ ماه ضمانت کتبی دارد و قطعه قدیمی به خودتان تحویل داده می شود.' },
+  { q: 'اگر دستگاهم گارانتی دارد، تعمیر اینجا گارانتی را باطل می کند؟', a: 'بله، باز شدن دستگاه در هر جایی غیر از شرکت گارانتی، پلمب را می شکند. برای همین در پذیرش وضعیت گارانتی را می پرسیم و اگر ایراد شما زیر پوشش است، راهنمایی تان می کنیم که سراغ گارانتی بروید. شکستن صفحه، آب خوردگی و فرسودگی باتری در هیچ گارانتی رایگان نیست.' },
+  { q: 'خدمات در محل یا پیک هم دارید؟', a: 'برای لوازم خانگی مثل یخچال، لباسشویی و تلویزیون تکنسین به محل می آید. برای گوشی، تبلت و ساعت در تهران پیک دستگاه را تحویل می گیرد و بعد از تعمیر برمی گرداند. از شهرستان هم می شود دستگاه را با باربری بیمه شده فرستاد.' },
+  { q: 'ضمانت تعمیر چیست؟', a: `قطعه اورجینال ۶ ماه ضمانت کتبی دارد. اگر همان ایراد در این مدت تکرار شود، دوباره بدون هزینه بررسی و تعمیر می شود. از ${n(S.warranty.repairedTracked)} دستگاه سامسونگی که تعمیر کرده ایم، ${faDigits(S.warranty.sameIssue)} مورد با همان ایراد برگشته است.` },
+  { q: 'کدام مدل های سامسونگ را تعمیر می کنید؟', a: `همه سری های گلکسی (S، Note، A، M و تاشوهای Z Fold و Z Flip)، تبلت های Tab A و Tab S، ساعت های گلکسی واچ، لپ تاپ، مانیتور، تلویزیون و لوازم خانگی سامسونگ. تا امروز ${n(S.models)} مدل مختلف سامسونگ در نمایندگی ما پذیرش شده است.` },
+  { q: 'بعد از ثبت سفارش آنلاین چه می شود؟', a: 'در ساعات کاری، همکاران ما در کمتر از یک ساعت با شما تماس می گیرند، ایراد را می پرسند و برای پذیرش حضوری یا آمدن پیک هماهنگ می کنند. بیرون از ساعت کاری، اول وقت روز کاری بعد تماس می گیریم.' },
+];
+const hubFaq = homeFaq as { id: string; title: string; items: { q: string; a: string }[] }[];
+
+const url = `${site.url}/`;
+const heroImg = { src: '/images/workshop/microscope-board-repair.webp', width: 1000, height: 753 };
+const jsonld = graph([
+  { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: 'نمایندگی تعمیرات سامسونگ در تهران', description: 'نمایندگی تعمیرات سامسونگ در تهران با دو شعبه مطهری و سعادت آباد.',
+    inLanguage: 'fa-IR', isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#localbusiness` }, mainEntity: { '@id': `${site.url}/#localbusiness` },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(heroImg.src), width: heroImg.width, height: heroImg.height }, dateModified: isoDate(updatedAt),
+    reviewedBy: { '@id': abs('/team/hamidreza-atashinpay/') + '#person' },
+    significantLink: [...services.map((s) => abs(s.href)), abs('/samsung-repair-prices/'), abs('/contact-us/')] },
+  { '@type': 'Service', '@id': `${url}#service`, name: 'تعمیرات تخصصی محصولات سامسونگ', serviceType: 'تعمیر لوازم الکترونیکی و خانگی سامسونگ',
+    alternateName: ['نمایندگی تعمیرات سامسونگ', 'مرکز تعمیرات سامسونگ', 'خدمات پس از فروش سامسونگ', 'تعمیرگاه سامسونگ'],
+    description: 'تعمیر گوشی، تبلت، ساعت، لپ تاپ، مانیتور، تلویزیون و لوازم خانگی سامسونگ با عیب یابی رایگان و ۶ ماه ضمانت قطعه اورجینال.',
+    url, brand: { '@type': 'Brand', name: 'Samsung', alternateName: 'سامسونگ' }, provider: { '@id': `${site.url}/#localbusiness` },
+    areaServed: site.areaServed.map((c) => ({ '@type': 'City', name: c })),
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'خدمات تعمیر سامسونگ',
+      itemListElement: [
+        ...services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.label, url: abs(s.href) } })),
+        offerCatalog('قیمت روز قطعات گوشی و تبلت سامسونگ', groups.filter((g) => ['ال سی دی', 'باتری', 'درب پشت'].includes(g.part))),
+      ] } },
+  { '@type': 'Dataset', '@id': `${url}#dataset`, name: 'آمار پذیرش دستگاه های سامسونگ در نمایندگی تعمیرات سامسونگ',
+    description: `آمار تجمیعی ${n(S.tickets)} دستگاه سامسونگ پذیرش شده از ${stats.since} تا ${stats.asOfFa}، به تفکیک نوع دستگاه و سال، نرخ تعمیر موفق، برگشت در دوره ضمانت و موضوع تماس های مشتریان؛ بدون داده شخصی.`,
+    creator: { '@id': `${site.url}/#organization` }, temporalCoverage: `2023-02/${stats.asOf}`, dateModified: stats.asOf, inLanguage: 'fa-IR', isAccessibleForFree: true,
+variableMeasured: ['تعداد پذیرش', 'نوع دستگاه', 'نرخ تعمیر موفق', 'برگشت در دوره ضمانت', 'موضوع تماس'] },
+  faqPage([...mainFaq, ...hubFaq.flatMap((g) => g.items)], '/'),
+  personLd('hamidreza-atashinpay'),
+], { business: true });
+---
+<Base title="نمایندگی تعمیرات سامسونگ در تهران | تعمیر گوشی با ضمانت" description="نمایندگی تعمیرات سامسونگ در تهران، شعبه مطهری و سعادت آباد؛ تعمیر گوشی، تبلت، لپ تاپ و لوازم خانگی سامسونگ با قیمت روز، عیب یابی رایگان و ۶ ماه ضمانت." path="/" jsonld={jsonld}>
+  <section class="home-hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" style="background:rgb(255 255 255 / 12%);color:#fff;border-color:rgb(255 255 255 / 20%)"><Icon name="award" size={16} />بیش از ۱۵ سال تعمیر تخصصی سامسونگ</span>
+        <h1 style="margin-top:12px">نمایندگی تعمیرات سامسونگ</h1>
+        <p class="lead">مرکز تخصصی تعمیر گوشی، تبلت، ساعت، لپ تاپ و لوازم خانگی سامسونگ با دو شعبه در مطهری و سعادت آباد تهران. عیب یابی رایگان است، قیمت را پیش از کار می گوییم و قطعه اورجینال ۶ ماه ضمانت کتبی دارد.</p>
+        <div class="cta">
+          <button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش تعمیر</button>
+          <a class="btn btn-white" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        </div>
+        <div class="trust">
+          <div><b>{n(W.tickets)}</b><span>دستگاه پذیرش شده</span></div>
+          <div><b>{n(S.tickets)}</b><span>دستگاه سامسونگ</span></div>
+          <div><b>۶ ماه</b><span>ضمانت کتبی</span></div>
+        </div>
+      </div>
+      <div class="hero-card card card-pad">
+        <h2 style="font-size:1.05rem;color:var(--ink-900)">چه دستگاهی را تعمیر کنیم؟</h2>
+        <div class="cats" style="margin-top:12px">{services.map((s) => <a class="cat" href={s.href}><span class="ring"><Icon name={s.icon} /></span>{s.short}</a>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="answer-title">
+    <div class="wrap">
+      <div class="answer-box">
+                <h2 id="answer-title" style="font-size:1.15rem">نمایندگی تعمیرات سامسونگ در تهران کجاست و چطور کار می کند؟</h2>
+        <p>
+          سامسونگ در ایران دفتر رسمی ندارد و «نمایندگی تعمیرات سامسونگ» یعنی مرکزی که خدمات پس از فروش این برند را انجام می دهد. ما چنین مرکزی هستیم با
+          <strong>دو شعبه حضوری در تهران</strong>: دفتر مرکزی در خیابان مطهری و شعبه سعادت آباد، {site.hoursText}.
+          <a href="/samsung-mobile-repairs/">تعمیر گوشی سامسونگ</a> بیشترین کار ماست؛ ال سی دی اورجینال از {lcd ? toman(lcd.low) : 'استعلام'} و باتری از {bat ? toman(bat.low) : 'استعلام'} (قیمت روز، {priceDate}).
+          <strong>عیب یابی رایگان</strong> است و تا هزینه را تایید نکنید کاری انجام نمی شود.
+        </p>
+        <ul class="answer-facts">
+          <li><b>۲ شعبه</b><span>مطهری و سعادت آباد</span></li>
+          <li><b>{n(S.models)} مدل</b><span>سامسونگ تا امروز پذیرش شده</span></li>
+          <li><b>{within24}</b><span>گوشی ها زیر ۲۴ ساعت تحویل</span></li>
+          <li><b>۷ ثانیه</b><span>میانه زمان جواب دادن تلفن</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="svc-title">خدمات تخصصی تعمیر محصولات سامسونگ</h2><p>هر دستگاهی از سامسونگ دارید، برایش تکنسین متخصص و قطعه داریم؛ از گوشی گلکسی تا یخچال ساید بای ساید.</p></div></div>
+      <div class="issue-grid">
+        {services.map((s) => (
+          <a class="issue" href={s.href}>
+            <span class="ring"><Icon name={s.icon} /></span>
+            <h3>{s.label}</h3>
+            <p>{svcText[s.href]}</p>
+            {deviceCount[s.short] && <span class="meta">{n(deviceCount[s.short])} دستگاه پذیرش شده</span>}
+          </a>
+        ))}
+        <a class="issue" href="/samsung-repair-prices/"><span class="ring"><Icon name="tag" /></span><h3>لیست قیمت تعمیرات سامسونگ</h3><p>قیمت روز ال سی دی، باتری، درب پشت و قطعه های دیگر، هر هفته از سامانه خرید</p><span class="meta">به روز: {priceDate}</span></a>
+        <a class="issue" href="/samsung-repair-portfolio/"><span class="ring"><Icon name="camera" /></span><h3>نمونه کارها</h3><p>عکس و ویدیو از میز کار خودمان، نه از اینترنت</p><span class="meta">عکس و ویدیوی واقعی</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--brand-50)" aria-labelledby="price-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 id="price-title">هزینه تعمیر دستگاه شما چقدر است؟</h2><p>قیمت قطعه اورجینال پرمراجعه ترین گوشی ها، به روز شده {priceDate}. اجرت جدا و پیش از کار گفته می شود.</p></div>
+        <a class="more" href="/samsung-repair-prices/">لیست کامل قیمت <Icon name="chevron" size={16} /></a>
+      </div>
+      <div class="charts">
+        <div class="data-table">
+          <table>
+            <caption>قیمت ال سی دی و باتری اورجینال گوشی سامسونگ</caption>
+            <thead><tr><th scope="col">مدل</th><th scope="col">ال سی دی</th><th scope="col">باتری</th><th scope="col"><span class="sr-only">سفارش</span></th></tr></thead>
+            <tbody>{priceRows.map((r) => (
+              <tr><th scope="row" dir="ltr" style="text-align:right">{r.model}</th><td class="num">{priceText(r.lcd?.prices.ORIGINAL)}</td><td class="num">{priceText(r.bat?.prices.ORIGINAL)}</td>
+                <td><button type="button" class="btn btn-ghost btn-sm" data-order-open data-label={`تعمیر ${r.model}`} data-price={r.lcd ? `ال سی دی ${orderPrice(r.lcd)}` : ''}>سفارش</button></td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <div class="card card-pad">
+          <h3 style="font-size:1rem">پیش از دیدن قیمت، این را بخوانید</h3>
+          <ul class="prose" style="font-size:.93rem;margin-top:8px">
+            <li>عدد جدول هزینه خود قطعه است. اجرت به سختی کار بستگی دارد و همیشه پیش از شروع تعمیر گفته می شود.</li>
+            <li>سه کیفیت قطعه داریم: اورجینال، های کپی و کپی. انتخاب با شماست و هر سه با ضمانت کتبی نصب می شوند.</li>
+            <li>شکستن گلس با خرابی ال سی دی فرق دارد. اگر تصویر و لمس سالم است، در خیلی از مدل ها فقط گلس عوض می شود که ارزان تر است.</li>
+            <li>ال سی دی اورجینال تبلت سامسونگ از {tabLcd ? toman(tabLcd.low) : 'استعلام'} شروع می شود.</li>
+            <li>قیمت با نرخ ارز عوض می شود؛ جدول هر هفته از سامانه خرید ما به روز می شود.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="warranty-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="warranty-title">دستگاهم گارانتی دارد؛ بیاورم یا نه؟</h2><p>صادقانه می گوییم، چون به نفع خودتان است: باز شدن دستگاه در هر جایی غیر از شرکت گارانتی، پلمب و گارانتی را باطل می کند.</p></div></div>
+      <div class="compare">
+        <div><h3><Icon name="shield" />اول سراغ شرکت گارانتی بروید، اگر:</h3>
+          <ul><li>گارانتی فعال دارید و ایراد از خود دستگاه است</li><li>خاموش شدن یا شارژ نشدن بدون ضربه و آب خوردگی</li><li>خط و لکه نمایشگر که نتیجه ضربه نیست</li><li>خرابی دوربین، بلندگو یا سنسورها در استفاده معمولی</li></ul></div>
+        <div class="is-us"><h3><Icon name="check" />با خیال راحت پیش ما بیاورید، اگر:</h3>
+          <ul><li>دوره گارانتی تمام شده است</li><li>صفحه، گلس یا درب پشت شکسته است</li><li>دستگاه آب خورده یا رطوبت دیده است</li><li>باتری فرسوده یا باد کرده است</li><li>دستگاه مسافری است و گارانتی رسمی ندارد</li></ul></div>
+      </div>
+      <p class="chart-source" style="margin-top:10px">شرایط هر شرکت گارانتی را در صفحه <a href="/samsung-warranty/">گارانتی سامسونگ</a> نوشته ایم.</p>
+    </div>
+  </section>
+
+  <section class="section" style="background:#fff;border-block:1px solid var(--line)" aria-labelledby="data-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="data-title">نمایندگی تعمیرات سامسونگ در یک نگاه؛ با عدد</h2><p>آمار تجمیعی سامانه پذیرش و تماس ما از {stats.since} تا {stats.asOfFa}. هیچ نام یا شماره ای از مشتری منتشر نمی شود.</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><Icon name="wrench" /><b>{n(W.tickets)}</b><span>دستگاه پذیرش شده در مجموعه</span><small>همه برندها؛ {n(W.mobileTickets)} گوشی موبایل</small></div>
+        <div class="kpi"><Icon name="check" /><b>{pct(S.outcome.repaired, S.outcome.decided)}</b><span>سامسونگ های تعمیر و تحویل شده</span><small>بقیه قابل تعمیر نبود یا مشتری انصراف داد</small></div>
+        <div class="kpi"><Icon name="shield" /><b>{pct(S.warranty.sameIssue, S.warranty.repairedTracked, 2)}</b><span>برگشت با همان ایراد در ضمانت</span><small>{faDigits(S.warranty.sameIssue)} از {n(S.warranty.repairedTracked)} دستگاه تعمیر شده</small></div>
+        <div class="kpi"><Icon name="phoneCall" /><b>{n(W.callsAnswered)}</b><span>تماس پاسخ داده شده</span><small>میانه زمان جواب دادن ۷ ثانیه</small></div>
+      </div>
+      <div class="charts" style="margin-top:16px">
+        <Donut title="سامسونگ های پذیرش شده، به تفکیک دستگاه" segments={S.byDevice.map((x) => ({ label: x.label, n: x.n }))} center={n(S.tickets)} centerSub="دستگاه سامسونگ"
+          caption="گوشی بیشترین سهم را دارد؛ لوازم خانگی در محل مشتری تعمیر می شود و در این آمار نیامده است." />
+        <ColumnChart title="روند پذیرش دستگاه های سامسونگ در سال" items={S.byYear} caption="ستون آخر تا آذر ۱۴۰۵ است و سال هنوز تمام نشده." />
+        <BarChart title="پرمراجعه ترین گوشی های سامسونگ" items={S.topPhones.slice(0, 8).map((m) => ({ label: m.model, n: m.n }))} unit="دستگاه"
+          caption="تعداد پذیرش هر مدل در نمایندگی از اسفند ۱۴۰۱." />
+        <BarChart title="مشتری ها برای چه تماس می گیرند؟" tone="accent" items={S.calls.topics.map((t) => ({ label: t.label, n: t.n }))} percent
+          caption={`سهم موضوع ها در ${n(S.calls.analyzed)} تماس درباره سامسونگ، مرداد تا آذر ۱۴۰۵ (تحلیل خودکار تماس ها).`} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="steps-title">از ثبت سفارش تا تحویل</h2><p>حضوری در دو شعبه، با پیک در تهران یا با باربری از شهرستان.</p></div></div>
+      <ol class="timeline">
+        <li><b>تماس یا ثبت درخواست</b><span>در ساعات کاری، همکاران ما در کمتر از یک ساعت برای هماهنگی پذیرش با شما تماس می گیرند.</span><small>مشاوره رایگان</small></li>
+        <li><b>پذیرش</b><span>وضعیت ظاهری، ایراد اعلامی و لوازم همراه روی قبض ثبت می شود.</span><small>شماره پذیرش برای پیگیری</small></li>
+        <li><b>عیب یابی و اعلام هزینه</b><span>هزینه دقیق قطعه و اجرت پیش از شروع کار گفته می شود.</span><small>عیب یابی رایگان</small></li>
+        <li><b>تعمیر</b><span>بعد از تایید شما، با قطعه ای که انتخاب کرده اید و تجهیزات تخصصی تعمیر برد.</span><small>قطعه قدیمی به خودتان</small></li>
+        <li><b>تست نهایی و تحویل</b><span>تست کامل و تحویل با برگه ضمانت کتبی.</span><small>۶ ماه ضمانت اورجینال</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--brand-50)" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="works-title">نمونه کارهایی که خودمان انجام داده ایم</h2><p>این عکس ها از میز کار همین مجموعه گرفته شده اند، نه از اینترنت.</p></div><a class="more" href="/samsung-repair-portfolio/">همه نمونه کارها <Icon name="chevron" size={16} /></a></div>
+      <div class="rail">{works.map((w: any) => <figure class="work"><img src={w.src} alt={w.alt} width={w.width} height={w.height} loading="lazy" decoding="async" /><figcaption><h3>{w.title}</h3><p>{w.caption}</p></figcaption></figure>)}</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="team-title">چه کسانی دستگاه شما را تعمیر می کنند</h2><p>حمیدرضا آتشین پای، مدیر مجموعه، بیش از ۱۵ سال پشت میز تعمیر بوده است. هر تعمیر به اسم یک تعمیرکار در سامانه ثبت می شود.</p></div><a class="more" href="/team/">تیم تعمیرکاران <Icon name="chevron" size={16} /></a></div>
+      <div class="people">{techs.map((id) => <PersonCard id={id} />)}</div>
+    </div>
+  </section>
+
+  <div class="wrap section" style="padding-top:0">
+    <Branches />
+    <div class="card card-pad" style="margin-top:16px">
+      <h3 style="font-size:1rem">کدام مناطق را پوشش می دهیم</h3>
+      <p class="muted" style="line-height:2;margin-top:6px">دفتر مطهری روی محور قائم مقام فراهانی است و از مرکز و شرق تهران و با مترو به سادگی در دسترس است؛ شعبه سعادت آباد کنار میدان کاج، غرب و شمال غرب شهر را می پوشاند. برای گوشی، تبلت و ساعت پیک در سراسر تهران فعال است و برای لوازم خانگی تکنسین به تهران و کرج اعزام می شود.</p>
+      <div class="chips" style="margin-top:12px">{[...areas, ...cities].map((a) => <a href={a.href}>{a.label}</a>)}</div>
+      <p style="margin-top:12px"><a href="/contact-us/"><b>لیست نمایندگی های تعمیرات سامسونگ در تهران</b></a>؛ مراکز خدمات و شعبه های ما با آدرس و تلفن.</p>
+    </div>
+  </div>
+
+  <section class="section" style="background:#fff;border-block:1px solid var(--line)" aria-labelledby="about-title">
+    <div class="wrap long-copy prose">
+      <h2 id="about-title">نمایندگی تعمیرات سامسونگ؛ جایی که دستگاه شما دست آدم های کاربلد است</h2>
+      <p>اگر گوشی گلکسی تان زمین خورده و صفحه اش شکسته، اگر یخچال ساید بای ساید سامسونگ دیگر خنک نمی کند یا لپ تاپ تان بالا نمی آید، جای درستی آمده اید. ما بیش از ۱۵ سال است که فقط روی محصولات سامسونگ کار می کنیم؛ همین تمرکز باعث شده ایرادهای رایج هر مدل را از حفظ باشیم و تعمیرها سریع تر و دقیق تر از تعمیرگاه های عمومی انجام شود. تا امروز {n(S.models)} مدل مختلف سامسونگ روی میز کار ما آمده است.</p>
+      <p>همه خدمات تعمیر موبایل، تبلت، لپ تاپ، مانیتور، ساعت هوشمند و لوازم خانگی سامسونگ زیر یک سقف انجام می شود؛ یعنی لازم نیست برای هر دستگاه دنبال یک تعمیرکار جدا بگردید. از گوشی Z Fold تاشو تا ماشین لباسشویی، همه با یک تماس پذیرش می شوند.</p>
+
+      <h3>ما دقیقا چه هستیم؟</h3>
+      <p>این سوال تقریبا هر روز از ما پرسیده می شود. سامسونگ مثل خیلی از برندهای جهانی، به دلیل تحریم دفتر رسمی خودش را در ایران ندارد. پس وقتی جایی می نویسد «نمایندگی تعمیرات سامسونگ»، منظور مرکزی است که خدمات پس از فروش محصولات سامسونگ را انجام می دهد، نه شعبه ای از شرکت سامسونگ کره. ما هم دقیقا همین هستیم: یک شرکت تخصصی تعمیرات با دو شعبه حضوری در تهران.</p>
+      <p>این تخصص برای شما معنی عملی دارد. تکنسینی که تمام روزش را با برد گوشی و ماژول اینورتر و پنل تلویزیون سامسونگ می گذراند، ایراد تکراری این دستگاه ها را از روی نشانه می شناسد. انبار قطعه ما هم روی همین یک برند متمرکز است؛ برای همین معمولا قطعه موجود است و دستگاه شما هفته ها منتظر سفارش قطعه نمی ماند.</p>
+
+      <h3>خدمات پس از فروش سامسونگ به روش درست</h3>
+      <p>بزرگ ترین نگرانی مشتری ها دو چیز است: قطعه تقلبی و هزینه نامعلوم. برای همین عیب یابی همیشه رایگان است، هزینه قطعه و اجرت پیش از شروع کار کتبی گفته می شود و قطعه تعویض شده به خودتان برگردانده می شود. قیمت روز قطعه ها را در <a href="/samsung-repair-prices/">لیست قیمت تعمیرات سامسونگ</a> منتشر می کنیم و اگر دستگاه شما هنوز گارانتی دارد، پیشنهاد می کنیم اول <a href="/samsung-warranty/">شرایط گارانتی سامسونگ</a> را بخوانید.</p>
+
+      <h3>در تعمیرگاه دقیقا چه اتفاقی برای دستگاه شما می افتد؟</h3>
+      <p>وقتی دستگاه را تحویل می دهید، اول قبض پذیرش پر می شود: وضعیت ظاهری، ایراد اعلامی و لوازم همراه. بعد نوبت عیب یابی است. برای موبایل و تبلت، اول تست نرم افزاری و بعد بررسی سخت افزاری زیر لوپ و در صورت نیاز زیر میکروسکوپ انجام می شود؛ برای تلویزیون هم ولتاژ برد تغذیه، سلامت بکلایت و فلت پنل جدا اندازه گیری می شود.</p>
+      <p>تجربه به ما یاد داده خیلی وقت ها ایرادی که کاربر مطمئن است سخت افزاری است، در واقع نرم افزاری است. گوشی ای که روشن نمی شود همیشه برد سوخته ندارد؛ گاهی فقط در بوت لوپ گیر کرده است. برای همین هیچ قطعه ای پیش از عیب یابی کامل سفارش داده نمی شود.</p>
+
+      <h3>چرا تعمیرگاه تخصصی سامسونگ با تعمیرگاه عمومی فرق دارد؟</h3>
+      <p>یک تعمیرکار عمومی هر روز با ده برند سر و کار دارد. ما فقط <a href="/samsung-mobile-repairs/">تعمیر گوشی سامسونگ</a> و بقیه محصولات همین برند را کار می کنیم. نتیجه اش این است که الگوی خرابی هر سری را می شناسیم؛ مثلا می دانیم کدام مدل های سری A بیشتر مشکل سوکت شارژ دارند، در کدام مدل ها تعویض گلس بدون آسیب به نمایشگر شدنی است و کدام نسل گوشی های تاشو موقع تعمیر به تنظیم لولا نیاز دارد.</p>
+      <p>تجهیزات ما هم مخصوص همین کار است: ایستگاه هویه دیجیتال، دستگاه ریبال برد، میکروسکوپ تعمیرات، دستگاه جداسازی گلس با خلا و تجهیزات تست باتری و شارژ.</p>
+
+      <h3>تعمیر لوازم خانگی سامسونگ چه فرقی با تعمیر موبایل دارد؟</h3>
+      <p>لوازم خانگی امروز سامسونگ عملا کامپیوترهایی هستند که لباس می شویند یا خنک می کنند. کمپرسور اینورتر یخچال، موتور دایرکت درایو لباسشویی و برد کنترل هر دو الکترونیکی اند. تعمیرکاری که نقشه فنی این بردها را ندارد معمولا کل برد را عوض می کند، در حالی که خیلی وقت ها ایراد از یک قطعه ارزان روی همان برد است.</p>
+      <p>تعمیر یخچال باید در خانه شما انجام شود؛ برای همین تکنسین با گیج شارژ گاز، ترازو، منبع تغذیه و مولتی متر می آید تا کار در همان مراجعه تمام شود. اگر مدل دستگاه و کد خطای روی نمایشگر را هنگام تماس بگویید، احتمال اینکه قطعه لازم از قبل همراه تکنسین باشد خیلی بیشتر می شود. در لوازم خانگی، تشخیص «چه چیزی را تعمیر نکنیم» هم مهم است؛ یخچال پانزده ساله ای که کمپرسورش سوخته، گاهی هزینه تعمیرش به قیمت دستگاه نو نزدیک می شود و این را صادقانه می گوییم. فهرست کامل را در <a href="/samsung-home-appliance-repairs/">تعمیرات لوازم خانگی سامسونگ</a> ببینید.</p>
+
+      <h3>خدمات در کدام مناطق ارائه می شود؟</h3>
+      <p>دو شعبه حضوری ما در تهران است، اما پوشش خدمات به این دو نقطه محدود نیست. برای لوازم خانگی تکنسین به همه مناطق تهران و کرج اعزام می شود و برای موبایل و تبلت پیک در سراسر تهران فعال است. اگر ساکن شهرستان هستید، ارسال دستگاه با باربری بیمه شده هماهنگ می شود و بعد از تعمیر به همان روش برگردانده می شود. مشاوره تلفنی هم رایگان است؛ خیلی از مشکلات نرم افزاری همان پشت تلفن حل می شود.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="faq-title">سوالات متداول درباره نمایندگی تعمیرات سامسونگ</h2><p>پرتکرارترین سوال های تماس ها و چت سایت، با جواب کسی که هر روز با همین دستگاه ها کار می کند.</p></div></div>
+      <Faq faq={mainFaq} title="" id="faq-main" />
+      <div class="section-head" style="margin-top:32px"><div><h2 id="hub-title">هر چه درباره گوشی سامسونگ می پرسید</h2><p>جواب {faDigits(hubFaq.reduce((s, g) => s + g.items.length, 0))} سوال دیگر؛ از ضد آب بودن مدل ها تا اتصال به تلویزیون و مقایسه با برندهای دیگر.</p></div></div>
+      <nav class="faq-nav" aria-label="دسته های سوال">{hubFaq.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}</nav>
+      <div class="faq-groups" style="margin-top:16px">
+        {hubFaq.map((g) => (
+          <div class="faq-group">
+            <h3 id={g.id}>{g.title}</h3>
+            <Faq faq={g.items} title="" id={`${g.id}-list`} openFirst={false} />
+          </div>
+        ))}
+      </div>
+      <p class="muted" style="margin-top:16px">جواب سوالتان را پیدا نکردید؟ با <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> تماس بگیرید یا در چت بپرسید تا رایگان راهنمایی تان کنیم، حتی اگر دستگاه شما نیازی به تعمیر نداشته باشد.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="popular-title">
+    <div class="wrap">
+      <div class="section-head"><div><h2 id="popular-title">پرخواننده ترین راهنماهای سامسونگ</h2><p>راهنماهایی که بیشترین مراجعه را از گوگل دارند.</p></div></div>
+      <div class="grid grid-4">{popular.map((a) => <PostCard post={a.data} heading="h3" />)}</div>
+    </div>
+  </section>
+
+  <section class="section related-posts" aria-labelledby="posts-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="posts-title">آخرین مقالات تعمیرات سامسونگ</h2><a class="more" href="/blog/">همه مقالات <Icon name="chevron" size={16} /></a></div>
+      <div class="grid grid-4">{latest.map((a) => <PostCard post={a.data} heading="h3" />)}</div>
+    </div>
+  </section>
+</Base>

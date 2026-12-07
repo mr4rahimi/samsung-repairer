@@ -1,0 +1,93 @@
+---
+/** لیست قیمت تعمیرات سامسونگ — جدول قیمت قطعات از CRM (HTML واقعی، به‌روز با هر بیلد هفتگی)،
+ *  متن و جدول‌های لوازم خانگی همان سایت قبلی. */
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import HelpCard from '../components/HelpCard.astro';
+import Icon from '../components/Icon.astro';
+import PriceGroup from '../components/PriceGroup.astro';
+import page from '../data/prices-page.json';
+import { groups, updatedAt, rows, offerCatalog } from '../lib/prices';
+import { jalali, faDigits } from '../lib/fa';
+import { site, abs } from '../lib/site';
+import { graph, breadcrumb, faqPage } from '../lib/schema';
+
+const path = '/samsung-repair-prices/';
+const sec = (t: string) => page.sections.find((s) => s.title === t)!.html;
+const wrapTables = (h: string) => h.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>').replace(/<a href="tel:[^"]*">[\s\S]*?<\/a>$/, '');
+const mobile = groups.filter((g) => g.device === 'موبایل');
+const tablet = groups.filter((g) => g.device !== 'موبایل');
+const phoneIntro = (sec('جدول قیمت قطعات موبایل سامسونگ').match(/^<p>[\s\S]*?<\/p>/) || [''])[0].replace('اگر حوصله گشتن در جدول بالا را ندارید، پرتکرارترین قطعات را اینجا به تفکیک مدل آورده ایم. ', '');
+const phoneTail = (sec('جدول قیمت قطعات موبایل سامسونگ').match(/<p>جزئیات[\s\S]*?<\/p>/) || [''])[0];
+const updated = updatedAt ? jalali(updatedAt) : null;
+const faq = [
+  { q: 'قیمت های این صفحه دقیقا شامل چه چیزی می شود؟', a: 'عددهای جدول، هزینه خود قطعه است. اجرت تعویض جداگانه محاسبه می شود و بعد از عیب یابی رایگان و پیش از شروع کار به شما اعلام می گردد؛ یعنی هیچ رقمی بدون اطلاع شما به فاکتور اضافه نمی شود.' },
+  { q: 'تفاوت قطعه اورجینال، های کپی و کپی در چیست؟', a: 'قطعه اورجینال همان قطعه ای است که در خط تولید سامسونگ استفاده می شود و بیشترین عمر و بهترین کیفیت رنگ و لمس را دارد. های کپی از نظر کیفیت به اورجینال نزدیک است و قیمت مناسب تری دارد. قطعه کپی اقتصادی ترین گزینه است و معمولا برای دستگاه های قدیمی تر پیشنهاد می شود. انتخاب با شماست و هر سه گزینه با ضمانت کتبی نصب می شوند.' },
+  { q: 'چرا جلوی بعضی کیفیت ها نوشته شده «استعلام»؟', a: 'قیمت قطعات موبایل با نرخ ارز و موجودی بازار تغییر می کند. وقتی برای یک کیفیت قیمت تازه و قطعی نداریم، به جای حدس زدن عدد، «استعلام» می نویسیم. عدد قطعی را با یک تماس رایگان یا ثبت سفارش آنلاین می گیرید.' },
+  { q: 'قیمت ها هر چند وقت به روز می شوند؟', a: 'جدول قیمت این صفحه از سامانه خرید داخلی مرکز خوانده می شود و دست کم هفته ای یک بار به روز می شود. تاریخ آخرین به روزرسانی بالای جدول آمده است. چون قیمت قطعه با بازار تغییر می کند، عدد نهایی را همیشه در زمان پذیرش تایید می کنیم.' },
+  { q: 'اگر مدل دستگاه من در لیست نبود چه کنم؟', a: 'نبودن مدل در جدول به معنای پذیرش نشدن آن نیست. همه مدل های گلکسی پذیرش می شوند؛ کافی است تماس بگیرید یا فرم درخواست تعمیر را پر کنید تا قیمت روز همان مدل را برایتان بگوییم.' },
+  { q: 'قیمت تعمیر تلویزیون و لوازم خانگی سامسونگ را از کجا بدانم؟', a: 'برای تلویزیون، یخچال، لباسشویی، ظرفشویی، کولر گازی، ماکروفر، جاروبرقی و اجاق گاز، بازه هزینه رایج ترین کارها را در همین صفحه آورده ایم. کنار هر عدد نوشته ایم شامل قطعه و اجرت است یا فقط اجرت. عدد دقیق بعد از عیب یابی و پیش از شروع کار اعلام می شود.' },
+  { q: 'آیا برای تعویض قطعه ضمانت می دهید؟', a: 'بله. قطعات اورجینال ۶ ماه ضمانت کتبی دارند و قطعه تعویض شده هم به خودتان تحویل داده می شود.' },
+];
+const crumbs = [{ name: 'خانه', href: '/' }, { name: 'لیست قیمت تعمیرات سامسونگ', href: path }];
+const jsonld = graph([
+  { '@type': 'WebPage', '@id': abs(path) + '#webpage', url: abs(path), name: 'لیست قیمت تعمیرات سامسونگ', inLanguage: 'fa-IR', isPartOf: { '@id': `${site.url}/#website` }, ...(updatedAt ? { dateModified: updatedAt } : {}) },
+  { '@type': 'Service', '@id': abs(path) + '#service', name: 'تعمیرات سامسونگ', serviceType: 'تعمیر موبایل و تبلت سامسونگ', url: abs(path), areaServed: 'تهران', provider: { '@id': `${site.url}/#localbusiness` },
+    ...(groups.length ? { hasOfferCatalog: offerCatalog('لیست قیمت قطعات سامسونگ') } : {}) },
+  breadcrumb(crumbs), faqPage(faq, path),
+]);
+---
+<Base title="لیست قیمت تعمیرات سامسونگ | هزینه تعویض ال سی دی و باتری" description="لیست قیمت روز تعمیرات سامسونگ: هزینه تعویض ال سی دی، باتری و درب پشت گوشی و تبلت گلکسی در سه کیفیت اورجینال، های کپی و کپی. استعلام قیمت دقیق: ۰۲۱۹۱۳۰۰۳۴۸"
+  ogDescription="قیمت روز قطعات و تعمیرات محصولات سامسونگ به تفکیک مدل و کیفیت قطعه." path={path} jsonld={jsonld}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>لیست قیمت تعمیرات سامسونگ</h1>
+      <p class="lead">اینجا می توانید قبل از هر تماسی، حدود هزینه تعمیر دستگاه سامسونگ خود را ببینید. جدول قیمت این صفحه از سامانه خرید داخلی مرکز می آید و هر هفته به روز می شود، پس عددها همان قیمت هایی است که پذیرش ما امروز اعلام می کند.</p>
+      <ul class="badges">{['بدون هزینه پنهان', 'سه سطح کیفیت قطعه', 'عیب یابی رایگان', 'ضمانت کتبی ۶ ماهه قطعه اورجینال'].map((b) => <li><Icon name="check" />{b}</li>)}</ul>
+    </div>
+  </section>
+  <div class="wrap layout">
+    <div class="main-col">
+      <p class="note-line"><Icon name="tag" size={18} /><span><strong>شفاف بگوییم:</strong> اعداد این صفحه هزینه خود قطعه است. اجرت تعویض به نوع دستگاه و سختی کار بستگی دارد، جداگانه محاسبه می شود و پیش از شروع تعمیر به شما اعلام می گردد. قیمت قطعه موبایل هم با نرخ ارز بالا و پایین می رود؛ برای همین عدد نهایی را همیشه در زمان پذیرش تایید می کنیم.</span></p>
+
+      <section class="prose" aria-labelledby="live">
+        <h2 id="live">قیمت روز قطعات سامسونگ</h2>
+        <p>مدل دستگاه خود را در جستجو بنویسید یا از جدول های زیر پیدا کنید تا هزینه قطعات همان مدل را ببینید. کنار هر ردیف دکمه «سفارش» هست؛ با آن، مدل و قیمتی که دیده اید همراه درخواست تعمیر برای پذیرش فرستاده می شود.</p>
+      </section>
+
+      {rows.length > 0 ? (
+        <div data-price-filter>
+          <div class="sticky-tools">
+            <label class="price-search"><span class="sr-only">جستجوی مدل یا قطعه</span><Icon name="search" /><input type="search" placeholder="مثلا A54 یا باتری" autocomplete="off" /></label>
+            <div class="jump">
+              {updated && <span class="updated"><Icon name="check" size={14} />به روز شده {updated}</span>}
+              {groups.slice(0, 6).map((g) => <a href={`#${g.id}`}>{g.title.replace(/^قیمت /, '').replace(/ سامسونگ$/, '')}</a>)}
+            </div>
+          </div>
+          <section class="prose" aria-labelledby="phone-prices">
+            <h2 id="phone-prices">جدول قیمت قطعات موبایل سامسونگ</h2>
+            <Fragment set:html={phoneIntro} />
+          </section>
+          {mobile.map((g) => <PriceGroup group={g} />)}
+          {tablet.length > 0 && <section class="prose" style="margin-top:28px"><h2 id="tablet-prices">جدول قیمت قطعات تبلت سامسونگ</h2><p>تبلت های گلکسی تب هم با همان سه کیفیت قطعه تعمیر می شوند. اجرت تعویض نمایشگر تبلت به خاطر اندازه و چسب بیشتر، از گوشی بالاتر است.</p></section>}
+          {tablet.map((g) => <PriceGroup group={g} />)}
+          <p class="muted" data-price-empty hidden>مدلی با این نام در جدول نیست. همه مدل های گلکسی پذیرش می شوند؛ <button class="linkish" type="button" data-order-open>درخواست قیمت بدهید</button> یا با <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> تماس بگیرید.</p>
+        </div>
+      ) : (
+        <p class="box">جدول قیمت موقتا در دسترس نیست. برای استعلام رایگان و دقیق با شماره <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> تماس بگیرید.</p>
+      )}
+      <div class="prose" set:html={phoneTail} />
+
+      <section class="prose" aria-labelledby="appliances">
+        <h2 id="appliances">هزینه تعمیر تلویزیون و لوازم خانگی سامسونگ</h2>
+        <Fragment set:html={wrapTables(sec('هزینه تعمیر تلویزیون و لوازم خانگی سامسونگ'))} />
+      </section>
+      <section class="prose"><h2>هزینه تعمیر گوشی سامسونگ از چه چیزهایی تشکیل می شود؟</h2><Fragment set:html={sec('هزینه تعمیر گوشی سامسونگ از چه چیزهایی تشکیل می شود؟')} /></section>
+      <section class="prose"><h2>چطور مطمئن شوم قیمت منصفانه است؟</h2><Fragment set:html={sec('چطور مطمئن شوم قیمت منصفانه است؟')} /></section>
+      <Faq faq={faq} title="پرسش های متداول درباره هزینه تعمیر" />
+    </div>
+    <aside class="sidebar"><HelpCard title="قیمت دقیق مدل خودتان را بپرسید" text={`پذیرش ما قیمت روز قطعه و اجرت را تلفنی اعلام می کند. ${faDigits(rows.length)} قیمت در این صفحه هست؛ اگر مدل شما نبود، سفارش ثبت کنید.`} /></aside>
+  </div>
+</Base>

@@ -1,0 +1,8 @@
+---
+import Profile from '../../components/Profile.astro';
+import { people } from '../../lib/site';
+export function getStaticPaths() {
+  return people.filter((p) => p.section === 'team').map((p) => ({ params: { person: p.id } }));
+}
+---
+<Profile id={Astro.params.person!} />

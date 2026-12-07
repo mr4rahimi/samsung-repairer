@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+interface Props { heading?: string; level?: 'h2' | 'h3' }
+const { heading = 'دو شعبه حضوری ما در تهران' } = Astro.props;
+---
+<section aria-labelledby="branches-title">
+  <div class="section-head"><h2 id="branches-title">{heading}</h2><p>{site.hoursText}</p></div>
+  <div class="grid grid-2">
+    {site.branches.map((b) => (
+      <article class="card card-pad branch" id={b.id}>
+        <h3><a href={b.page}>{b.name}</a> <small class="muted">({b.note})</small></h3>
+        <p class="addr"><Icon name="pin" size={18} /> {b.address}{b.postalCode && <>، کد پستی <span dir="ltr">{b.postalCode}</span></>}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" />تماس</a>
+          {b.maps.neshan && <a class="btn btn-ghost" href={b.maps.neshan} rel="noopener" target="_blank">مسیریابی نشان</a>}
+          {b.maps.balad && <a class="btn btn-ghost" href={b.maps.balad} rel="noopener" target="_blank">مسیریابی بلد</a>}
+          {b.maps.google && <a class="btn btn-ghost" href={b.maps.google} rel="noopener" target="_blank">نقشه گوگل</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

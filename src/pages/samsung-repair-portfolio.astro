@@ -1,0 +1,65 @@
+---
+/** نمونه کارها — عکس و ویدیوی واقعی کارگاه (داده: src/data/portfolio.json از سایت قبلی).
+ *  ویدیوی آپارات با نمای جایگزین بار می‌شود (iframe فقط بعد از کلیک) تا سرعت صفحه نشکند. */
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import data from '../data/portfolio.json';
+import { site, abs } from '../lib/site';
+import { graph, breadcrumb, faqPage } from '../lib/schema';
+const path = '/samsung-repair-portfolio/';
+const crumbs = [{ name: 'خانه', href: '/' }, { name: 'نمونه کارها', href: path }];
+const videos = data.sections.flatMap((s) => s.items).filter((i: any) => i.video);
+const jsonld = graph([
+  { '@type': 'CollectionPage', '@id': abs(path) + '#webpage', url: abs(path), name: 'نمونه کارهای تعمیرات سامسونگ', inLanguage: 'fa-IR', isPartOf: { '@id': `${site.url}/#website` }, about: { '@id': `${site.url}/#localbusiness` } },
+  ...videos.map((v: any) => ({ '@type': 'VideoObject', name: v.title, description: v.caption, thumbnailUrl: abs(v.src), embedUrl: v.video, uploadDate: v.uploadDate, publisher: { '@id': `${site.url}/#organization` } })),
+  breadcrumb(crumbs), faqPage(data.faq, path),
+]);
+---
+<Base title="نمونه کارهای تعمیرات سامسونگ | عکس واقعی از کارگاه" description="نمونه کارهای واقعی تعمیرات سامسونگ: تعویض باتری، ال سی دی، درب پشت و تعمیر برد گوشی گلکسی. همه عکس ها از کارگاه خودمان است. مشاوره رایگان: ۰۲۱۹۱۳۰۰۳۴۸"
+  ogDescription="گزارش تصویری از تعمیرات انجام شده روی محصولات سامسونگ در کارگاه تخصصی ما." path={path} jsonld={jsonld} image={data.sections[0].items[0].src} imageW={1000} imageH={753}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>نمونه کارهای تعمیرات سامسونگ</h1>
+      <p class="lead">{data.intro}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        <a class="btn btn-ghost" href="/samsung-repair-prices/"><Icon name="tag" />دیدن لیست قیمت تعمیرات</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap section stack">
+    {data.sections.map((s, si) => (
+      <section aria-labelledby={`ps-${si}`}>
+        <div class="section-head"><h2 id={`ps-${si}`}>{s.title}</h2>{s.intro.map((p) => <p>{p}</p>)}</div>
+        {s.items.length > 0 && (
+          <div class="grid grid-3">
+            {s.items.map((it: any, i) => (
+              <figure class="work">
+                {it.video ? (
+                  <button type="button" class="video-facade" data-video={it.video} aria-label={`پخش ویدیو: ${it.title}`}>
+                    <img src={it.src} alt={it.alt} width={it.width} height={it.height} loading="lazy" decoding="async" />
+                    <span class="play" aria-hidden="true"><Icon name="play" /></span>
+                  </button>
+                ) : (
+                  <img src={it.src} alt={it.alt} width={it.width} height={it.height} loading={si === 0 && i < 3 ? 'eager' : 'lazy'} fetchpriority={si === 0 && i === 0 ? 'high' : undefined} decoding="async" />
+                )}
+                {(it.title || it.caption) && <figcaption>{it.title && <h3>{it.title}</h3>}{it.caption && <p>{it.caption}</p>}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
+        {s.subs.length > 0 && <div class="prose">{s.subs.map((x) => <><h3>{x.title}</h3>{x.paras.map((p) => <p>{p}</p>)}</>)}</div>}
+      </section>
+    ))}
+    <Faq faq={data.faq} title="سوالات متداول درباره نمونه کارها" />
+    <section class="box box-brand">
+      <h2>دستگاه شما هم می تواند نمونه کار بعدی ما باشد</h2>
+      <p>عیب یابی رایگان است و هزینه پیش از شروع کار به شما اعلام می شود. تا تایید نکنید هیچ کاری روی دستگاه انجام نمی شود.</p>
+      <div class="hero-cta"><a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a><button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش تعمیر</button></div>
+      <p class="muted">{site.hoursText}</p>
+    </section>
+  </div>
+</Base>

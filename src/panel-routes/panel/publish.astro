@@ -1,0 +1,103 @@
+---
+export const prerender = false;
+import { BACKDROP } from '../lib/theme';
+
+const HUB = process.env.PANEL_HUB_URL || 'https://panel.6fx.ir';
+---
+
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>انتشار روی سایت</title>
+    <style is:inline set:html={`html, body { ${BACKDROP} }`}></style>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; padding: 2.5rem 1.25rem;
+        color: #e9ecf2;
+        font-family: Vazirmatn, system-ui, "Segoe UI", Tahoma, sans-serif;
+      }
+      .wrap { max-width: 860px; margin: 0 auto; }
+      a.back { color: #98a0ae; text-decoration: none; font-size: .88rem; }
+      a.back:hover { color: #d3d8e0; }
+      h1 { font-size: 1.45rem; margin: .9rem 0 .35rem; }
+      .sub { color: #98a0ae; margin: 0 0 1.5rem; font-size: .93rem; line-height: 1.9; }
+      button {
+        font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer;
+        padding: .75rem 1.9rem; border-radius: 12px;
+        border: 1px solid rgba(255,77,94,.5);
+        background: rgba(255,77,94,.85); color: #fff;
+      }
+      button:hover:not(:disabled) { background: #2f81f7; }
+      button:disabled {
+        background: rgba(255,255,255,.06); color: #6d7686;
+        border-color: rgba(255,255,255,.12); cursor: wait;
+      }
+      pre {
+        margin-top: 1.5rem; padding: 1rem 1.15rem; border-radius: 14px;
+        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.12);
+        color: #cbd2dc; backdrop-filter: blur(18px);
+        font-family: ui-monospace, "Cascadia Code", Menlo, monospace;
+        font-size: .8rem; line-height: 1.75; direction: ltr; text-align: left;
+        max-height: 60vh; overflow: auto; white-space: pre-wrap; word-break: break-word;
+      }
+      pre:empty { display: none; }
+      .ok { color: #2ecc71; } .bad { color: #ff5c68; }
+      .warn {
+        margin: 0 0 1.5rem; padding: .95rem 1.1rem; border-radius: 14px;
+        background: rgba(255,178,36,.08); border: 1px solid rgba(255,178,36,.25);
+        color: #e6cd97; backdrop-filter: blur(18px);
+        font-size: .87rem; line-height: 1.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href={`${HUB}/panel`}>→ بازگشت به فهرست سایت‌ها</a>
+      <h1>انتشار روی samsung-repairer.ir</h1>
+      <p class="sub">
+        نوشته‌های ذخیره‌شده بیلد می‌شوند و همین‌جا روی سرور منتشر می‌شوند. حدود یک دقیقه طول می‌کشد.
+      </p>
+      <div class="warn">
+        اگر هرکدام از بررسی‌ها قرمز شود، <strong>هیچ چیزی آپلود نمی‌شود</strong>
+        و سایت زنده دست‌نخورده می‌ماند. فقط فایل‌های تغییرکرده فرستاده می‌شوند.
+      </div>
+
+      <button id="go">انتشار</button>
+      <pre id="log" aria-live="polite"></pre>
+    </div>
+
+    <script is:inline set:html={`const BASE = '';`}></script>
+    <script is:inline>
+      const btn = document.getElementById('go');
+      const log = document.getElementById('log');
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        btn.textContent = 'در حال انتشار…';
+        log.textContent = '';
+        try {
+          const res = await fetch(BASE + '/api/publish', {
+            method: 'POST',
+            headers: { 'x-panel-publish': '1' },
+          });
+          const reader = res.body.getReader();
+          const dec = new TextDecoder();
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            log.textContent += dec.decode(value, { stream: true });
+            log.scrollTop = log.scrollHeight;
+          }
+        } catch (e) {
+          log.textContent += '\n✗ ارتباط قطع شد: ' + e.message + '\n';
+        }
+        const good = log.textContent.includes('با موفقیت تمام شد');
+        btn.textContent = good ? 'منتشر شد ✓' : 'دوباره تلاش کنید';
+        btn.disabled = false;
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+/** فرم ثبت سفارش بومی — همان API عمومی که iframe قبلی CRM صدا می‌زد (POST /api/public/repair-request).
+ *  فیلدها = createOnlineOrderSchema در bartar-crm. سفارش در صف «سفارش آنلاین» CRM می‌نشیند.
+ *  `price` (اختیاری): قیمتی که مشتری در جدول دیده؛ به توضیح سفارش اضافه می‌شود. */
+import { site } from '../lib/site';
+import Icon from './Icon.astro';
+interface Props { id?: string; compact?: boolean }
+const { id = 'order', compact = false } = Astro.props;
+const devices = ['گوشی موبایل', 'تبلت', 'ساعت هوشمند', 'لپ تاپ', 'مانیتور', 'تلویزیون', 'لوازم خانگی', 'سایر'];
+---
+<form class="order-form" data-order-form data-api={site.crm.orderApi} data-source={site.crm.orderSource} novalidate id={id}>
+  <p class="callback-note"><b>در ساعات کاری، همکاران ما در کمتر از یک ساعت</b> برای هماهنگی پذیرش دستگاه با شما تماس می گیرند.</p>
+  <div class="price-picked" data-picked aria-live="polite" hidden></div>
+  <div class="field-row">
+    <div class="field"><label for={`${id}-fn`}>نام</label><input id={`${id}-fn`} name="firstName" autocomplete="given-name" required minlength="2" maxlength="60" /><span class="err"></span></div>
+    <div class="field"><label for={`${id}-ln`}>نام خانوادگی</label><input id={`${id}-ln`} name="lastName" autocomplete="family-name" required minlength="2" maxlength="60" /><span class="err"></span></div>
+  </div>
+  <div class="field"><label for={`${id}-ph`}>شماره موبایل</label><input id={`${id}-ph`} name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" style="text-align:right" /><span class="err"></span></div>
+  <div class="field-row">
+    <div class="field"><label for={`${id}-dt`}>نوع دستگاه</label><select id={`${id}-dt`} name="deviceType">{devices.map((d) => <option>{d}</option>)}</select></div>
+    <div class="field"><label for={`${id}-md`}>مدل</label><input id={`${id}-md`} name="model" maxlength="80" placeholder="مثلا Galaxy A54" /></div>
+  </div>
+  {!compact && <div class="field"><label for={`${id}-ds`}>ایراد دستگاه</label><textarea id={`${id}-ds`} name="description" maxlength="900" placeholder="مثلا صفحه شکسته، شارژ نمی شود، آب خورده…"></textarea></div>}
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <button class="btn btn-accent btn-block" type="submit"><Icon name="plus" />ثبت درخواست تعمیر</button>
+  <p class="muted" style="font-size:.8rem;line-height:1.8">کارشناس ما برای هماهنگی و اعلام هزینه با شما تماس می گیرد. عیب یابی رایگان است.</p>
+  <div class="form-msg" role="status" tabindex="-1" hidden></div>
+</form>

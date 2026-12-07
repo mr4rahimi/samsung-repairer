@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import PersonCard from './PersonCard.astro';
+import { people, abs } from '../lib/site';
+import { graph, breadcrumb, personLd } from '../lib/schema';
+interface Props { section: 'team' | 'authors' }
+const { section } = Astro.props;
+const isTeam = section === 'team';
+const path = `/${section}/`;
+const list = people.filter((p) => p.section === section);
+const title = isTeam ? 'تیم تعمیرکاران سامسونگ برتر سرویس | چه کسی دستگاه شما را تعمیر می کند' : 'نویسندگان سامسونگ برتر سرویس | تیم محتوا و روال بازبینی فنی';
+const description = isTeam
+  ? 'تعمیرکاران سامسونگ برتر سرویس را بشناسید: چه کسی گوشی، لپ تاپ، مانیتور، ساعت و لوازم خانگی سامسونگ شما را تعمیر و مقاله های فنی سایت را بازبینی می کند.'
+  : 'نویسندگان مقاله های سامسونگ برتر سرویس و روال انتشار: هر راهنما از سوال واقعی مشتری شروع می شود و پیش از انتشار با تعمیرکار همان حوزه بازبینی فنی می شود.';
+const h1 = isTeam ? 'تیم تعمیرکاران سامسونگ برتر سرویس' : 'نویسندگان سامسونگ برتر سرویس';
+const crumbs = [{ name: 'خانه', href: '/' }, { name: isTeam ? 'تیم تعمیرکاران' : 'نویسندگان', href: path }];
+const jsonld = graph([
+  { '@type': 'CollectionPage', '@id': abs(path) + '#webpage', url: abs(path), name: h1, inLanguage: 'fa-IR', isPartOf: { '@id': 'https://samsung-repairer.ir/#website' },
+    mainEntity: { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(p.path), name: p.name })) } },
+  breadcrumb(crumbs), ...list.map((p) => personLd(p.id)),
+]);
+const writers = people.filter((p) => p.section === 'authors').map((p) => p.name).join('، ');
+const steps = [
+  ['انتخاب موضوع', 'موضوع ها از جست و جوهای واقعی و سوال هایی که پشت تلفن پذیرش تکرار می شوند انتخاب می شوند، نه از فهرست کلمات پرجست و جو.'],
+  ['گفت و گو با کارگاه', 'پیش از نوشتن، نویسنده با تعمیرکار همان حوزه صحبت می کند تا بداند در عمل چه ایرادی رایج است و کاربر تا کجا می تواند خودش جلو برود.'],
+  ['بازبینی فنی', 'متن آماده به تعمیرکار سپرده می شود. هر ادعای فنی که با تجربه کارگاه جور نباشد، اصلاح یا حذف می شود.'],
+  ['به روزرسانی', 'وقتی آپدیت تازه سامسونگ یا قیمت قطعه ها چیزی را عوض می کند، مقاله دوباره بازبینی می شود و تاریخ آخرین بازبینی بالای آن می آید.'],
+];
+---
+<Base title={title} description={description} path={path} jsonld={jsonld}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>{h1}</h1>
+      {isTeam ? (
+        <>
+          <p class="lead">وقتی گوشی یا لپ تاپتان را به تعمیرگاه می سپارید، حق دارید بدانید دست چه کسی می افتد. در این صفحه همه کسانی را معرفی کرده ایم که در دو شعبه مطهری و سعادت آباد روی دستگاه های سامسونگ کار می کنند.</p>
+          <p class="lead">کار در کارگاه تقسیم شده است: یک نفر فقط قطعه عوض می کند، یک نفر فقط سراغ بردهای آسیب دیده می رود و یک نفر ایرادهای نرم افزاری و قفل ها را پیگیری می کند. هر کدام از این افراد، مقاله های سایت در حوزه کاری خودش را هم پیش از انتشار می خواند؛ نام بازبین فنی زیر هر مقاله آمده است.</p>
+        </>
+      ) : (
+        <>
+          <p class="lead">مقاله های این سایت را تیم محتوا می نویسد که هیچ کدام تعمیرکار نیستند؛ و این عمدی است. کار آن ها این است که حرف تعمیرکار را به زبانی برگردانند که صاحب یک گوشی خراب، در حالی که نگران اطلاعات و هزینه اش است، بتواند بفهمد و به کار ببندد.</p>
+          <p class="lead">برای همین هیچ مقاله ای بدون بازبین فنی منتشر نمی شود. نام نویسنده و نام تعمیرکاری که متن را بازبینی کرده، هر دو بالای مقاله آمده است و معرفی تعمیرکاران در صفحه <a href="/team/">تیم تعمیرکاران</a> است.</p>
+        </>
+      )}
+    </div>
+  </section>
+  <div class="wrap section stack">
+    {isTeam ? (
+      <>
+        <section><div class="section-head"><h2>مدیریت مجموعه</h2></div><div class="people">{list.slice(0, 1).map((p) => <PersonCard id={p.id} />)}</div></section>
+        <section><div class="section-head"><h2>تعمیرکاران و تکنسین ها</h2></div><div class="people">{list.slice(1).map((p) => <PersonCard id={p.id} />)}</div></section>
+        <section class="box"><h2>نوشتن مقاله ها با کیست؟</h2><p>متن مقاله ها را تیم محتوا و سئو می نویسد و تعمیرکاران بالا آن را از نظر فنی بازبینی می کنند. نویسندگان سایت: {writers}. معرفی کامل آن ها در صفحه <a href="/authors/">نویسندگان</a> آمده است.</p></section>
+      </>
+    ) : (
+      <>
+        <section><div class="section-head"><h2>تیم محتوا و سئو</h2></div><div class="people">{list.map((p) => <PersonCard id={p.id} />)}</div></section>
+        <section><div class="section-head"><h2>یک مقاله چطور منتشر می شود</h2></div><ol class="steps">{steps.map(([t, x]) => <li><h3>{t}</h3><p>{x}</p></li>)}</ol></section>
+        <p class="muted">اگر در مقاله ای اشتباهی دیدید، از صفحه <a href="/contact-us/">تماس با ما</a> خبر بدهید تا بررسی و اصلاح شود. همه مقاله ها در <a href="/blog/">وبلاگ</a> در دسترس است.</p>
+      </>
+    )}
+  </div>
+</Base>

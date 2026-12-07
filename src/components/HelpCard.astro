@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+interface Props { title?: string; text?: string }
+const { title = 'دستگاه سامسونگ شما ایراد دارد؟', text = 'عیب یابی رایگان است و پیش از هر کاری هزینه را اعلام می کنیم. تلفنی مشاوره بگیرید یا آنلاین سفارش ثبت کنید.' } = Astro.props;
+---
+<div class="card help-card">
+  <h2>{title}</h2>
+  <p>{text}</p>
+  <a class="btn btn-primary btn-block" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
+  <button class="btn btn-accent btn-block" type="button" data-order-open><Icon name="plus" />ثبت سفارش آنلاین</button>
+  <button class="btn btn-ghost btn-block" type="button" data-chat-open><Icon name="chat" />گفتگوی آنلاین</button>
+</div>

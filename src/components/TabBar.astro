@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+const here = decodeURI(Astro.url.pathname);
+---
+<nav class="tabbar" aria-label="دسترسی سریع">
+  <ul>
+    <li><a href="/" aria-current={here === '/' ? 'page' : undefined}><Icon name="home" />خانه</a></li>
+    <li><a href="/samsung-repair-prices/" aria-current={here === '/samsung-repair-prices/' ? 'page' : undefined}><Icon name="tag" />قیمت</a></li>
+    <li><button type="button" class="tab-order" data-order-open><span class="fab"><Icon name="plus" /></span>ثبت سفارش</button></li>
+    <li><a href={`tel:${site.phone}`}><Icon name="phoneCall" />تماس</a></li>
+    <li><button type="button" data-chat-open><Icon name="chat" />چت</button></li>
+  </ul>
+</nav>

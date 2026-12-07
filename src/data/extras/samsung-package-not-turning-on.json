@@ -1,0 +1,30 @@
+{
+ "bylineCards": [
+  "/authors/mahdi-rahimi/",
+  "/team/hamidreza-atashinpay/"
+ ],
+ "ifNotSolved": {
+  "intro": "اگر بعد از انجام مراحل بالا مشکل حل نشد، معمولا علت سخت افزاری است و بدون تجهیزات تخصصی نمی شود تشخیص داد. این صفحات به مشکل شما نزدیک هستند:",
+  "links": [
+   {
+    "href": "/samsung-microwave-repairs/",
+    "text": "تعمیر ماکروفر سامسونگ"
+   },
+   {
+    "href": "/samsung-monitor-repairs/",
+    "text": "تعمیرات مانیتور سامسونگ"
+   },
+   {
+    "href": "/samsung-phone-back-cover-replacement/",
+    "text": "تعویض درب پشت سامسونگ"
+   }
+  ]
+ },
+ "ctaSimilar": true,
+ "related": [
+  "/samsung-refrigerator-problems/",
+  "/samsung-tv-not-turning-on/",
+  "/samsung-vacuum-cleaner-not-turning-on/",
+  "/why-does-my-samsung-tablet-not-turn-on/"
+ ]
+}

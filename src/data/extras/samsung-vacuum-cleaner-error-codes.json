@@ -1,0 +1,55 @@
+{
+ "relatedService": {
+  "html": "<span>خدمت مرتبط با این مطلب</span><h2 id=\"related-service-title\">اگر مشکل با راهکارهای بالا حل نشد، تعمیرات لوازم خانگی سامسونگ را به ما بسپارید</h2><p>بعضی ایرادها ریشه سخت افزاری دارند و با تنظیمات نرم افزاری برطرف نمی شوند. در این حالت تکنسین های ما دستگاه را رایگان عیب یابی می کنند و پیش از هر اقدامی هزینه دقیق را به شما اعلام می کنند.</p><div><a href=\"/samsung-home-appliance-repairs/\">تعمیرات لوازم خانگی سامسونگ</a><a href=\"tel:02191300348\"><span dir=\"ltr\">۰۲۱ ۹۱۳۰ ۰۳۴۸</span></a></div><div><p>خدمات پرتکرار این بخش:</p><div><a href=\"/samsung-refrigerator-repair/\">تعمیر یخچال سامسونگ</a><a href=\"/samsung-microwave-repairs/\">تعمیر ماکروفر سامسونگ</a><a href=\"/samsung-washing-machine-repair/\">تعمیر ماشین لباسشویی سامسونگ</a><a href=\"/samsung-dishwasher-repair/\">تعمیر ماشین ظرفشویی سامسونگ</a></div></div>",
+  "links": [
+   {
+    "href": "/samsung-home-appliance-repairs/",
+    "text": "تعمیرات لوازم خانگی سامسونگ"
+   },
+   {
+    "href": "/samsung-refrigerator-repair/",
+    "text": "تعمیر یخچال سامسونگ"
+   },
+   {
+    "href": "/samsung-microwave-repairs/",
+    "text": "تعمیر ماکروفر سامسونگ"
+   },
+   {
+    "href": "/samsung-washing-machine-repair/",
+    "text": "تعمیر ماشین لباسشویی سامسونگ"
+   },
+   {
+    "href": "/samsung-dishwasher-repair/",
+    "text": "تعمیر ماشین ظرفشویی سامسونگ"
+   }
+  ]
+ },
+ "bylineCards": [
+  "/authors/nima-madadi-nemati/",
+  "/team/hamidreza-atashinpay/"
+ ],
+ "ifNotSolved": {
+  "intro": "اگر بعد از انجام مراحل بالا مشکل حل نشد، معمولا علت سخت افزاری است و بدون تجهیزات تخصصی نمی شود تشخیص داد. این صفحات به مشکل شما نزدیک هستند:",
+  "links": [
+   {
+    "href": "/samsung-vacuum-cleaner-repair/",
+    "text": "تعمیر جاروبرقی سامسونگ"
+   },
+   {
+    "href": "/samsung-repair-in-east/",
+    "text": "تعمیرات سامسونگ شرق تهران"
+   },
+   {
+    "href": "/samsung-repair-in-south/",
+    "text": "تعمیرات سامسونگ جنوب تهران"
+   }
+  ]
+ },
+ "ctaSimilar": true,
+ "related": [
+  "/samsung-microwave-error-codes/",
+  "/samsung-washing-machine-error-codes/",
+  "/samsung-vacuum-cleaner-not-turning-on/",
+  "/samsung-vacuum-cleaner-filter-replacement/"
+ ]
+}

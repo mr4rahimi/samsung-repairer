@@ -1,0 +1,29 @@
+---
+/** بلوک پیوند (خدمت مرتبط، زیرخدمت‌ها، بخش مادر…) — داده از extras، طراحی تازه. */
+import Icon from './Icon.astro';
+import { blockParts } from '../lib/content';
+interface Props { block?: { html?: string; title?: string; intro?: string; links?: { href: string; text: string }[] }; title?: string; variant?: 'brand' | 'plain'; chips?: boolean; skipTel?: boolean }
+const { block, title, variant = 'plain', chips = false } = Astro.props;
+const parts = blockParts(block?.html);
+const heading = title ?? block?.title ?? parts.title;
+const text = block?.intro ?? parts.text;
+const links = (block?.links ?? []).filter((l) => !l.href.startsWith('tel:'));
+const external = (h: string) => /^https?:/.test(h);
+// بلوک فهرستی بدون پیوند (مثل «چه چیزهایی در تعمیرات … پوشش داده می شود؟»)
+const listM = (block?.html ?? '').match(/<h2[^>]*>([^<]*)<\/h2>\s*<ul>([\s\S]*?)<\/ul>/);
+const listTitle = listM?.[1]?.trim() ?? heading;
+const items = listM ? [...listM[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim()).filter(Boolean) : [];
+---
+{block && items.length > 0 && (
+  <section class="box">{listTitle && <h2>{listTitle}</h2>}<ul class="skill-list" style="margin-top:12px">{items.map((t) => <li><Icon name="check" size={16} />{t}</li>)}</ul></section>
+)}
+{block && links.length > 0 && (
+  <section class={`box ${variant === 'brand' ? 'box-brand' : ''}`}>
+    {parts.eyebrow && <span class="eyebrow">{parts.eyebrow}</span>}
+    {heading && <h2>{heading}</h2>}
+    {text && <p set:html={text} />}
+    {chips
+      ? <div class="city-chips">{links.map((l) => <a href={l.href}>{l.text}</a>)}</div>
+      : <div class="link-list">{links.map((l) => <a href={l.href} {...(external(l.href) ? { target: '_blank', rel: 'noopener' } : {})}><Icon name={external(l.href) ? 'external' : 'chevron'} />{l.text}</a>)}</div>}
+  </section>
+)}

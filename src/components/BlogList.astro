@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import PostCard from './PostCard.astro';
+import { all } from '../lib/content';
+import { faDigits } from '../lib/fa';
+import { graph, breadcrumb } from '../lib/schema';
+import { abs } from '../lib/site';
+export const PER_PAGE = 10;
+interface Props { page: number }
+const { page } = Astro.props;
+const { articles } = await all();
+const pages = Math.ceil(articles.length / PER_PAGE);
+const list = articles.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+const href = (n: number) => (n === 1 ? '/blog/' : `/blog/page/${n}/`);
+const path = href(page);
+const from = (page - 1) * PER_PAGE + 1, to = Math.min(page * PER_PAGE, articles.length);
+// عنوان و توضیح همان سایت قبلی
+const title = page === 1 ? 'مقالات آموزشی تعمیرات سامسونگ | رفع مشکلات گلکسی' : `مقالات تعمیرات سامسونگ، صفحه ${faDigits(page)} | رفع مشکلات گلکسی`;
+const description = page === 1
+  ? 'راهنمای رفع ارورها، ترفندهای گوشی گلکسی و هزینه تعمیرات سامسونگ در بیش از ۱۷۰ مقاله؛ نوشته تکنسین های باتجربه خود تعمیرگاه، نه متن کپی شده از جای دیگر اینترنت.'
+  : `صفحه ${faDigits(page)} آرشیو مقالات تعمیرات سامسونگ؛ مقاله های ${faDigits(from)} تا ${faDigits(to)} شامل راهنمای رفع ارورها، ترفندهای گوشی گلکسی و هزینه تعمیر، نوشته تکنسین های باتجربه تعمیرگاه خودمان.`;
+const crumbs = [{ name: 'خانه', href: '/' }, { name: 'مقالات', href: '/blog/' }, ...(page > 1 ? [{ name: `صفحه ${faDigits(page)}`, href: path }] : [])];
+const jsonld = graph([
+  { '@type': 'CollectionPage', '@id': abs(path) + '#webpage', url: abs(path), name: title.split(' | ')[0], inLanguage: 'fa-IR', isPartOf: { '@id': 'https://samsung-repairer.ir/#website' },
+    mainEntity: { '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: from + i, url: abs(a.data.path), name: a.data.h1 })) } },
+  breadcrumb(crumbs),
+]);
+const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+---
+<Base title={title} description={description} path={path} jsonld={jsonld} prev={page > 1 ? href(page - 1) : undefined} next={page < pages ? href(page + 1) : undefined} preload={list[0]?.data.image?.src}>
+  <section class="page-hero">
+    <div class="wrap">
+      <Crumbs items={crumbs} />
+      <h1>{page === 1 ? 'مقالات تعمیرات سامسونگ' : `مقالات تعمیرات سامسونگ، صفحه ${faDigits(page)}`}</h1>
+      <p class="lead">{page === 1 ? 'راهنمای رفع ارورها، ترفندهای گوشی گلکسی و هزینه تعمیرات سامسونگ؛ هر مقاله را یک نویسنده نوشته و یک تعمیرکار کارگاه از نظر فنی بازبینی کرده است.' : `مقاله های ${faDigits(from)} تا ${faDigits(to)} از ${faDigits(articles.length)} مقاله`}</p>
+    </div>
+  </section>
+  <div class="wrap section">
+    <div class="grid grid-3">{list.map((a, i) => <PostCard post={a.data} eager={i === 0} heading={page === 1 && i === 0 ? 'h2' : 'h3'} />)}</div>
+    <nav class="pager" aria-label="صفحه های مقالات">
+      {page > 1 && <a href={href(page - 1)} rel="prev">قبلی</a>}
+      {nums.map((n, i) => <>{i > 0 && n - nums[i - 1] > 1 && <span aria-hidden="true">…</span>}{n === page ? <span aria-current="page">{faDigits(n)}</span> : <a href={href(n)}>{faDigits(n)}</a>}</>)}
+      {page < pages && <a href={href(page + 1)} rel="next">بعدی</a>}
+    </nav>
+  </div>
+</Base>
