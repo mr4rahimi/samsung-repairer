@@ -1,9 +1,13 @@
 ---
+/** فهرست مقاله ها (/blog/ و /blog/page/n/) — طرح مجله نکست شاپ: پرخواننده ترین ها، نوار فیلتر (نما، جستجو،
+ *  مرتب سازی، موضوع) و کارت های افقی. صفحه بندی لینک واقعی است؛ فیلتر و جستجو در مرورگر روی /blog/posts.json. */
 import Base from '../layouts/Base.astro';
 import Crumbs from './Crumbs.astro';
-import PostCard from './PostCard.astro';
+import MagCard from './MagCard.astro';
+import Icon from './Icon.astro';
 import { all } from '../lib/content';
-import { faDigits } from '../lib/fa';
+import { blogTopic, clicksOf, BLOG_TOPICS } from '../lib/linkrules';
+import { faDigits, jalali } from '../lib/fa';
 import { graph, breadcrumb } from '../lib/schema';
 import { abs } from '../lib/site';
 export const PER_PAGE = 10;
@@ -26,22 +30,103 @@ const jsonld = graph([
     mainEntity: { '@type': 'ItemList', itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: from + i, url: abs(a.data.path), name: a.data.h1 })) } },
   breadcrumb(crumbs),
 ]);
+// صفحه بندی: اول و آخر همیشه، دو طرف صفحه ی جاری؛ شماره های دورتر روی موبایل پنهان (far)
 const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+const far = (n: number) => n !== 1 && n !== pages && Math.abs(n - page) > 1;
+// پرخواننده ترین ها (کلیک سرچ کنسول) فقط در صفحه ی اول
+const hot = page === 1 ? [...articles].sort((a, b) => clicksOf(b.data.path) - clicksOf(a.data.path)).slice(0, 5) : [];
+const counts = Object.fromEntries(BLOG_TOPICS.map((t) => [t.id, articles.filter((a) => blogTopic(a.data as any) === t.id).length]));
 ---
-<Base title={title} description={description} path={path} jsonld={jsonld} prev={page > 1 ? href(page - 1) : undefined} next={page < pages ? href(page + 1) : undefined} preload={list[0]?.data.image?.src}>
-  <section class="page-hero">
+<Base title={title} description={description} path={path} jsonld={jsonld} prev={page > 1 ? href(page - 1) : undefined} next={page < pages ? href(page + 1) : undefined} preload={(hot[0] ?? list[0])?.data.image?.src}>
+  <section class="mag-hero">
     <div class="wrap">
       <Crumbs items={crumbs} />
-      <h1>{page === 1 ? 'مقالات تعمیرات سامسونگ' : `مقالات تعمیرات سامسونگ، صفحه ${faDigits(page)}`}</h1>
-      <p class="lead">{page === 1 ? 'راهنمای رفع ارورها، ترفندهای گوشی گلکسی و هزینه تعمیرات سامسونگ؛ هر مقاله را یک نویسنده نوشته و یک تعمیرکار کارگاه از نظر فنی بازبینی کرده است.' : `مقاله های ${faDigits(from)} تا ${faDigits(to)} از ${faDigits(articles.length)} مقاله`}</p>
+      <div class="mag-head">
+        <div>
+          <h1>{page === 1 ? <>مقالات <b>تعمیرات سامسونگ</b></> : <>مقالات <b>تعمیرات سامسونگ</b>، صفحه {faDigits(page)}</>}</h1>
+          <p class="lead">{page === 1 ? 'راهنمای رفع ارورها، ترفندهای گوشی گلکسی و هزینه تعمیرات سامسونگ؛ هر مقاله را یک نویسنده نوشته و یک تکنسین نمایندگی تعمیرات سامسونگ از نظر فنی بازبینی کرده است.' : `مقاله های ${faDigits(from)} تا ${faDigits(to)} از ${faDigits(articles.length)} مقاله`}</p>
+        </div>
+        {hot.length > 0 && <span class="mag-hot-label"><Icon name="star" size={18} />پرخواننده ترین <span>مقاله ها</span></span>}
+      </div>
+
+      {hot.length > 0 && (
+        <section class="mag-slider" aria-label="پرخواننده ترین مقاله ها" data-mag-slider>
+          <h2 class="sr-only">پرخواننده ترین مقاله ها</h2>
+          <div class="mag-track">
+            {hot.map((a, i) => {
+              const d: any = a.data;
+              return (
+                <article class="mag-slide" id={`hot-${i + 1}`}>
+                  <span class="mag-slide-img" aria-hidden="true">{d.image && <img src={d.image.src} alt="" width={d.image.width ?? 525} height={d.image.height ?? 270} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} decoding="async" />}</span>
+                  <div class="mag-slide-card">
+                    <div class="mag-slide-meta"><span>{BLOG_TOPICS.find((t) => t.id === blogTopic(d))!.label}</span>{d.modDate && <time datetime={d.modDate.slice(0, 10)}>{jalali(d.modDate)}</time>}</div>
+                    <h3><a href={d.path}>{d.h1}</a></h3>
+                    {d.excerpt && <p>{d.excerpt.length > 190 ? d.excerpt.slice(0, 190).replace(/\s\S*$/, '') + '…' : d.excerpt}</p>}
+                    <span class="mag-slide-go" aria-hidden="true">ادامه مطلب<Icon name="chevron" size={16} /></span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <div class="mag-slider-nav">
+            <button type="button" class="mag-arrow" data-dir="-1" aria-label="مقاله قبلی"><Icon name="chevron" size={20} /></button>
+            <button type="button" class="mag-arrow next" data-dir="1" aria-label="مقاله بعدی"><Icon name="chevron" size={20} /></button>
+            <div class="mag-bars">{hot.map((_, i) => <a href={`#hot-${i + 1}`} aria-label={`پرخواننده ترین مقاله ${faDigits(i + 1)}`} class={i === 0 ? 'on' : undefined}><span /></a>)}</div>
+            <span class="mag-num" aria-hidden="true" data-mag-num>۰۱</span>
+          </div>
+        </section>
+      )}
     </div>
   </section>
-  <div class="wrap section">
-    <div class="grid grid-3">{list.map((a, i) => <PostCard post={a.data} eager={i === 0} heading={page === 1 && i === 0 ? 'h2' : 'h3'} />)}</div>
-    <nav class="pager" aria-label="صفحه های مقالات">
-      {page > 1 && <a href={href(page - 1)} rel="prev">قبلی</a>}
-      {nums.map((n, i) => <>{i > 0 && n - nums[i - 1] > 1 && <span aria-hidden="true">…</span>}{n === page ? <span aria-current="page">{faDigits(n)}</span> : <a href={href(n)}>{faDigits(n)}</a>}</>)}
-      {page < pages && <a href={href(page + 1)} rel="next">بعدی</a>}
-    </nav>
+
+  <div class="wrap mag-body" data-mag>
+    <div class="mag-bar">
+      <div class="mag-views" role="group" aria-label="نوع نمایش">
+        <button type="button" data-view="grid" aria-pressed="true" aria-label="نمای شبکه ای"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+        <button type="button" data-view="list" aria-pressed="false" aria-label="نمای فهرستی"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+      </div>
+      <label class="mag-search">
+        <span class="sr-only">جستجو در مقاله ها</span>
+        <Icon name="search" size={17} />
+        <input type="search" placeholder="جستجو در مقاله ها..." data-mag-q autocomplete="off" />
+      </label>
+      <label class="mag-sort">
+        <span class="sr-only">مرتب سازی</span>
+        <select data-mag-sort>
+          <option value="">ترتیب وبلاگ</option>
+          <option value="popular">پرخواننده ترین</option>
+          <option value="new">تازه ترین به روزرسانی</option>
+        </select>
+        <Icon name="chevronDown" size={16} />
+      </label>
+    </div>
+    <div class="mag-topics" role="group" aria-label="فیلتر موضوع">
+      <button type="button" data-topic="" aria-pressed="true">همه موضوع ها <span>{faDigits(articles.length)}</span></button>
+      {BLOG_TOPICS.map((t) => <button type="button" id={`topic-${t.id}`} data-topic={t.id} aria-pressed="false">{t.label} <span>{faDigits(counts[t.id])}</span></button>)}
+    </div>
+
+    <div class="mag-title">
+      <h2>{page === 1 ? <>آخرین <b>مقاله ها</b></> : <>مقاله های <b>{faDigits(from)} تا {faDigits(to)}</b></>}</h2>
+      <div class="mag-filtered" hidden data-mag-info><span data-mag-count></span><button type="button" data-mag-reset>حذف فیلترها</button></div>
+    </div>
+
+    <div data-mag-paged>
+      <div class="mag-grid">{list.map((a, i) => <MagCard post={a.data} index={i} eager={page > 1 && i === 0} heading={page === 1 && i === 0 ? 'h2' : 'h3'} />)}</div>
+      <nav class="mpager" aria-label="صفحه های مقالات">
+        {page > 1 ? <a class="mp-step" href={href(page - 1)} rel="prev"><Icon name="chevron" size={18} />قبلی</a> : <span class="mp-step off" aria-hidden="true"><Icon name="chevron" size={18} />قبلی</span>}
+        <div class="mp-nums">
+          {nums.map((n, i) => <>{i > 0 && n - nums[i - 1] > 1 && <span class="mp-gap" aria-hidden="true">…</span>}{n === page ? <span class="mp-n on" aria-current="page">{faDigits(n)}</span> : <a class:list={['mp-n', far(n) && 'far']} href={href(n)} aria-label={`صفحه ${faDigits(n)}`}>{faDigits(n)}</a>}</>)}
+        </div>
+        {page < pages ? <a class="mp-step next" href={href(page + 1)} rel="next">بعدی<Icon name="chevron" size={18} /></a> : <span class="mp-step next off" aria-hidden="true">بعدی<Icon name="chevron" size={18} /></span>}
+      </nav>
+      <p class="mp-info">صفحه {faDigits(page)} از {faDigits(pages)} · {faDigits(articles.length)} مقاله</p>
+    </div>
+
+    <div data-mag-results hidden>
+      <div class="mag-grid" data-mag-list></div>
+      <div class="mag-empty" hidden data-mag-empty><Icon name="search" size={40} /><p>مقاله ای پیدا نشد</p><small>عبارت دیگری جستجو کنید یا فیلترها را بردارید.</small></div>
+      <div class="mag-more"><button type="button" class="btn btn-primary" hidden data-mag-more>مقاله های بیشتر</button></div>
+    </div>
   </div>
 </Base>
+<script>import '../scripts/blog.ts';</script>

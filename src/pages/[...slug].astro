@@ -1,15 +1,16 @@
 ---
-/** همه‌ی مقاله‌ها و صفحه‌های خدمت/منطقه — آدرس دقیقاً همان `path` فرانت‌متر (= آدرس سایت قبلی). */
+/** همه‌ی مقاله‌ها و صفحه‌های خدمت/منطقه — آدرس دقیقاً همان `path` فرانت‌متر (= آدرس سایت قبلی).
+ *  مقاله ها با طرح مجله نکست شاپ (سربرگ دوستونه، نوار پیشرفت، فهرست شماره دار با درصد، اشتراک، مطالب پیشنهادی). */
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import Faq from '../components/Faq.astro';
 import HelpCard from '../components/HelpCard.astro';
-import PostCard from '../components/PostCard.astro';
+import MagCard from '../components/MagCard.astro';
 import PersonCard from '../components/PersonCard.astro';
 import LinkBlock from '../components/LinkBlock.astro';
 import Icon from '../components/Icon.astro';
 import { all, withToc, type Entry } from '../lib/content';
-import { applyLinkRules, topicOf, clicksOf } from '../lib/linkrules';
+import { applyLinkRules, topicOf, clicksOf, blogTopic, topicLabel } from '../lib/linkrules';
 import { extrasFor, person, services, site } from '../lib/site';
 import { jalali, faDigits } from '../lib/fa';
 import { graph, articleGraph, pageGraph, breadcrumb, faqPage } from '../lib/schema';
@@ -43,84 +44,186 @@ const jsonld = graph([
 const author = person(d.author);
 const reviewer = person(d.reviewer);
 const cover = d.image?.src ? d.image : undefined;
+const bt = isArticle ? blogTopic(d) : null;
+const h2s = toc.filter((t) => t.level === 2).length;
+// شماره ی سرتیترهای h2 برای فهرست مطالب
+let n = 0;
+const tocItems = toc.map((t) => ({ ...t, n: t.level === 2 ? ++n : 0 }));
+const updated = d.modDate && d.pubDate && d.modDate.slice(0, 10) !== d.pubDate.slice(0, 10) ? d.modDate : null;
 ---
 <Base title={d.title} description={d.description} path={d.path} robots={d.robots} ogTitle={d.ogTitle} ogDescription={d.ogDescription}
   image={d.ogImage ?? cover?.src} imageW={d.ogImage ? null : cover?.width} imageH={d.ogImage ? null : cover?.height}
   type={isArticle ? 'article' : 'website'} jsonld={jsonld} preload={isArticle ? cover?.src : undefined}>
-  <section class="page-hero">
-    <div class="wrap">
-      <Crumbs items={d.breadcrumb} />
-      {isArticle && d.categories?.[0] && <span class="tag">{d.categories[0]}</span>}
-      <h1>{d.h1}</h1>
-      {isArticle ? (
-        <div class="meta-row">
-          {author && <span><Icon name="user" size={16} />نویسنده: <a href={author.path}>{author.name}</a></span>}
-          {reviewer && reviewer.id !== author?.id && <span><Icon name="shield" size={16} />بازبینی فنی: <a href={reviewer.path}>{reviewer.name}</a></span>}
-          {d.modDate && <span><Icon name="calendar" size={16} />به روزرسانی: <time datetime={d.modDate.slice(0, 10)}>{jalali(d.modDate)}</time></span>}
-          {d.readingTime && <span><Icon name="clock" size={16} />{faDigits(d.readingTime)} دقیقه مطالعه</span>}
+  {isArticle ? (
+    <>
+      <div class="read-progress" aria-hidden="true"><span data-progress-bar></span></div>
+      <header class="art-hero">
+        <div class="wrap">
+          <Crumbs items={d.breadcrumb} />
+          <div class:list={['art-head', cover && 'has-cover']}>
+            <div class="art-text">
+              <div class="art-pills">
+                <a class="pill pill-brand" href={`/blog/#topic-${bt}`}>{topicLabel(bt!)}</a>
+                {d.readingTime && <span class="pill"><Icon name="clock" size={15} />{faDigits(d.readingTime)} دقیقه مطالعه</span>}
+              </div>
+              <h1>{d.h1}</h1>
+              {d.description && <p class="art-lead">{d.description}</p>}
+              <div class="art-by">
+                {author && (
+                  <a class="art-author" href={author.path}>
+                    <span class="art-avatar">{author.image ? <img src={author.image} alt="" width="44" height="44" loading="eager" decoding="async" /> : author.name.slice(0, 1)}</span>
+                    <span><b>{author.name}</b><small>نویسنده</small></span>
+                  </a>
+                )}
+                <div class="art-dates">
+                  {d.pubDate && <span><Icon name="calendar" size={15} />انتشار <time datetime={d.pubDate.slice(0, 10)}>{jalali(d.pubDate)}</time></span>}
+                  {updated && <span><Icon name="calendar" size={15} />به روزرسانی <time datetime={updated.slice(0, 10)}>{jalali(updated)}</time></span>}
+                  {reviewer && reviewer.id !== author?.id && <span><Icon name="shield" size={15} />بازبینی فنی: <a href={reviewer.path}>{reviewer.name}</a></span>}
+                </div>
+              </div>
+            </div>
+            {cover && (
+              <div class="art-cover">
+                <img src={cover.src} alt={cover.alt || d.h1} width={cover.width ?? 525} height={cover.height ?? 270} fetchpriority="high" decoding="async" />
+              </div>
+            )}
+          </div>
         </div>
-      ) : (
-        <>
+      </header>
+
+      <div class="wrap art-layout">
+        <div class="art-main">
+          {h2s > 1 && (
+            <details class="art-card art-mtoc">
+              <summary><Icon name="book" size={18} />فهرست مطالب <small>({faDigits(h2s)} بخش)</small><Icon name="chevronDown" size={18} /></summary>
+              <ol class="art-toc">{tocItems.map((t) => <li class={t.level === 3 ? 'lvl3' : undefined}><a href={`#${t.id}`} data-toc={t.id}>{t.n ? <i>{faDigits(t.n)}</i> : <i class="dot" />}<span>{t.text}</span></a></li>)}</ol>
+            </details>
+          )}
+          <div class="art-card art-body">
+            <article class="prose" id="article-body" set:html={html} />
+          </div>
+          {d.faq?.length > 0 && <div class="art-card art-pad"><Faq faq={d.faq} /></div>}
+          {x.note && <p class="note-line"><Icon name="pin" size={18} /><span set:html={x.note.html} /></p>}
+          <LinkBlock block={x.subServices} />
+          <LinkBlock block={x.relatedService} variant="brand" />
+          <LinkBlock block={x.parentHub} variant="brand" />
+          <LinkBlock block={x.otherCities} chips />
+          {x.officialSource && <aside class="box source-box"><Icon name="external" /><div set:html={x.officialSource.html.replace(/^<div><span><\/span><div>|<\/div><\/div>$/g, '')} /></aside>}
+
+          <div class="art-card art-share">
+            <span class="art-share-ic"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+            <div class="art-share-txt"><b>این مطلب به کارتان آمد؟</b><small>برای دوستانتان بفرستید</small></div>
+            <div class="share" data-share data-title={d.h1}>
+              <a class="sh-tg" href={`https://t.me/share/url?url=${encodeURIComponent(site.url + d.path)}&text=${encodeURIComponent(d.h1)}`} target="_blank" rel="noopener nofollow" aria-label="اشتراک در تلگرام"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg></a>
+              <a class="sh-wa" href={`https://wa.me/?text=${encodeURIComponent(d.h1 + ' ' + site.url + d.path)}`} target="_blank" rel="noopener nofollow" aria-label="اشتراک در واتساپ"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg></a>
+              <button type="button" class="sh-copy" data-copy aria-label="کپی لینک مقاله"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+            </div>
+          </div>
+
+          {(x.bylineCards?.length > 0) && (
+            <section class="art-card art-pad">
+              <h2 class="art-h">چه کسانی این مطلب را نوشته و بررسی کرده اند</h2>
+              <div class="people">
+                {author && <PersonCard id={author.id} role="نویسنده" />}
+                {reviewer && reviewer.id !== author?.id && <PersonCard id={reviewer.id} role="بازبین فنی" />}
+              </div>
+            </section>
+          )}
+          <LinkBlock block={x.ifNotSolved} title="اگر این روش ها جواب نداد" />
+          {x.ctaSimilar && (
+            <section class="box box-brand cta-similar">
+              <h2>به مشکل مشابهی برخورده اید؟</h2>
+              <p>عیب یابی در نمایندگی تعمیرات سامسونگ رایگان است. تماس بگیرید یا سفارش آنلاین ثبت کنید تا کارشناس با شما هماهنگ کند.</p>
+              <div class="hero-cta"><a class="btn btn-white" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a><button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش</button></div>
+            </section>
+          )}
+        </div>
+        <aside class="sidebar art-side" aria-label="ستون کناری">
+          <HelpCard />
+          <nav class="card side-links" aria-label="خدمات تعمیر">
+            <h2>خدمات تعمیر سامسونگ</h2>
+            {services.map((s) => <a href={s.href}><Icon name={s.icon} />{s.label}</a>)}
+          </nav>
+          {h2s > 1 && (
+            <details class="art-card art-tocbox">
+              <summary>
+                <span class="art-tochead"><Icon name="book" size={17} /><b>فهرست مطالب</b><small>({faDigits(h2s)} بخش)</small><span class="art-pct" data-progress-pct>۰٪</span><Icon name="chevronDown" size={18} /></span>
+                <span class="art-tocbar"><span data-progress-bar></span></span>
+                <span class="art-now" data-toc-now>{tocItems[0]?.text}</span>
+              </summary>
+              <ol class="art-toc">{tocItems.map((t) => <li class={t.level === 3 ? 'lvl3' : undefined}><a href={`#${t.id}`} data-toc={t.id}>{t.n ? <i>{faDigits(t.n)}</i> : <i class="dot" />}<span>{t.text}</span></a></li>)}</ol>
+            </details>
+          )}
+        </aside>
+      </div>
+
+      {related.length > 0 && (
+        <section class="section related-posts" aria-labelledby="rel-title">
+          <div class="wrap">
+            <div class="mag-relhead"><h2 id="rel-title">مقالات <b>مرتبط</b></h2><a href={`/blog/#topic-${bt}`}>همه مقاله های این موضوع<Icon name="chevron" size={16} /></a></div>
+            <div class="mag-grid">{related.slice(0, 4).map((r, i) => <MagCard post={r.data} index={i} />)}</div>
+          </div>
+        </section>
+      )}
+      <button type="button" class="to-top" data-to-top aria-label="برگشت به بالای صفحه"><Icon name="chevron" size={20} /></button>
+      <script>import '../scripts/article.ts';</script>
+    </>
+  ) : (
+    <>
+      <section class="page-hero">
+        <div class="wrap">
+          <Crumbs items={d.breadcrumb} />
+          <h1>{d.h1}</h1>
           {d.badges?.length > 0 && <ul class="badges">{d.badges.map((b: string) => <li><Icon name="check" />{b}</li>)}</ul>}
           <div class="hero-cta">
             <a class="btn btn-primary" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a>
             <button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش تعمیر</button>
           </div>
-        </>
-      )}
-    </div>
-  </section>
+        </div>
+      </section>
 
-  <div class="wrap layout">
-    <div class="main-col">
-      {isArticle && cover && <img class="cover" src={cover.src} alt={cover.alt || d.h1} width={cover.width ?? 525} height={cover.height ?? 270} fetchpriority="high" decoding="async" />}
-      <article class="prose" set:html={html} />
-      <Faq faq={d.faq} />
-      {x.note && <p class="note-line"><Icon name="pin" size={18} /><span set:html={x.note.html} /></p>}
-      <LinkBlock block={x.subServices} />
-      <LinkBlock block={x.relatedService} variant="brand" />
-      <LinkBlock block={x.parentHub} variant="brand" />
-      <LinkBlock block={x.otherCities} chips />
-      {x.officialSource && <aside class="box source-box"><Icon name="external" /><div set:html={x.officialSource.html.replace(/^<div><span><\/span><div>|<\/div><\/div>$/g, '')} /></aside>}
-      {(x.bylineCards?.length > 0) && (
-        <section class="box">
-          <h2>چه کسانی این مطلب را نوشته و بررسی کرده اند</h2>
-          <div class="people">
-            {author && <PersonCard id={author.id} role="نویسنده" />}
-            {reviewer && reviewer.id !== author?.id && <PersonCard id={reviewer.id} role="بازبین فنی" />}
+      <div class="wrap layout">
+        <div class="main-col">
+          <article class="prose" set:html={html} />
+          <Faq faq={d.faq} />
+          {x.note && <p class="note-line"><Icon name="pin" size={18} /><span set:html={x.note.html} /></p>}
+          <LinkBlock block={x.subServices} />
+          <LinkBlock block={x.relatedService} variant="brand" />
+          <LinkBlock block={x.parentHub} variant="brand" />
+          <LinkBlock block={x.otherCities} chips />
+          {x.officialSource && <aside class="box source-box"><Icon name="external" /><div set:html={x.officialSource.html.replace(/^<div><span><\/span><div>|<\/div><\/div>$/g, '')} /></aside>}
+          <LinkBlock block={x.ifNotSolved} title="اگر این روش ها جواب نداد" />
+          {x.ctaSimilar && (
+            <section class="box box-brand cta-similar">
+              <h2>به مشکل مشابهی برخورده اید؟</h2>
+              <p>عیب یابی در نمایندگی تعمیرات سامسونگ رایگان است. تماس بگیرید یا سفارش آنلاین ثبت کنید تا کارشناس با شما هماهنگ کند.</p>
+              <div class="hero-cta"><a class="btn btn-white" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a><button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش</button></div>
+            </section>
+          )}
+        </div>
+        <aside class="sidebar" aria-label="ستون کناری">
+          <HelpCard />
+          {h2s > 2 && (
+            <nav class="card toc" aria-label="فهرست مطالب">
+              <h2>فهرست مطالب</h2>
+              <ol>{toc.map((t) => <li class={t.level === 3 ? 'lvl3' : undefined}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <nav class="card side-links" aria-label="خدمات تعمیر">
+            <h2>خدمات تعمیر سامسونگ</h2>
+            {services.map((s) => <a href={s.href}><Icon name={s.icon} />{s.label}</a>)}
+          </nav>
+        </aside>
+      </div>
+
+      {related.length > 0 && (
+        <section class="section related-posts" aria-labelledby="rel-title">
+          <div class="wrap">
+            <div class="mag-relhead"><h2 id="rel-title">مقالات <b>مرتبط</b></h2><a href="/blog/">همه مقاله ها<Icon name="chevron" size={16} /></a></div>
+            <div class="mag-grid">{related.slice(0, 4).map((r, i) => <MagCard post={r.data} index={i} />)}</div>
           </div>
         </section>
       )}
-      <LinkBlock block={x.ifNotSolved} title="اگر این روش ها جواب نداد" />
-      {x.ctaSimilar && (
-        <section class="box box-brand cta-similar">
-          <h2>به مشکل مشابهی برخورده اید؟</h2>
-          <p>عیب یابی در کارگاه ما رایگان است. تماس بگیرید یا سفارش آنلاین ثبت کنید تا کارشناس با شما هماهنگ کند.</p>
-          <div class="hero-cta"><a class="btn btn-white" href={`tel:${site.phone}`}><Icon name="phoneCall" /><span dir="ltr">{site.phoneDisplay}</span></a><button class="btn btn-accent" type="button" data-order-open><Icon name="plus" />ثبت سفارش</button></div>
-        </section>
-      )}
-    </div>
-    <aside class="sidebar" aria-label="ستون کناری">
-      <HelpCard />
-      {toc.filter((t) => t.level === 2).length > 2 && (
-        <nav class="card toc" aria-label="فهرست مطالب">
-          <h2>فهرست مطالب</h2>
-          <ol>{toc.map((t) => <li class={t.level === 3 ? 'lvl3' : undefined}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
-        </nav>
-      )}
-      <nav class="card side-links" aria-label="خدمات تعمیر">
-        <h2>خدمات تعمیر سامسونگ</h2>
-        {services.map((s) => <a href={s.href}><Icon name={s.icon} />{s.label}</a>)}
-      </nav>
-    </aside>
-  </div>
-
-  {related.length > 0 && (
-    <section class="section related-posts" aria-labelledby="rel-title">
-      <div class="wrap">
-        <div class="section-head"><h2 id="rel-title">مقالات مرتبط</h2></div>
-        <div class="grid grid-4">{related.slice(0, 4).map((r) => <PostCard post={r.data} />)}</div>
-      </div>
-    </section>
+    </>
   )}
 </Base>

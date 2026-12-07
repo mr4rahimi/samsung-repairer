@@ -137,3 +137,4 @@ breadcrumb:
 <strong><span><a href="/samsung-repair-in-east/">نمایندگی تعمیرات موبایل سامسونگ در شرق تهران</a></span></strong>
 
 <strong><span><a href="/samsung-repair-in-west-of-tehran/">نمایندگی تعمیرات موبایل سامسونگ در غرب تهران</a></span></strong>
+<p>اگر جی پی اس با این تنظیمات هم موقعیت را پیدا نکرد، آنتن گوشی باید در <a href="/">نمایندگی تعمیرات سامسونگ</a> بررسی شود.</p>
