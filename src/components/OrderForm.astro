@@ -15,7 +15,7 @@ const devices = ['گوشی موبایل', 'تبلت', 'ساعت هوشمند', '
     <div class="field"><label for={`${id}-fn`}>نام</label><input id={`${id}-fn`} name="firstName" autocomplete="given-name" required minlength="2" maxlength="60" /><span class="err"></span></div>
     <div class="field"><label for={`${id}-ln`}>نام خانوادگی</label><input id={`${id}-ln`} name="lastName" autocomplete="family-name" required minlength="2" maxlength="60" /><span class="err"></span></div>
   </div>
-  <div class="field"><label for={`${id}-ph`}>شماره موبایل</label><input id={`${id}-ph`} name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="۰۹۱۲۳۴۵۶۷۸۹" dir="ltr" style="text-align:right" /><span class="err"></span></div>
+  <div class="field"><label for={`${id}-ph`}>شماره موبایل</label><input id={`${id}-ph`} name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="شماره موبایل شما" dir="ltr" style="text-align:right" /><span class="err"></span></div>
   <div class="field-row">
     <div class="field"><label for={`${id}-dt`}>نوع دستگاه</label><select id={`${id}-dt`} name="deviceType">{devices.map((d) => <option>{d}</option>)}</select></div>
     <div class="field"><label for={`${id}-md`}>مدل</label><input id={`${id}-md`} name="model" maxlength="80" placeholder="مثلا Galaxy A54" /></div>

@@ -7,8 +7,6 @@
   "phone": "02191300348",
   "phoneIntl": "+982191300348",
   "phoneDisplay": "۰۲۱ ۹۱۳۰ ۰۳۴۸",
-  "mobile": "09123976114",
-  "mobileDisplay": "۰۹۱۲ ۳۹۷ ۶۱۱۴",
   "email": "info@samsung-repairer.ir",
   "hours": [
     { "days": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"], "label": "شنبه تا چهارشنبه", "opens": "09:00", "closes": "18:30" },
