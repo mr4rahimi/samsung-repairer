@@ -103,7 +103,7 @@ const updated = d.modDate && d.pubDate && d.modDate.slice(0, 10) !== d.pubDate.s
             <article class="prose" id="article-body" set:html={html} />
           </div>
           {d.faq?.length > 0 && <div class="art-card art-pad"><Faq faq={d.faq} /></div>}
-          {x.note && <p class="note-line"><Icon name="pin" size={18} /><span set:html={x.note.html} /></p>}
+          {x.note && <div class="note-line"><Icon name="pin" size={18} /><div set:html={x.note.html} /></div>}
           <LinkBlock block={x.subServices} />
           <LinkBlock block={x.relatedService} variant="brand" />
           <LinkBlock block={x.parentHub} variant="brand" />
@@ -186,7 +186,7 @@ const updated = d.modDate && d.pubDate && d.modDate.slice(0, 10) !== d.pubDate.s
         <div class="main-col">
           <article class="prose" set:html={html} />
           <Faq faq={d.faq} />
-          {x.note && <p class="note-line"><Icon name="pin" size={18} /><span set:html={x.note.html} /></p>}
+          {x.note && <div class="note-line"><Icon name="pin" size={18} /><div set:html={x.note.html} /></div>}
           <LinkBlock block={x.subServices} />
           <LinkBlock block={x.relatedService} variant="brand" />
           <LinkBlock block={x.parentHub} variant="brand" />
