@@ -848,3 +848,5 @@ dialog.sheet::backdrop { background: rgb(15 23 42 / 50%); }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .mcard-img { pointer-events: none; }
 @media (min-width: 1024px) { .to-top { bottom: 24px; } }
+/* قاعده ی شماره تلفن داخل متن (ltr و inline-block) نباید دکمه ی تماس نوار پایین را به هم بریزد */
+.tabbar a[href^="tel:"] { display: flex; direction: rtl; unicode-bidi: normal; font-weight: 700; }
