@@ -39,7 +39,7 @@ const jsonld = graph([
   </section>
   <div class="wrap layout">
     <div class="main-col">
-      <section class="prose"><h2>درباره {p.name}</h2>{p.about.map((t) => <p>{t}</p>)}</section>
+      <section class="prose"><h2>درباره {p.name}</h2>{p.about.map((t) => <p>{t}</p>)}{p.sameAs?.length > 0 && <p>پروفایل ها: {p.sameAs.map((u, i) => <>{i > 0 && '، '}<a href={u} rel="me nofollow noopener" target="_blank">{new URL(u).hostname.replace(/^www\./, '')}</a></>)}</p>}</section>
       {skills.length > 0 && <section><h2 style="font-size:1.15rem;margin-bottom:12px">{isTeam ? 'تخصص ها' : 'حوزه های کاری'}</h2><ul class="skill-list">{skills.map((s) => <li><Icon name="check" size={16} />{s}</li>)}</ul></section>}
       {mine.length > 0 && (
         <section>

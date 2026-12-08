@@ -18,12 +18,20 @@ export async function all() {
   return cache;
 }
 
+/** متن ساده از HTML: موجودیت ها باز می شود (Astro دوباره escape می کند، پس &nbsp; خام نمایش داده نمی شد). */
+const ENT: Record<string, string> = { nbsp: ' ', zwnj: ' ', quot: '"', apos: "'", lt: '<', gt: '>', laquo: '«', raquo: '»', hellip: '…', ndash: '،', mdash: '،' };
+export const decodeEntities = (s: string) => s
+  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+  .replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m)
+  .replace(/&amp;/g, '&');
+
 /** شناسه برای h2/h3 بدون id (برای فهرست مطالب) و بیرون کشیدن فهرست. */
 export function withToc(html: string) {
   const toc: { id: string; text: string; level: number }[] = [];
   let n = 0;
   const out = html.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs, inner) => {
-    const text = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/[\s\u200c]+/g, ' ').trim();
     if (!text) return m;
     let id = (attrs.match(/\sid="([^"]+)"/) || [])[1];
     if (!id) { id = `s-${++n}`; attrs += ` id="${id}"`; }
@@ -35,7 +43,7 @@ export function withToc(html: string) {
 
 /** بلوک‌های HTML قالبی سایت قبلی (extras) → تیتر و متن ساده، تا با طراحی جدید رندر شوند. */
 export function blockParts(html = '') {
-  const pick = (re: RegExp) => (html.match(re) || [])[1]?.replace(/<[^>]+>/g, '').trim() || '';
+  const pick = (re: RegExp) => decodeEntities((html.match(re) || [])[1]?.replace(/<[^>]+>/g, '') || '').trim();
   return {
     eyebrow: pick(/^<span>([\s\S]*?)<\/span>/),
     title: pick(/<h2[^>]*>([\s\S]*?)<\/h2>/),
