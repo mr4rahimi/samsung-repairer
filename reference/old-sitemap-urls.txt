@@ -255,3 +255,4 @@
 /z-flip/
 /galaxi-tab-s-10-5/
 /samsung-company-history/
+/samsung-phone-vibration-not-working/
