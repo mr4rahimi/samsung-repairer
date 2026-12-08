@@ -3,7 +3,7 @@
 import gsc from '../data/gsc-top.json';
 
 const MOBILE = '/samsung-mobile-repairs/';
-const strip = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const strip = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** موضوع صفحه از عنوان و آدرس: گوشی، لوازم خانگی، دستگاه های دیگر. */
 const APPLIANCE = /(یخچال|فریزر|لباسشویی|لباس شویی|ظرفشویی|ظرف شویی|ماکروفر|مایکروویو|تلویزیون|کولر|جارو|گاز|اجاق|لوازم خانگی|refrigerator|washing|dishwasher|microwave|tv|air-conditioner|vacuum|gas-stove|appliance)/i;
@@ -21,22 +21,82 @@ const clicks = new Map((gsc.pages as { path: string; clicks: number }[]).map((p)
 export const clicksOf = (path: string) => clicks.get(path) ?? 0;
 
 // L1: صاحب کلمه انکرش را بگیرد
-const TO_HOME = /^(نمایندگی (رسمی )?(تعمیرات|تعمیر) سامسونگ|مرکز (تخصصی )?تعمیرات سامسونگ|نمایندگی سامسونگ)( در تهران)?$/;
-const TO_CONTACT = /^(لیست نمایندگی (های|ها)|آدرس و تلفن|شماره نمایندگی|شماره تماس نمایندگی)/;
+const TO_HOME = /^(نمایندگی (رسمی )?(تعمیرات|تعمیر) سامسونگ|مرکز (تخصصی )?(تعمیرات|خدمات) سامسونگ|نمایندگی سامسونگ|تعمیرات سامسونگ|تعمیر سامسونگ)( در تهران)?$/;
+// خوشه نمایندگی با نام دستگاه گوشی مال صفحه تعمیر گوشی است (تصمیم مالک ۱۷ آذر ۱۴۰۵)
+const TO_MOBILE = /^(نمایندگی|مرکز) (تعمیرات|تعمیر) (گوشی|موبایل) سامسونگ( در تهران)?$/;
+// سرچ کنسول: گوگل برای «سوکت شارژ» فقط این صفحه را نشان می دهد
+const SOCKET = '/samsung-charging-port-repair-guide/';
+const TO_SOCKET = /^تعمیر سوکت شارژ( گوشی)? سامسونگ$/;
+const TO_CONTACT = /^(لیست نمایندگی (های|ها)|لیست مراکز|فهرست مراکز|آدرس و تلفن|شماره نمایندگی|شماره تماس نمایندگی)/;
 
 // L2: عبارت هایی که لینک متنی به تعمیر گوشی می گیرند (به ترتیب اولویت)
 const L2_PHRASES = ['تعمیر گوشی سامسونگ', 'تعمیرات موبایل سامسونگ', 'تعمیرات گوشی سامسونگ', 'تعمیر موبایل سامسونگ', 'تعمیرکار گوشی سامسونگ'];
 
+const ROTATE: Record<string, string[]> = {
+  [MOBILE]: ['تعمیرات موبایل سامسونگ', 'تعمیر گوشی سامسونگ', 'تعمیرات گوشی سامسونگ', 'تعمیر موبایل سامسونگ'],
+  '/repair-samsung-phone-board/': ['تعمیر برد گوشی سامسونگ', 'تعمیر برد موبایل سامسونگ', 'تعمیرات برد گوشی سامسونگ'],
+};
+
+/** مقصد درست یک لینک داخلی بر اساس انکر (L1)؛ null یعنی دست نخورد. */
+function l1Target(t: string, href: string, path: string): string | null {
+  if (!href.startsWith('/')) return null;
+  let to: string | null = null;
+  if (TO_HOME.test(t)) to = '/';
+  else if (TO_MOBILE.test(t)) to = MOBILE;
+  else if (TO_SOCKET.test(t)) to = SOCKET;
+  else if (TO_CONTACT.test(t)) to = '/contact-us/';
+  return !to || to === href || to === path ? null : to;
+}
+const seedOf = (path: string) => [...path].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const rotated = (href: string, t: string, path: string) => {
+  const v = ROTATE[href];
+  return v && t === v[0] ? v[seedOf(path) % v.length] : t;
+};
+
+/** همان قاعده L1 و چرخش انکر برای بلوک های extras (خدمت مرتبط، شهرها، یادداشت و…).
+ *  لینک تکراری در کارت ها برداشته نمی شود، چون جزو ساختار صفحه اند. */
+export function applyExtrasRules<T>(x: T, path: string): T {
+  const walk = (v: any): any => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (!v || typeof v !== 'object') return v;
+    const o: any = {};
+    for (const [k, val] of Object.entries(v)) o[k] = walk(val);
+    if (typeof o.href === 'string' && typeof o.text === 'string') {
+      const to = l1Target(o.text.trim(), o.href, path);
+      if (to) o.href = to;
+      o.text = rotated(o.href, o.text.trim(), path);
+    }
+    if (typeof o.html === 'string') {
+      o.html = o.html.replace(/<a\s([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m: string, pre: string, href: string, post: string, inner: string) => {
+        const t = strip(inner);
+        const h = l1Target(t, href, path) ?? href;
+        const r = rotated(h, t, path);
+        return h === href && r === t ? m : `<a ${pre}href="${h}"${post}>${r === t ? inner : r}</a>`;
+      });
+    }
+    return o;
+  };
+  return walk(x);
+}
+
 export function applyLinkRules(html: string, path: string, topic: Topic): string {
   // L1
   let out = html.replace(/<a\s([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, pre, href, post, inner) => {
-    if (!href.startsWith('/')) return m;
+    const to = l1Target(strip(inner), href, path);
+    return to ? `<a ${pre}href="${to}"${post}>${inner}</a>` : m;
+  });
+
+  // L6: به تعمیر گوشی و تعمیر برد در هر صفحه فقط یک لینک؛ بقیه متن ساده می شود.
+  // انکر ثابت پرتکرار با عبارت هم معنی چرخانده می شود (بر اساس آدرس صفحه، ثابت در هر بیلد).
+  const seen = new Set<string>();
+  out = out.replace(/<a\s([^>]*?)href="([^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, pre, href, post, inner) => {
+    const v = ROTATE[href];
+    if (!v) return m;
+    if (seen.has(href)) return inner;
+    seen.add(href);
     const t = strip(inner);
-    let to: string | null = null;
-    if (TO_HOME.test(t)) to = '/';
-    else if (TO_CONTACT.test(t)) to = '/contact-us/';
-    if (!to || to === href || to === path) return m;
-    return `<a ${pre}href="${to}"${post}>${inner}</a>`;
+    const r = rotated(href, t, path);
+    return r === t ? m : `<a ${pre}href="${href}"${post}>${r}</a>`;
   });
 
   // L2: فقط مقاله های گوشی، فقط اگر هنوز لینکی به تعمیر گوشی ندارد، فقط یک بار و فقط داخل <p>

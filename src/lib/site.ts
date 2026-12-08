@@ -1,4 +1,5 @@
 import site from '../data/site.json';
+import { applyExtrasRules } from './linkrules';
 import teamData from '../data/team.json';
 
 export { site };
@@ -11,7 +12,7 @@ export const abs = (path: string) => site.url + encodeURI(decodeURI(path));
 const extrasFiles = import.meta.glob('../data/extras/*.json', { eager: true, import: 'default' }) as Record<string, any>;
 export const extrasFor = (path: string) => {
   const slug = path === '/' ? 'index' : path.replace(/^\/|\/$/g, '').replace(/\//g, '__');
-  return extrasFiles[`../data/extras/${slug}.json`] ?? {};
+  return applyExtrasRules(extrasFiles[`../data/extras/${slug}.json`] ?? {}, path);
 };
 
 /** ناوبری اصلی — همان پیوندهای هدر سایت قبلی (گراف لینک داخلی حفظ شود). */
