@@ -1,7 +1,18 @@
 {
- "fetchedAt": "2026-12-07T14:36:23.329Z",
- "updatedAt": "2026-12-07T11:02:39.393Z",
+ "fetchedAt": "2026-12-10T06:27:39.908Z",
+ "updatedAt": "2026-12-09T12:18:24.674Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "Galaxy A35",
+   "part": "باتری",
+   "updatedAt": "2026-12-09T12:18:24.674Z",
+   "prices": {
+    "ORIGINAL": 6500000,
+    "HIGH_COPY": 5000000,
+    "COPY": 3000000
+   }
+  },
   {
    "device": "موبایل",
    "model": "Galaxy A52",
@@ -428,17 +439,6 @@
    "prices": {
     "ORIGINAL": 8500000,
     "HIGH_COPY": 6000000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy A35",
-   "part": "باتری",
-   "updatedAt": "2026-11-28T06:24:09.664Z",
-   "prices": {
-    "ORIGINAL": 6500000,
-    "HIGH_COPY": 5000000,
-    "COPY": 3000000
    }
   },
   {
