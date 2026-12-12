@@ -1,0 +1,14 @@
+{
+  "_note": "صف انتشار خودکار مقالات سامسونگ؛ tools/scheduled_publish.py می خواند. تاریخ میلادی، به وقت تهران، هر دو روز یک مقاله. متن ها از تیم محتوا، بهینه سازی ۲۱ آذر ۱۴۰۵.",
+  "items": [
+    {"date": "2026-12-14", "slug": "samsung-power-button-not-working", "status": "pending"},
+    {"date": "2026-12-16", "slug": "samsung-refrigerator-temperature-setting", "status": "pending"},
+    {"date": "2026-12-18", "slug": "samsung-phone-charging-slowly", "status": "pending"},
+    {"date": "2026-12-20", "slug": "samsung-washing-machine-door-wont-open", "status": "pending"},
+    {"date": "2026-12-22", "slug": "samsung-safe-mode", "status": "pending"},
+    {"date": "2026-12-24", "slug": "reset-samsung-tv", "status": "pending"},
+    {"date": "2026-12-26", "slug": "samsung-screen-turns-off-during-call", "status": "pending"},
+    {"date": "2026-12-28", "slug": "samsung-refrigerator-noise", "status": "pending"},
+    {"date": "2026-12-30", "slug": "samsung-washing-machine-bearing-replacement-cost", "status": "pending"}
+  ]
+}

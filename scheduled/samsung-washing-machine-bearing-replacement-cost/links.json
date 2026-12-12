@@ -1,0 +1,14 @@
+[
+ {
+  "file": "pages/samsung-washing-machine-repair.md",
+  "find": "آب به موتور می رسد و آن وقت هزینه چند برابر می شود.",
+  "pos": "after",
+  "add": " هزینه را به تفکیک ظرفیت در <a href=\"/samsung-washing-machine-bearing-replacement-cost/\">هزینه تعویض بلبرینگ لباسشویی سامسونگ</a> آورده ایم."
+ },
+ {
+  "file": "articles/samsung-washing-machine-door-wont-open.md",
+  "find": "فشار لباس به درب زبانه را خسته می کند.</li>",
+  "pos": "after",
+  "add": "\n<li>اگر هنگام آبگیری صدای غرش می آید، بلبرینگ را جدی بگیرید؛ <a href=\"/samsung-washing-machine-bearing-replacement-cost/\">هزینه تعویض بلبرینگ لباسشویی سامسونگ</a> را ببینید.</li>"
+ }
+]

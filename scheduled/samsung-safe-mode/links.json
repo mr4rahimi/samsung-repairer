@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/samsung-one-ui-update-problems.md",
+  "find": "تا پیام حالت ایمن ظاهر شود.</p>",
+  "pos": "after",
+  "add": "\n<p>روش خروج و پیدا کردن برنامه مقصر را در <a href=\"/samsung-safe-mode/\">سیف مود سامسونگ چیست</a> کامل گفته ایم.</p>"
+ },
+ {
+  "file": "articles/samsung-power-button-not-working.md",
+  "find": "ری استارت خودکار را روشن کنید تا گوشی در ساعتی که مشخص می کنید خودش ری استارت شود.",
+  "pos": "after",
+  "add": " اگر بعد از ری استارت عبارت حالت ایمن پایین صفحه آمد، دکمه کم کردن صدا گیر کرده است؛ <a href=\"/samsung-safe-mode/\">سیف مود سامسونگ</a> را ببینید."
+ }
+]

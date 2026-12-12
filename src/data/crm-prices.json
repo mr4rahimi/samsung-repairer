@@ -1,7 +1,27 @@
 {
- "fetchedAt": "2026-12-10T06:27:39.908Z",
- "updatedAt": "2026-12-09T12:18:24.674Z",
+ "fetchedAt": "2026-12-12T06:57:30.295Z",
+ "updatedAt": "2026-12-10T12:14:09.225Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "Galaxy A23",
+   "part": "ایسی وای فای و بلوتوث",
+   "updatedAt": "2026-12-10T12:14:09.225Z",
+   "prices": {
+    "ORIGINAL": 450000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy A02s",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-10T08:09:52.300Z",
+   "prices": {
+    "ORIGINAL": 5500000,
+    "HIGH_COPY": 4000000,
+    "COPY": 2000000
+   }
+  },
   {
    "device": "موبایل",
    "model": "Galaxy A35",
@@ -375,17 +395,6 @@
    "updatedAt": "2026-11-30T07:20:05.743Z",
    "prices": {
     "ORIGINAL": 9500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy A02s",
-   "part": "ال سی دی",
-   "updatedAt": "2026-11-30T07:19:56.331Z",
-   "prices": {
-    "ORIGINAL": 5500000,
-    "HIGH_COPY": 4000000,
-    "COPY": 2000000
    }
   },
   {

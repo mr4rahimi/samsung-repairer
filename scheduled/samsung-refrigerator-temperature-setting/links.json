@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/samsung-refrigerator-frost.md",
+  "find": "جای خالی را با چند بطری آب پر کنید.</p>",
+  "pos": "after",
+  "add": "\n<p>جدول دمای یخچال و فریزر برای تابستان و زمستان و اثر جای یخچال را در <a href=\"/samsung-refrigerator-temperature-setting/\">تنظیم دمای یخچال سامسونگ در زمستان و تابستان</a> آورده ایم.</p>"
+ },
+ {
+  "file": "articles/samsung-refrigerator-problems.md",
+  "find": "<h2 id=\"sec-3\">یخچال به درستی خنک نمی کند</h2>",
+  "pos": "after",
+  "add": "<p>پیش از هر چیز مطمئن شوید دمای پنل درست تنظیم شده است؛ عدد مناسب هر فصل را در <a href=\"/samsung-refrigerator-temperature-setting/\">تنظیم دمای یخچال سامسونگ</a> ببینید.</p>"
+ }
+]

@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/fix-samsung-accidental-touch-problem.md",
+  "find": "یا صفحه ای است که قبلا تعویض شده. در ادامه هر کدام را بررسی می کنیم.</p>",
+  "pos": "after",
+  "add": "\n<p>همین سنسور صفحه را هنگام تماس خاموش می کند؛ اگر صفحه وسط تماس بی موقع سیاه می شود، <a href=\"/samsung-screen-turns-off-during-call/\">علت خاموش شدن صفحه گوشی سامسونگ هنگام تماس</a> را ببینید.</p>"
+ },
+ {
+  "file": "articles/emergency-call-problem.md",
+  "find": "همراه با مسیر دقیق منوها در گوشی های گلکسی.</p>",
+  "pos": "after",
+  "add": "\n<p>اگر مشکل شما خاموش شدن صفحه یا قطع شدن تماس معمولی است، <a href=\"/samsung-screen-turns-off-during-call/\">خاموش شدن صفحه گوشی سامسونگ هنگام تماس</a> را بخوانید.</p>"
+ }
+]

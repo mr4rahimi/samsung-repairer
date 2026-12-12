@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/de-error-on-samsung-washing-machine.md",
+  "find": "خرابی این قفل می تواند منجر به نمایش خطای DE شود.<br>",
+  "pos": "after",
+  "add": "اگر مشکل شما برعکس است و درب بعد از شست وشو باز نمی شود، <a href=\"/samsung-washing-machine-door-wont-open/\">درب لباسشویی سامسونگ باز نمیشود</a> را ببینید.<br>"
+ },
+ {
+  "file": "articles/samsung-washing-machine-not-draining.md",
+  "find": "درب دیگ را هم به زور باز نکنید.</p>",
+  "pos": "after",
+  "add": "\n<p>روش باز کردن قفل درب بعد از تخلیه را در <a href=\"/samsung-washing-machine-door-wont-open/\">درب لباسشویی سامسونگ باز نمیشود</a> گفته ایم.</p>"
+ }
+]

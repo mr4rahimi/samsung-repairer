@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/samsung-hard-reset.md",
+  "find": "دکمه زیاد کردن صدا را بزنید و رها کنید؛ منوی Recovery باز می شود.</p>",
+  "pos": "after",
+  "add": "\n<p>اگر دکمه پاور گوشی شما کار نمی کند و نمی توانید این ترکیب ها را بزنید، روش های جایگزین را در <a href=\"/samsung-power-button-not-working/\">دکمه پاور گوشی سامسونگ خراب شده</a> ببینید.</p>"
+ },
+ {
+  "file": "articles/reasons-why-a-samsung-phone-suddenly-turns-off-and-wont-turn-on.md",
+  "find": "در ادامه به طور کامل به دلایل اصلی خاموش شدن ناگهانی گوشی سامسونگ می پردازیم.</p>",
+  "pos": "after",
+  "add": "\n<p>اگر گوشی با وصل شدن به شارژر علامت شارژ نشان می دهد ولی با دکمه روشن نمی شود، احتمال خرابی خود دکمه را هم در نظر بگیرید؛ <a href=\"/samsung-power-button-not-working/\">دکمه پاور گوشی سامسونگ خراب شده</a> را ببینید.</p>"
+ }
+]

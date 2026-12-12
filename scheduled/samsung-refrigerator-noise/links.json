@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/samsung-refrigerator-problems.md",
+  "find": "صدای غیرمعمول از یخچال می تواند نشان دهنده مشکلی در موتور، فن یا قطعات دیگر باشد.<br>",
+  "pos": "after",
+  "add": "برای اینکه بدانید کدام صدا طبیعی است و کدام نه، <a href=\"/samsung-refrigerator-noise/\">علت صدای یخچال سامسونگ</a> را ببینید.<br>"
+ },
+ {
+  "file": "articles/samsung-refrigerator-temperature-setting.md",
+  "find": "تا هوای گرم کندانسور بیرون برود.",
+  "pos": "after",
+  "add": " چسبیدن یخچال به دیوار صدای آن را هم بیشتر می کند؛ <a href=\"/samsung-refrigerator-noise/\">علت صدای یخچال سامسونگ</a> را ببینید."
+ }
+]

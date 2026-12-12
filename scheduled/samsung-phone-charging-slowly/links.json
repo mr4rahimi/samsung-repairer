@@ -1,0 +1,14 @@
+[
+ {
+  "file": "articles/samsung-charging-port-repair-guide.md",
+  "find": "همین باعث می شود شارژ خیلی کند شود یا اصلا شروع نشود.</p>",
+  "pos": "after",
+  "add": "\n<p>اگر گوشی شارژ می شود ولی کند، علت های دیگری مثل خاموش بودن شارژ سریع و حالت محافظت باتری را در <a href=\"/samsung-phone-charging-slowly/\">علت دیر شارژ شدن گوشی سامسونگ</a> گفته ایم.</p>"
+ },
+ {
+  "file": "articles/samsung-battery-health-check.md",
+  "find": "کم کم عصر به شارژر نیاز پیدا می کند.</p>",
+  "pos": "after",
+  "add": "\n<p>اگر علاوه بر کم شدن ظرفیت، گوشی دیر هم شارژ می شود، <a href=\"/samsung-phone-charging-slowly/\">علت دیر شارژ شدن گوشی سامسونگ</a> را ببینید.</p>"
+ }
+]
