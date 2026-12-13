@@ -1,14 +1,36 @@
 {
- "fetchedAt": "2026-12-12T06:57:30.295Z",
- "updatedAt": "2026-12-10T12:14:09.225Z",
+ "fetchedAt": "2026-12-13T07:59:04.408Z",
+ "updatedAt": "2026-12-13T07:15:40.031Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "Note 20 U",
+   "part": "باتری",
+   "updatedAt": "2026-12-13T07:15:40.031Z",
+   "prices": {
+    "ORIGINAL": 6790000,
+    "HIGH_COPY": 5000000,
+    "COPY": 3000000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "A54",
+   "part": "باتری",
+   "updatedAt": "2026-12-12T08:19:38.623Z",
+   "prices": {
+    "ORIGINAL": 7000000,
+    "HIGH_COPY": 5200000,
+    "COPY": 3500000
+   }
+  },
   {
    "device": "موبایل",
    "model": "Galaxy A23",
    "part": "ایسی وای فای و بلوتوث",
-   "updatedAt": "2026-12-10T12:14:09.225Z",
+   "updatedAt": "2026-12-12T07:09:55.077Z",
    "prices": {
-    "ORIGINAL": 450000
+    "ORIGINAL": 3500000
    }
   },
   {
@@ -139,17 +161,6 @@
     "ORIGINAL": 19500000,
     "HIGH_COPY": 13000000,
     "COPY": 3500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Note 20 U",
-   "part": "باتری",
-   "updatedAt": "2026-12-06T10:36:40.712Z",
-   "prices": {
-    "ORIGINAL": 8500000,
-    "HIGH_COPY": 5000000,
-    "COPY": 3000000
    }
   },
   {
@@ -836,17 +847,6 @@
     "ORIGINAL": 4800000,
     "HIGH_COPY": 3000000,
     "COPY": 2000000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "A54",
-   "part": "باتری",
-   "updatedAt": "2026-11-10T06:25:24.808Z",
-   "prices": {
-    "ORIGINAL": 7000000,
-    "HIGH_COPY": 5200000,
-    "COPY": 3500000
    }
   },
   {

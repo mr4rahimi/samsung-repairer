@@ -199,7 +199,6 @@
 /samsung-reverse-charging/
 /samsung-s23-phone-repair/
 /samsung-s24fe/
-/samsung-s25/
 /samsung-secret-codes/
 /samsung-self-repair-and-genuine-parts/
 /samsung-smart-switch/
@@ -268,7 +267,6 @@
 /why-does-my-samsung-tablet-not-turn-on/
 /why-doesnt-the-samsung-phone-turn-on-after-the-update/
 /why-is-your-samsung-washing-machine-leaking/
-/z-flip/
 /انواع-سری-های-گوشی-سامسونگ/
 /اینترنت-گوشی-سامسونگ-وصل-است-ولی-کار-نم/
 /حل-مشکل-کارنکردن-سنسور-اثرانگشت-گوشی-س/
