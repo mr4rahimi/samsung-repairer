@@ -256,3 +256,4 @@
 /samsung-phone-vibration-not-working/
 /samsung-power-button-not-working/
 /samsung-refrigerator-temperature-setting/
+/samsung-phone-charging-slowly/
