@@ -9,7 +9,9 @@ const CHANGED = new Set(['/', '/contact-us/', '/samsung-mobile-repairs/', '/sams
   // صف هفتگی UPDATE-QUEUE، بازنویسی آگاهانه ۲۲ آذر ۱۴۰۵ (H1 همان، عنوان با تایید مالک)
   '/samsung-microwave-problems/', '/why-are-samsung-phones-popular-in-iran/', '/samsung-galaxy-s25/', '/reasons-why-a-samsung-phone-suddenly-turns-off-and-wont-turn-on/', '/why-doesnt-the-samsung-phone-turn-on-after-the-update/', '/shadow-falling-on-samsung-phone-screen/', '/fix-error-screen-overlay-detectedon-samsung/', '/increase-the-speed-of-the-samsung-phone/', '/solving-the-flashing-problem-of-the-samsung-phone-screen/', '/bluetooth-problems-in-samsung-phones/',
   // ۲۸ آذر ۱۴۰۵: توضیح متا با تایید مالک
-  '/samsung-charso-dealership/']);
+  '/samsung-charso-dealership/',
+  // صف هفتگی UPDATE-QUEUE، بازنویسی آگاهانه ۲۹ آذر ۱۴۰۵ (H1 همان)
+  '/are-samsung-foldable-phones-worth-buying/', '/clear-cache-of-samsung-phone/', '/hide-apps-on-samsung/', '/how-to-connect-samsung-phone-to-tv/', '/not-installing-the-program-on-the-samsung-phone/', '/review-and-how-to-use-artificial-intelligence-capabilities-of-galaxy-ai/', '/samsung-bixby-assistant/', '/samsung-smartwatch/', '/sim-card-not-recognized-in-samsung-phone/', '/what-is-the-best-samsung-gaming-phone/']);
 // نسخه‌ی old-site تازه‌تر از خزش مرجع است (docs/14 §۱۴.۱۰ فاز ۰): مرجع این صفحه خود old-site است
 const NEWER_IN_SOURCE = new Set(['/problem-logging-into-samsung-account/']);
 // تیترهای قالب قدیم که در قالب تازه با بلوک دیگری جایگزین شده‌اند
