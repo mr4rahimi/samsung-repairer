@@ -258,3 +258,4 @@
 /samsung-refrigerator-temperature-setting/
 /samsung-phone-charging-slowly/
 /samsung-washing-machine-door-wont-open/
+/samsung-safe-mode/
