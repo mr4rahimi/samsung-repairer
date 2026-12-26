@@ -1,7 +1,29 @@
 {
- "fetchedAt": "2026-12-26T07:59:56.949Z",
- "updatedAt": "2026-12-26T06:32:19.587Z",
+ "fetchedAt": "2026-12-26T12:16:05.595Z",
+ "updatedAt": "2026-12-26T08:50:08.973Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "S21 Ultra",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-26T08:50:08.973Z",
+   "prices": {
+    "ORIGINAL": 68000000,
+    "HIGH_COPY": 45000000,
+    "COPY": 14500000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy S21 FE 5G",
+   "part": "باتری",
+   "updatedAt": "2026-12-26T08:49:25.266Z",
+   "prices": {
+    "ORIGINAL": 6500000,
+    "HIGH_COPY": 5000000,
+    "COPY": 3000000
+   }
+  },
   {
    "device": "موبایل",
    "model": "Galaxy S24 Ultra",
@@ -483,17 +505,6 @@
   },
   {
    "device": "موبایل",
-   "model": "Galaxy S21 FE 5G",
-   "part": "باتری",
-   "updatedAt": "2026-12-14T09:13:37.361Z",
-   "prices": {
-    "ORIGINAL": 6500000,
-    "HIGH_COPY": 5000000,
-    "COPY": 3000000
-   }
-  },
-  {
-   "device": "موبایل",
    "model": "Galaxy S20 FE 5G",
    "part": "ال سی دی",
    "updatedAt": "2026-12-14T08:44:03.582Z",
@@ -785,17 +796,6 @@
     "ORIGINAL": 4080000,
     "HIGH_COPY": 3000000,
     "COPY": 1500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "S21 Ultra",
-   "part": "ال سی دی",
-   "updatedAt": "2026-11-25T10:56:00.201Z",
-   "prices": {
-    "ORIGINAL": 68000000,
-    "HIGH_COPY": 45000000,
-    "COPY": 14500000
    }
   },
   {
