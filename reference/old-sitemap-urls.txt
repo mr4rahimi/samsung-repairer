@@ -260,3 +260,4 @@
 /samsung-washing-machine-door-wont-open/
 /samsung-safe-mode/
 /reset-samsung-tv/
+/samsung-screen-turns-off-during-call/

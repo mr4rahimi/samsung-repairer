@@ -1,7 +1,29 @@
 {
- "fetchedAt": "2026-12-24T07:52:30.562Z",
- "updatedAt": "2026-12-22T08:05:02.572Z",
+ "fetchedAt": "2026-12-26T06:50:03.300Z",
+ "updatedAt": "2026-12-26T06:32:19.587Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "Galaxy S24 Ultra",
+   "part": "باتری",
+   "updatedAt": "2026-12-26T06:32:19.587Z",
+   "prices": {
+    "ORIGINAL": 12500000,
+    "HIGH_COPY": 9500000,
+    "COPY": 3500000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy S20 FE",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-26T06:06:51.060Z",
+   "prices": {
+    "ORIGINAL": 20000000,
+    "HIGH_COPY": 12500000,
+    "COPY": 3000000
+   }
+  },
   {
    "device": "موبایل",
    "model": "Galaxy S25 Ultra",
@@ -1030,17 +1052,6 @@
     "ORIGINAL": 4500000,
     "HIGH_COPY": 3000000,
     "COPY": 1500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy S24 Ultra",
-   "part": "باتری",
-   "updatedAt": "2026-11-07T07:53:25.551Z",
-   "prices": {
-    "ORIGINAL": 14000000,
-    "HIGH_COPY": 9500000,
-    "COPY": 3500000
    }
   },
   {
