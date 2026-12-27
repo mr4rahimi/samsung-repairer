@@ -1,7 +1,104 @@
 {
- "fetchedAt": "2026-12-26T15:10:37.625Z",
- "updatedAt": "2026-12-26T08:50:08.973Z",
+ "fetchedAt": "2026-12-27T11:26:45.604Z",
+ "updatedAt": "2026-12-27T09:07:28.284Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "Galaxy A24",
+   "part": "باتری",
+   "updatedAt": "2026-12-27T09:07:28.284Z",
+   "prices": {
+    "ORIGINAL": 6000000,
+    "HIGH_COPY": 4000000,
+    "COPY": 2800000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "S 25 Ultra",
+   "part": "باتری",
+   "updatedAt": "2026-12-27T07:58:21.973Z",
+   "prices": {
+    "ORIGINAL": 14500000,
+    "HIGH_COPY": 6500000,
+    "COPY": 4000000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "S 25 Ultra",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-27T07:43:58.761Z",
+   "prices": {
+    "ORIGINAL": 75000000,
+    "HIGH_COPY": 58000000,
+    "COPY": 20000000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy A30",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-27T07:26:22.292Z",
+   "prices": {
+    "ORIGINAL": 18500000,
+    "HIGH_COPY": 9000000,
+    "COPY": 4000000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy A73 5G",
+   "part": "باتری",
+   "updatedAt": "2026-12-27T07:02:44.035Z",
+   "prices": {
+    "ORIGINAL": 6000000,
+    "HIGH_COPY": 4500000,
+    "COPY": 3000000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy S23 Ultra",
+   "part": "باتری",
+   "updatedAt": "2026-12-27T06:59:06.108Z",
+   "prices": {
+    "ORIGINAL": 11500000,
+    "HIGH_COPY": 7000000,
+    "COPY": 3000000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "S24 5G",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-26T21:53:52.224Z",
+   "prices": {
+    "ORIGINAL": 40000000,
+    "HIGH_COPY": 32200000,
+    "COPY": 16300000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy S21 FE",
+   "part": "باتری",
+   "updatedAt": "2026-12-26T21:52:03.439Z",
+   "prices": {
+    "ORIGINAL": 6000000,
+    "HIGH_COPY": 4700000,
+    "COPY": 2500000
+   }
+  },
+  {
+   "device": "تبلت",
+   "model": "Galaxy Tab S3",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-26T21:50:55.970Z",
+   "prices": {
+    "ORIGINAL": 19500000
+   }
+  },
   {
    "device": "موبایل",
    "model": "S21 Ultra",
@@ -164,28 +261,6 @@
    "prices": {
     "ORIGINAL": 8500000,
     "HIGH_COPY": 6000000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy A30",
-   "part": "ال سی دی",
-   "updatedAt": "2026-12-22T07:21:14.910Z",
-   "prices": {
-    "ORIGINAL": 17500000,
-    "HIGH_COPY": 9000000,
-    "COPY": 4000000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "S 25 Ultra",
-   "part": "ال سی دی",
-   "updatedAt": "2026-12-22T07:21:14.864Z",
-   "prices": {
-    "ORIGINAL": 75000000,
-    "HIGH_COPY": 58000000,
-    "COPY": 20000000
    }
   },
   {
@@ -465,17 +540,6 @@
   },
   {
    "device": "موبایل",
-   "model": "Galaxy A73 5G",
-   "part": "باتری",
-   "updatedAt": "2026-12-17T07:02:30.041Z",
-   "prices": {
-    "ORIGINAL": 6000000,
-    "HIGH_COPY": 4500000,
-    "COPY": 3000000
-   }
-  },
-  {
-   "device": "موبایل",
    "model": "Galaxy A22",
    "part": "فینگر",
    "updatedAt": "2026-12-17T06:59:07.601Z",
@@ -490,17 +554,6 @@
    "updatedAt": "2026-12-16T06:27:49.817Z",
    "prices": {
     "ORIGINAL": 2500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy S23 Ultra",
-   "part": "باتری",
-   "updatedAt": "2026-12-14T10:27:38.677Z",
-   "prices": {
-    "ORIGINAL": 11500000,
-    "HIGH_COPY": 7000000,
-    "COPY": 3000000
    }
   },
   {
@@ -1455,17 +1508,6 @@
   },
   {
    "device": "موبایل",
-   "model": "Galaxy A24",
-   "part": "باتری",
-   "updatedAt": "2026-09-16T15:26:05.438Z",
-   "prices": {
-    "ORIGINAL": 6000000,
-    "HIGH_COPY": 3000000,
-    "COPY": 2800000
-   }
-  },
-  {
-   "device": "موبایل",
    "model": "Galaxy A30",
    "part": "باتری",
    "updatedAt": "2026-09-16T15:22:26.241Z",
@@ -1681,17 +1723,6 @@
     "ORIGINAL": 4000000,
     "HIGH_COPY": 3000000,
     "COPY": 1500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy S21 FE",
-   "part": "باتری",
-   "updatedAt": "2026-09-16T10:44:24.602Z",
-   "prices": {
-    "ORIGINAL": 5870000,
-    "HIGH_COPY": 2400000,
-    "COPY": 1700000
    }
   },
   {
@@ -2514,17 +2545,6 @@
     "ORIGINAL": 3980000,
     "HIGH_COPY": 2700000,
     "COPY": 1500000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "S24 5G",
-   "part": "ال سی دی",
-   "updatedAt": "2026-07-14T13:02:09.394Z",
-   "prices": {
-    "ORIGINAL": 21800000,
-    "HIGH_COPY": 19380000,
-    "COPY": 16300000
    }
   },
   {
