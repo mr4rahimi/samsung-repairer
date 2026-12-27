@@ -50,25 +50,25 @@ faq:
 <h2 id="sec-1">جدول قیمت ال سی دی تبلت سامسونگ</h2>
 <figure>
 <table>
-<caption>قیمت خود قطعه بدون اجرت، از کپی تا اورجینال؛ بازه بازار در آذر ۱۴۰۵ و در ردیف های مشخص شده، قیمت سامانه خرید مرکز در ۶ دی ۱۴۰۵</caption>
+<caption>قیمت خود قطعه بدون اجرت، از کپی تا اورجینال؛ ردیف های «قیمت ما» از سامانه خرید مرکز در ۶ دی ۱۴۰۵ و بقیه بازه بازار در آذر ۱۴۰۵</caption>
 <thead><tr><th>نوع کار</th><th>بازه هزینه</th><th>شامل</th></tr></thead>
 <tbody>
-<tr><td>Galaxy Tab A 8 اینچ (T290 و T295)</td><td>۱٫۵ تا ۵٫۷۵ میلیون تومان</td><td>فقط قطعه، قیمت سامانه ما در دی ۱۴۰۵</td></tr>
-<tr><td>Galaxy Tab A7 Lite (T220 و T225)</td><td>۶ تا ۸٫۵ میلیون تومان</td><td>فقط قطعه، قیمت سامانه ما در دی ۱۴۰۵</td></tr>
-<tr><td>Galaxy Tab A7 (T500 و T505)</td><td>۵٫۵ تا ۶٫۲۹ میلیون تومان</td><td>فقط قطعه، قیمت سامانه ما در دی ۱۴۰۵</td></tr>
+<tr><td>Galaxy Tab A 8 اینچ (T290 و T295)</td><td>۱٫۵ تا ۵٫۷۵ میلیون تومان (قیمت ما)</td><td>فقط قطعه</td></tr>
+<tr><td>Galaxy Tab A7 Lite (T220 و T225)</td><td>۶ تا ۸٫۵ میلیون تومان (قیمت ما)</td><td>فقط قطعه</td></tr>
+<tr><td>Galaxy Tab A7 (T500 و T505)</td><td>۵٫۵ تا ۶٫۲۹ میلیون تومان (قیمت ما)</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab A8 (X200 و X205)</td><td>۶٫۷ تا ۸٫۲ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab A9 (X110 و X115)</td><td>۴٫۱ تا ۹٫۸ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab A9 Plus (X210 و X216)</td><td>۵٫۶ تا ۱۶٫۷ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S6 Lite (P610 و P615)</td><td>۱۰٫۳ تا ۱۸٫۲ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S7 FE</td><td>۱۳٫۷ تا ۱۶٫۲ میلیون تومان</td><td>فقط قطعه</td></tr>
-<tr><td>Galaxy Tab S7 (۱۱ اینچ)</td><td>۸٫۵ تا ۱۶٫۵ میلیون تومان</td><td>فقط قطعه، قیمت سامانه ما در دی ۱۴۰۵</td></tr>
+<tr><td>Galaxy Tab S7 (۱۱ اینچ)</td><td>۸٫۵ تا ۱۶٫۵ میلیون تومان (قیمت ما)</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S8 (X700 و X706)</td><td>۱۰٫۶ تا ۲۶٫۵ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S9 FE (X510)</td><td>۱۶٫۷ تا ۲۷٫۷ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S5e، پنل AMOLED</td><td>۵۲٫۸ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S6 (T860)، پنل AMOLED</td><td>۶۰٫۷ تا ۶۸٫۲ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S9 (X710 و X716)، پنل AMOLED</td><td>۸۶٫۹ تا ۱۲۱٫۹ میلیون تومان</td><td>فقط قطعه</td></tr>
 <tr><td>Galaxy Tab S9 Ultra (X910)، پنل AMOLED</td><td>۶۷٫۱ تا ۹۴٫۶ میلیون تومان</td><td>فقط قطعه</td></tr>
-<tr><td>Galaxy Tab S8 Ultra، پنل AMOLED</td><td>۵۶٫۹ میلیون تومان</td><td>فقط قطعه، قیمت سامانه ما در دی ۱۴۰۵</td></tr>
+<tr><td>Galaxy Tab S8 Ultra، پنل AMOLED</td><td>۵۶٫۹ میلیون تومان (قیمت ما، اورجینال)</td><td>فقط قطعه</td></tr>
 </tbody>
 </table>
 </figure>
