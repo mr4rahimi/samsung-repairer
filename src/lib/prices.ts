@@ -60,9 +60,12 @@ export const offerCatalog = (name: string, list: Group[] = groups) => ({
 
 /** پیدا کردن ردیف قیمت با نام ناهمگون مدل در کاتالوگ CRM («Galaxy A53 5G»، «A53»، «S 25 Ultra»). */
 const mkey = (m: string) => m.toLowerCase().replace(/galaxy|samsung|\(.*?\)|[45]g/g, '').replace(/\bu\b/, 'ultra').replace(/plus/, '+').replace(/[\s_-]+/g, '');
+/** نسخه 4G و 5G این مدل ها دو گوشی جدا با قطعه جدا هستند؛ برای بقیه مدل ها تازه ترین قیمت ثبت شده ملاک است. */
+const SPLIT_5G = new Set(['a22', 'a32', 'a52', 's20fe']);
+const is5g = (m: string) => /5g/i.test(m);
 export const findRow = (model: string, part: string, device = 'موبایل') => {
   const k = mkey(model);
-  return rows.filter((r) => r.device === device && r.part === part && mkey(r.model) === k).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
+  return rows.filter((r) => r.device === device && r.part === part && mkey(r.model) === k && (!SPLIT_5G.has(k) || is5g(r.model) === is5g(model))).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
 };
 /** بازه قیمت یک قطعه در یک کیفیت؛ ۵٪ دو سر کنار گذاشته می شود تا یک خطای ورود داده (مثلا باتری ۴۵ میلیونی) متن صفحه را خراب نکند. */
 export const lowHigh = (part: string, device = 'موبایل', grade = 'ORIGINAL') => {

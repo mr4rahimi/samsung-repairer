@@ -14,7 +14,7 @@ badges:
   - قطعات اصلی
   - ضمانت کتبی ۶ ماهه قطعه اورجینال
   - تعمیر فوری
-lastmod: '2026-12-05T09:07:35.541Z'
+lastmod: '2026-12-27T11:50:00.000Z'
 breadcrumb:
   - name: خانه
     href: /
@@ -56,7 +56,7 @@ faq:
 <thead><tr><th>مدل</th><th>اورجینال</th><th>های کپی</th><th>کپی</th></tr></thead>
 <tbody>
 <tr><td>Galaxy Tab A7</td><td>۱۲٬۵۰۰٬۰۰۰ تومان</td><td>۸٬۰۰۰٬۰۰۰ تومان</td><td>استعلام</td></tr>
-<tr><td>Galaxy Tab A8</td><td>۸٬۵۰۰٬۰۰۰ تومان</td><td>استعلام</td><td>استعلام</td></tr>
+<tr><td>Galaxy Tab A8</td><td>۴٬۵۰۰٬۰۰۰ تومان</td><td>استعلام</td><td>استعلام</td></tr>
 </tbody>
 </table>
 </figure>
