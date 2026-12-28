@@ -1,7 +1,37 @@
 {
- "fetchedAt": "2026-12-27T11:46:44.383Z",
- "updatedAt": "2026-12-27T09:07:28.284Z",
+ "fetchedAt": "2026-12-28T06:50:04.235Z",
+ "updatedAt": "2026-12-28T06:20:32.043Z",
  "rows": [
+  {
+   "device": "موبایل",
+   "model": "Galaxy S23 Ultra",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-22T07:44:05.105Z",
+   "prices": {
+    "ORIGINAL": 70000000,
+    "HIGH_COPY": 55000000,
+    "COPY": 9500000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Galaxy A30s",
+   "part": "سوکت شارژ",
+   "updatedAt": "2026-08-22T09:02:52.770Z",
+   "prices": {
+    "ORIGINAL": 1400000
+   }
+  },
+  {
+   "device": "موبایل",
+   "model": "Z Filip 6",
+   "part": "ال سی دی",
+   "updatedAt": "2026-12-28T06:20:32.043Z",
+   "prices": {
+    "ORIGINAL": 92790000,
+    "HIGH_COPY": 90000000
+   }
+  },
   {
    "device": "موبایل",
    "model": "Galaxy A24",
@@ -163,17 +193,6 @@
     "ORIGINAL": 6000000,
     "HIGH_COPY": 4000000,
     "COPY": 2000000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy S23 Ultra",
-   "part": "ال سی دی",
-   "updatedAt": "2026-12-22T07:44:05.105Z",
-   "prices": {
-    "ORIGINAL": 70000000,
-    "HIGH_COPY": 55000000,
-    "COPY": 9500000
    }
   },
   {
@@ -347,16 +366,6 @@
    "prices": {
     "ORIGINAL": 88000000,
     "HIGH_COPY": 75000000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Z Filip 6",
-   "part": "ال سی دی",
-   "updatedAt": "2026-12-22T07:21:14.490Z",
-   "prices": {
-    "ORIGINAL": 105000000,
-    "HIGH_COPY": 90000000
    }
   },
   {
@@ -2088,15 +2097,6 @@
    "prices": {
     "ORIGINAL": 1800000,
     "HIGH_COPY": 1100000
-   }
-  },
-  {
-   "device": "موبایل",
-   "model": "Galaxy A30s",
-   "part": "سوکت شارژ",
-   "updatedAt": "2026-08-22T09:02:52.770Z",
-   "prices": {
-    "ORIGINAL": 1400000
    }
   },
   {
