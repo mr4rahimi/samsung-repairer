@@ -5,7 +5,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const DIST = 'dist';
-const CHANGED = new Set(['/', '/contact-us/', '/samsung-mobile-repairs/', '/samsung-repair-prices/',
+const CHANGED = new Set([
+  // ۸ دی ۱۴۰۵: زمان تعویض باتری و ال سی دی به دستور مالک (H1 همان)
+  '/samsung-lcd-replacement/', '/samsung-phone-battery-replacement/', '/samsung-repair-aladdin/',
+  '/', '/contact-us/', '/samsung-mobile-repairs/', '/samsung-repair-prices/',
   // صف هفتگی UPDATE-QUEUE، بازنویسی آگاهانه ۲۲ آذر ۱۴۰۵ (H1 همان، عنوان با تایید مالک)
   '/samsung-microwave-problems/', '/why-are-samsung-phones-popular-in-iran/', '/samsung-galaxy-s25/', '/reasons-why-a-samsung-phone-suddenly-turns-off-and-wont-turn-on/', '/why-doesnt-the-samsung-phone-turn-on-after-the-update/', '/shadow-falling-on-samsung-phone-screen/', '/fix-error-screen-overlay-detectedon-samsung/', '/increase-the-speed-of-the-samsung-phone/', '/solving-the-flashing-problem-of-the-samsung-phone-screen/', '/bluetooth-problems-in-samsung-phones/',
   // ۵ دی ۱۴۰۵: بازنویسی برای نیت «نمایندگی در شمال تهران» (H1 همان)

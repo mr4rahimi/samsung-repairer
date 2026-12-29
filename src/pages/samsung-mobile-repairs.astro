@@ -50,8 +50,8 @@ const p = (m: string, part: string) => findRow(m, part)?.prices.ORIGINAL;
 // ایرادها ← صفحه اختصاصی؛ عدد = تماس هایی که درباره همین قطعه بوده (تحلیل تماس CRM)
 const callPart = (label: string) => S.calls.parts.find((c) => c.label === label)?.n ?? 0;
 const issues = [
-  { icon: 'phone', title: 'شکستن یا خط افتادن صفحه', text: 'تعویض ال سی دی و تاچ، معمولا همان روز', href: '/samsung-lcd-replacement/', meta: `${n(callPart('ال سی دی'))} تماس درباره ال سی دی` },
-  { icon: 'battery', title: 'باتری ضعیف یا باد کرده', text: 'تعویض باتری اورجینال در چند ساعت', href: '/samsung-phone-battery-replacement/', meta: `${n(callPart('باتری'))} تماس درباره باتری` },
+  { icon: 'phone', title: 'شکستن یا خط افتادن صفحه', text: 'تعویض ال سی دی و تاچ، حداکثر تا ۲ ساعت', href: '/samsung-lcd-replacement/', meta: `${n(callPart('ال سی دی'))} تماس درباره ال سی دی` },
+  { icon: 'battery', title: 'باتری ضعیف یا باد کرده', text: 'تعویض باتری اورجینال، حداکثر تا ۲ ساعت', href: '/samsung-phone-battery-replacement/', meta: `${n(callPart('باتری'))} تماس درباره باتری` },
   { icon: 'cpu', title: 'خاموشی و ایراد برد', text: 'عیب یابی زیر میکروسکوپ و تعمیر برد', href: '/repair-samsung-phone-board/', meta: `${n(callPart('برد'))} تماس درباره برد` },
   { icon: 'plug', title: 'شارژ نشدن', text: 'سوکت، برد شارژ یا آی سی شارژ', href: '/samsung-phone-charging-socket/', meta: 'پرتکرار در سری A' },
   { icon: 'shield', title: 'درب پشت و قاب', text: 'تعویض درب پشت اورجینال و فریم', href: '/samsung-phone-back-cover-replacement/', meta: `${n(callPart('درب پشت'))} تماس درباره درب پشت` },
@@ -65,7 +65,7 @@ const dynFaq = [
   { q: 'هزینه تعمیر گوشی سامسونگ چقدر است؟',
     a: `به ایراد و مدل بستگی دارد. طبق قیمت روز سامانه ما (${priceDate})، ال سی دی اورجینال گلکسی A51 ${priceText(p('Galaxy A51', 'ال سی دی'))}، A55 ${priceText(p('Galaxy A55', 'ال سی دی'))} و S23 Ultra ${priceText(p('Galaxy S23 Ultra', 'ال سی دی'))} است. باتری اورجینال بیشتر مدل های سری A بین ${priceText(p('Galaxy A51', 'باتری'))} تا ${priceText(p('Galaxy A55', 'باتری'))} است. اجرت جدا و پیش از شروع کار گفته می شود و عیب یابی رایگان است.` },
   { q: 'تعمیر گوشی سامسونگ چقدر طول می کشد؟',
-    a: `در گوشی هایی که زمان تحویلشان در سامانه ثبت شده، نیمی از گوشی ها در کمتر از ${faDigits(S.turnaround.medianDays.toFixed(1)).replace('.', '٫')} روز تحویل شده اند و ${within24} در کمتر از ۲۴ ساعت. تعویض باتری معمولا چند ساعت، تعویض ال سی دی حدود یک روز و تعمیر برد چند روز طول می کشد. این عددها از پذیرش تا تحویل به مشتری است، یعنی زمانی که مشتری برای گرفتن گوشی می آید هم حساب شده است.` },
+    a: `در گوشی هایی که زمان تحویلشان در سامانه ثبت شده، نیمی از گوشی ها در کمتر از ${faDigits(S.turnaround.medianDays.toFixed(1)).replace('.', '٫')} روز تحویل شده اند و ${within24} در کمتر از ۲۴ ساعت. تعویض باتری و ال سی دی، با قطعه موجود، حداکثر تا ۲ ساعت و تعمیر برد چند روز طول می کشد. عددهای سامانه از پذیرش تا تحویل به مشتری است، یعنی زمانی که مشتری برای گرفتن گوشی می آید هم حساب شده است.` },
   { q: 'قیمت تعویض ال سی دی گوشی سامسونگ چقدر است؟',
     a: `بیشترین سوال تماس های ما همین است. ال سی دی اورجینال گوشی های سامسونگ در لیست امروز ما از ${lcdRange ? toman(lcdRange.low) : 'استعلام'} تا ${lcdRange ? toman(lcdRange.high) : 'استعلام'} است؛ سری A ارزان تر و سری S Ultra و تاشوها گران ترند. جدول همین صفحه قیمت مدل های پرمراجعه را نشان می دهد و قیمت همه مدل ها در لیست قیمت تعمیرات آمده است.` },
 ];
@@ -178,10 +178,10 @@ spatialCoverage: { '@type': 'Place', name: 'تهران' },
 
   <section class="section" aria-labelledby="time-title">
     <div class="wrap">
-      <div class="section-head"><div><h2 id="time-title">تعمیر گوشی سامسونگ واقعا چقدر طول می کشد؟</h2><p>میانه زمان از پذیرش تا تحویل به مشتری، از روی گوشی هایی که زمان تحویلشان در سامانه ثبت شده است.</p></div></div>
+      <div class="section-head"><div><h2 id="time-title">تعمیر گوشی سامسونگ واقعا چقدر طول می کشد؟</h2><p>میانه زمان از پذیرش تا تحویل به مشتری، از روی گوشی هایی که زمان تحویلشان در سامانه ثبت شده است. تعویض باتری و ال سی دی، با قطعه موجود، حداکثر تا ۲ ساعت طول می کشد.</p></div></div>
       <div class="charts">
         <BarChart title="میانه زمان پذیرش تا تحویل، بر اساس نوع تعمیر"
-          items={S.turnaround.byIssue.map((t) => ({ label: t.label, n: t.hours, note: `${faDigits(t.n)} گوشی` }))} unit="ساعت"
+          items={S.turnaround.byIssue.filter((t) => !/باتری|ال سی دی/.test(t.label)).map((t) => ({ label: t.label, n: t.hours, note: `${faDigits(t.n)} گوشی` }))} unit="ساعت"
           caption={`منبع: سامانه پذیرش نمایندگی، ${stats.asOfFa}. زمانی که مشتری برای گرفتن گوشی می آید هم در عدد حساب شده است.`} />
         <Donut title="سرعت تحویل گوشی های تعمیر شده"
           segments={[

@@ -55,8 +55,8 @@ faq:
 
 <h2>چه کارهایی در شعبه غرب انجام می شود</h2>
 <ul>
-<li><a href="/samsung-lcd-replacement/">تعویض ال سی دی</a> گوشی گلکسی، معمولا ۲ تا ۶ ساعت</li>
-<li><a href="/samsung-phone-battery-replacement/">تعویض باتری</a>، <a href="/samsung-phone-back-cover-replacement/">درب پشت</a> و برد شارژ، معمولا همان روز</li>
+<li><a href="/samsung-lcd-replacement/">تعویض ال سی دی</a> گوشی گلکسی، حداکثر تا ۲ ساعت</li>
+<li><a href="/samsung-phone-battery-replacement/">تعویض باتری</a> (حداکثر تا ۲ ساعت)، <a href="/samsung-phone-back-cover-replacement/">درب پشت</a> و برد شارژ، معمولا همان روز</li>
 <li>تعمیرات نرم افزاری و فلش رسمی</li>
 <li><a href="/samsung-tablet-repairs/">تعمیر تبلت</a> و <a href="/samsung-watch-repairs/">ساعت هوشمند</a></li>
 </ul>
