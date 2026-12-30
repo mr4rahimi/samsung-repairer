@@ -24,7 +24,7 @@ t /تعمیرات-موبایل-سامسونگ/ 301 /samsung-mobile-repairs/; t /
 t /بررسی-سامسونگ-گلکسی-a50s/ 301 /samsung-new-phone/; t /galaxy-s9-and-s9-plus/x/ 301 /samsung-new-phone/
 t /تحلیل-و-برسی-گوشی-جدید-سامسونگ-z-flip/ 301 /all-about-samsung-z-flip-7-specifications/; t /samsung-s25/ 301 /samsung-galaxy-s25/; t /z-flip/ 301 /all-about-samsung-z-flip-7-specifications/; t /لپ-تاپ-سامسونگ-9پن/ 301 /samsung-laptop-repairs/
 t /خدمات-ما/ 301 /; t /2018/09/ 301 /blog/; t /some-post/style.css 410
-t /samsung-phone-lcd-repair/ 301 /samsung-lcd-replacement/; t /lcd-of-galaxy-s10 301 /samsung-lcd-replacement/
+t /اینترنت-گوشی-سامسونگ-وصل-است-ولی-کار-نم/ 301 /internet-not-working-on-the-samsung/; t /samsung-phone-lcd-repair/ 301 /samsung-lcd-replacement/; t /lcd-of-galaxy-s10 301 /samsung-lcd-replacement/
 t /شماره-نمایندگی-تعمیرات-سامسونگ/ 301 /contact-us/; t /factory-reset-without-erasing-data/ 301 /reset-the-phone-without-deleting-the-data/
 t /contact/ 301 /contact-us/; t /about 301 /about-us/; t /blog/page/1/ 301 /blog/
 t /sitemap_index.xml 301 /sitemap.xml; t /post-sitemap.xml 301 /sitemap.xml

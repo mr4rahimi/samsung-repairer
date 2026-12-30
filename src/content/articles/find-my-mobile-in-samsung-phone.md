@@ -38,7 +38,7 @@ faq:
   - q: "یافتن تلفن من گوگل با سامسونگ چه فرقی دارد؟"
     a: "سرویس گوگل با حساب گوگل روی همه گوشی های اندرویدی کار می کند. سرویس سامسونگ حساب سامسونگ می خواهد و برای گلکسی امکانات بیشتری مثل Offline finding با کمک گلکسی های دیگر دارد. هر دو را روشن کنید."
 ---
-<p><strong>پاسخ کوتاه:</strong> یافتن تلفن من در گوشی های سامسونگ حالا Samsung Find نام دارد. برای فعال سازی به Settings، بعد Security and privacy و بعد Lost device protection بروید و Allow this phone to be found را روشن کنید. اگر گوشی گم شده، از هر مرورگری <a href="https://samsungfind.samsung.com/" rel="nofollow noopener" target="_blank">samsungfind.samsung.com</a> را باز کنید و با همان حساب سامسونگ وارد شوید. این سرویس فقط وقتی کمک می کند که پیش از گم شدن روشن شده باشد.</p>
+<p>یافتن تلفن من در گوشی های سامسونگ حالا Samsung Find نام دارد. برای فعال سازی به Settings، بعد Security and privacy و بعد Lost device protection بروید و Allow this phone to be found را روشن کنید. اگر گوشی گم شده، از هر مرورگری <a href="https://samsungfind.samsung.com/" rel="nofollow noopener" target="_blank">samsungfind.samsung.com</a> را باز کنید و با همان حساب سامسونگ وارد شوید. این سرویس فقط وقتی کمک می کند که پیش از گم شدن روشن شده باشد.</p>
 
 <h2 id="sec-6">گوشی گم شده است؛ همین حالا چه کنم؟</h2>
 <ol>
