@@ -262,3 +262,4 @@
 /reset-samsung-tv/
 /samsung-screen-turns-off-during-call/
 /samsung-refrigerator-noise/
+/samsung-washing-machine-bearing-replacement-cost/
