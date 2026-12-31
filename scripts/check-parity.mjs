@@ -13,6 +13,8 @@ const CHANGED = new Set([
   '/samsung-microwave-problems/', '/why-are-samsung-phones-popular-in-iran/', '/samsung-galaxy-s25/', '/reasons-why-a-samsung-phone-suddenly-turns-off-and-wont-turn-on/', '/why-doesnt-the-samsung-phone-turn-on-after-the-update/', '/shadow-falling-on-samsung-phone-screen/', '/fix-error-screen-overlay-detectedon-samsung/', '/increase-the-speed-of-the-samsung-phone/', '/solving-the-flashing-problem-of-the-samsung-phone-screen/', '/bluetooth-problems-in-samsung-phones/',
   // ۵ دی ۱۴۰۵: بازنویسی برای نیت «نمایندگی در شمال تهران» (H1 همان)
   '/samsung-repair-north-tehran/',
+  // ۱۰ دی ۱۴۰۵: متن یکتا برای غرب تهران (عنوان، توضیح و H1 همان)
+  '/samsung-repair-in-west-of-tehran/',
   // ۲۸ آذر ۱۴۰۵: توضیح متا با تایید مالک
   '/samsung-charso-dealership/',
   // صف هفتگی UPDATE-QUEUE، بازنویسی آگاهانه ۲۹ آذر ۱۴۰۵ (H1 همان)
